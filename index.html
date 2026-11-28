@@ -193,7 +193,9 @@ button.goal{width:100%;text-align:left;color:inherit;font:inherit}
 .pk.on{border-color:var(--k);opacity:1}
 .ctask.open .pk{opacity:1}
 .repb{font:800 12px Nunito,sans-serif;background:var(--sun);color:#2b2100;border-radius:99px;padding:2px 8px;vertical-align:middle}
-.reprow{display:flex;flex-wrap:wrap;gap:8px;margin-left:62px}
+.reprow{display:flex;flex-wrap:wrap;gap:8px;margin-left:62px;flex-basis:100%}
+.list.mini .reprow{margin-left:42px}
+.list.mini .claim{min-height:40px;padding:6px 14px}
 .task.big .reprow{margin-left:0;width:100%}
 .task.big .reprow .claim{flex:1 1 auto;width:auto}
 .claim.ghost{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
@@ -255,6 +257,20 @@ button.goal{width:100%;text-align:left;color:inherit;font:inherit}
 .tps.on{fill:var(--sun)}
 .task.byother{border-color:transparent}
 .task.byother .cb{background:var(--line);border-color:var(--line);color:var(--muted)}
+.sec{margin-top:20px}
+.sec h3{display:flex;align-items:center;gap:10px;font-size:22px;margin-bottom:10px}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:15px;background:var(--k);color:#fff;font:700 16px Fredoka,sans-serif;padding:0 8px}
+.cnt.ok{background:var(--ok)}
+.left{margin:4px 0 0;font:600 20px Fredoka,sans-serif;color:var(--k)}
+.list.soft .task{opacity:.8;border-style:dashed}
+.list.mini .task{min-height:60px;padding:8px 12px;gap:10px}
+.list.mini .task .ti{width:32px;height:32px}
+.list.mini .tt{font-size:18px}
+.list.mini .cb{width:40px;height:40px}
+.list.mini .cb .ic{width:24px;height:24px}
+.secbtn{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font:inherit;color:inherit;min-height:44px}
+.chev{font-size:14px;color:var(--muted)}
+.donechips{margin:0;font-size:15px}
 @media(max-width:600px){.task{gap:12px;padding:14px}.task .ti{width:38px;height:38px}.cb{width:46px;height:46px}.kid .st{width:15px;height:15px}}
 </style>
 </head>
@@ -632,10 +648,9 @@ function vKid(){
     ko:[' ko', 'Un oubli cette semaine', 'Nouvelle chance lundi pour gagner : '],
     run:['', 'Encore ' + ws.left + ' jour' + (ws.left > 1 ? 's' : '') + ' sans oubli', 'Pour gagner : ']}[ws.st];
   { const wl = warnsOf(dt).filter(w => w.kid === k.id); if (wl.length){ const L = LEVEL[Math.min(3, wl.length)]; h += k.pics ? '<button class="wbtn" data-act="say" data-v="' + esc(L.t + ' ! ' + wl.map(w => w.what).join(', ') + '.' + (wl.length >= 3 ? ' Sanction : ' + sanctionTxt() + '.' : ' Encore ' + (3 - wl.length) + ' et c’est la sanction.')) + '">' + warnPanel(k, wl) + '</button>' : warnPanel(k, wl); } }
-  h += '<button class="goal' + G[0] + '" data-act="say" data-v="' + esc(G[1] + '. ' + G[2] + rw) + '">' + ic('etoile') + '<div><b>' + G[1] + '</b><small>' + G[2] + esc(rw) + '</small></div></button>';
   if (ts.length && n === ts.length) h += '<div class="bravo">' + ic('etoile') + 'Bravo ' + esc(k.name) + ', tout est fait !</div>';
   if (!all.length) h += '<div class="empty"><p>Rien à faire aujourd’hui. Profite !</p></div>';
-  h += '<div class="list">' + all.map(t => {
+  const row = t => {
     const d = tDone(dt, t, k.id), late = isLate(t) ? '<small class="who late">' + ic('warn') + ' Trop tard : demande à un parent</small>' : '';
     if (t.rep){
       const rs = repsOf(dt, t.id), mine = rs.filter(r => r.kid === k.id), last = mine[mine.length - 1], cl = claimers(dt, t.id);
@@ -658,7 +673,18 @@ function vKid(){
     }
     if (k.pics) return '<div class="task big' + (d ? ' done' : '') + (S.pop === t.id ? ' pop' : '') + '"><button class="say" data-act="say" data-v="' + esc(t.title + (d ? ', c’est fait. Bravo !' : '')) + '">' + ic(t.icon, 'ti') + '<span class="tt">' + esc(t.title) + late + '</span>' + ic('son', 'snd') + '</button><button class="cb" data-act="tog" data-id="' + esc(t.id) + '" aria-pressed="' + d + '" aria-label="C’est fait">' + ic('check') + '</button></div>';
     return '<button class="task' + (d ? ' done' : '') + (S.pop === t.id ? ' pop' : '') + '" data-act="tog" data-id="' + esc(t.id) + '" aria-pressed="' + d + '">' + ic(t.icon, 'ti') + '<span class="tt">' + esc(t.title) + late + '</span><span class="tp">' + tpStars(t, d) + '</span><span class="cb">' + ic('check') + '</span></button>';
-  }).join('') + '</div>';
+  };
+  const now = slotNow(), todo = ts.filter(t => !tDone(dt, t, k.id)), later = todo.filter(t => t.slot && t.slot !== now && !isLate(t)), late = todo.filter(t => isLate(t)), first = todo.filter(t => later.indexOf(t) < 0 && late.indexOf(t) < 0);
+  const done = ts.filter(t => tDone(dt, t, k.id)), reps = all.filter(t => t.rep);
+  const sec = (title, list, cls, extra) => list.length ? '<section class="sec"><h3>' + title + ' <span class="cnt">' + list.length + '</span>' + (extra || '') + '</h3><div class="list' + (cls ? ' ' + cls : '') + '">' + list.map(row).join('') + '</div></section>' : '';
+  if (todo.length) h += '<p class="left">' + (todo.length === 1 ? 'Encore 1 tâche' : 'Encore ' + todo.length + ' tâches') + ' · ' + todo.reduce((a, t) => a + Math.max(1, +t.pts || 1), 0) + ' étoiles à gagner</p>';
+  h += sec('À faire', first, '');
+  h += sec(now === 'midi' ? 'Plus tard, ce soir' : 'Plus tard', later, 'soft');
+  h += sec('Raté ce midi', late, 'soft');
+  h += sec('Quand il faut', reps, 'mini');
+  if (done.length) h += '<section class="sec"><h3><button class="secbtn" data-act="showdone" aria-expanded="' + !!S.showDone + '">Déjà fait <span class="cnt ok">' + done.length + '</span><span class="chev">' + (S.showDone ? '▲' : '▼') + '</span></button></h3>' + (S.showDone ? '<div class="list mini">' + done.map(row).join('') + '</div>' : '<p class="muted donechips">' + done.map(t => esc(t.title)).join(' · ') + '</p>') + '</section>';
+  h += '<div style="margin-top:22px"></div>';
+  h += '<button class="goal' + G[0] + '" data-act="say" data-v="' + esc(G[1] + '. ' + G[2] + rw) + '">' + ic('etoile') + '<div><b>' + G[1] + '</b><small>' + G[2] + esc(rw) + '</small></div></button>';
   const xs = extrasOf(dt).filter(x => x.kid === k.id);
   if (k.pics){
     const st = x => x.st === 'ok' ? 'Validé, plus ' + (+x.p || 0) + ' !' : x.st === 'no' ? 'Pas retenu.' : 'Papa ou maman vont regarder.';
@@ -839,6 +865,7 @@ function act(a, v, id){
     case 'wsel': S.wsel = v; break;
     case 'wopen': S.warnOpen = true; { const kk = kids().find(x => x.id === S.kid); if (S.view === 'kid' && kk && kk.pics){ const n = warnsOf(today()).filter(w => w.kid === kk.id).length; say(n ? n + ' avertissement' + (n > 1 ? 's' : '') + ' aujourd’hui.' + (n >= 3 ? ' C’est la sanction.' : ' Attention, à 3 c’est la sanction.') : 'Aucun avertissement aujourd’hui. Bravo !'); } } break;
     case 'wclose': S.warnOpen = false; break;
+    case 'showdone': S.showDone = !S.showDone; break;
     case 'askyes': { const q = S.ask; S.ask = null; if (q){ S.sure = true; act(q.a, q.v, q.id); S.sure = false; return; } break; }
     case 'askno': S.ask = null; break;
     case 'warnadd':
