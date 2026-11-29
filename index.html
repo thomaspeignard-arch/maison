@@ -1248,7 +1248,7 @@ function vHome(){
   }).join('') + '</div>';
     loadMeteo();
     const ntodo = S.courses.filter(c => !c.done).length;
-    { const nav = '<div class="hnav"><button class="hn" data-act="journal"><span class="hemo hq">?</span><span>Qui a fait quoi ?</span></button><button class="hn" data-act="go" data-v="menu"><span class="hemo">🍽️</span><span>Menu</span></button><button class="hn" data-act="go" data-v="courses"><span class="hemo">🛒</span><span>Courses' + (ntodo ? ' · ' + ntodo : '') + '</span></button><button class="hn" data-act="chat" data-v="all"><span class="hemo">💬</span><span>Messages</span></button><button class="hn" data-act="go" data-v="mercis"><span class="hemo">💌</span><span>Mercis</span></button><button class="hn" data-act="go" data-v="planning"><span class="hemo">📅</span><span>Planning</span></button></div>'; const hi = h.indexOf('</div></header>'); if (hi >= 0) h = h.slice(0, hi).replace('<header class="top"', '<header class="top hm"').replace('<h1>', '<div class="ttl"><h1>') + '</div>' + nav + h.slice(hi); else h += nav; }
+    { const nav = '<div class="hnav"><button class="hn" data-act="journal"><span class="hemo hq">?</span><span>Qui a fait quoi ?</span></button><button class="hn" data-act="go" data-v="menu"><span class="hemo">🍽️</span><span>Menu</span></button><button class="hn" data-act="go" data-v="courses"><span class="hemo">🛒</span><span>Courses' + (ntodo ? ' · ' + ntodo : '') + '</span></button><button class="hn" data-act="chat"><span class="hemo">💬</span><span>Messages</span></button><button class="hn" data-act="go" data-v="mercis"><span class="hemo">💌</span><span>Mercis</span></button><button class="hn" data-act="go" data-v="planning"><span class="hemo">📅</span><span>Planning</span></button></div>'; const hi = h.indexOf('</div></header>'); if (hi >= 0) h = h.slice(0, hi).replace('<header class="top"', '<header class="top hm"').replace('<h1>', '<div class="ttl"><h1>') + '</div>' + nav + h.slice(hi); else h += nav; }
     h += specialBox();
     { const tdy = eventsOn(dt), tmw = eventsOn(addDays(dt, 1)), wk = mondayOf(dt), pl = (S.menus[wk] && S.menus[wk].slots) || {}, now0 = new Date().getHours() < 14 && lunchDay(dt) ? 'midi' : 'soir', meal = pl[dt + '_' + now0];
       h += '<div class="hinfo">' + (meal ? '<button class="meteo" data-act="go" data-v="menu"><span class="memo">🍽️</span><span class="mtxt"><b>Ce ' + now0 + ' : ' + esc(meal.title) + '</b><small>Voir le menu de la semaine</small></span></button>' : '') + '</div>';
@@ -1691,6 +1691,13 @@ const STICK = ['❤️','😘','🤗','👍','👏','😂','🎉','😢','🌙',
 const PHRASES = ['Je t’aime','Bonne nuit','À table !','Bravo !','Merci !','J’arrive !','Tu viens jouer ?','Tu me manques','Bisous','On fait un câlin ?'];
 function msgThread(me, w){ return (S.msgs || []).filter(m => w === 'all' ? m.to === 'all' : (m.to === w && m.from === me) || (m.to === me && m.from === w)).sort((a, b) => (a.at || 0) - (b.at || 0)); }
 function msgUnread(me, w){ return (S.msgs || []).filter(m => m.from !== me && !(m.seen && m.seen[me]) && (w ? (w === 'all' ? m.to === 'all' : m.to === me && m.from === w) : (m.to === me || m.to === 'all'))).length; }
+function msgBest(me){
+  if (!me) return 'all';
+  const un = (S.msgs || []).filter(m => m.from !== me && !(m.seen && m.seen[me]) && (m.to === me || m.to === 'all')).sort((a, b) => (b.at || 0) - (a.at || 0));
+  if (un.length) return un[0].to === 'all' ? 'all' : un[0].from;
+  const mine = (S.msgs || []).filter(m => m.from === me || m.to === me).sort((a, b) => (b.at || 0) - (a.at || 0));
+  return mine.length ? (mine[0].to === 'all' ? 'all' : mine[0].from === me ? mine[0].to : mine[0].from) : 'all';
+}
 function msgSeen(me, w){
   if (!db || !me) return;
   msgThread(me, w).forEach(m => { if (m.from !== me && !(m.seen && m.seen[me])){ m.seen = Object.assign({}, m.seen || {}); m.seen[me] = true; const u = {seen: {}}; u.seen[me] = true; write('msgs/' + m.id, () => db.doc('msgs/' + m.id).update(u)); } });
@@ -2093,8 +2100,8 @@ function act(a, v, id){
     case 'showbadges': S.showBadges = !S.showBadges; break;
     case 'xopen': S.showExtra = true; break;
     case 'go': if (REC) recStop(true); S.goBack = S.view; S.view = v; S.mslot = null; S.mto = ''; if (!S.actor && S.kid && S.goBack === 'kid') S.actor = S.kid; window.scrollTo(0, 0); break;
-    case 'actor': S.actor = v; if (S.mto === v) S.mto = ''; if (S.chatWith === v) S.chatWith = 'all'; break;
-    case 'chat': S.goBack = S.view; if (S.view === 'kid' && S.kid) S.actor = S.kid; S.view = 'chat'; S.chatWith = v || S.chatWith || 'all'; if (S.chatWith === actorId()) S.chatWith = 'all'; window.scrollTo(0, 0); break;
+    case 'actor': S.actor = v; if (S.mto === v) S.mto = ''; if (S.view === 'chat') S.chatWith = msgBest(v); else if (S.chatWith === v) S.chatWith = 'all'; break;
+    case 'chat': S.goBack = S.view; if (S.view === 'kid' && S.kid) S.actor = S.kid; S.view = 'chat'; S.chatWith = v || msgBest(actorId()); if (S.chatWith === actorId()) S.chatWith = 'all'; window.scrollTo(0, 0); break;
     case 'chatw': S.chatWith = v || 'all'; { const kk = kids().find(x => x.id === actorId()), wk = kids().find(x => x.id === v); if (kk && kk.pics) say(v === 'all' ? 'Toute la famille' : (wk ? wk.name : '')); } break;
     case 'recstart': if (!actorId()){ S.note = 'Touche d’abord ton visage.'; break; } recStart(); return;
     case 'recstop': recStop(false); return;
