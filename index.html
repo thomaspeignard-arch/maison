@@ -411,6 +411,60 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .infob .av{width:110px;height:110px}
 .infob .miss{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:6px 0 14px}
 .infob .miss .tps{width:22px;height:22px}
+.hnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.hn{background:var(--paper);border:0;border-radius:16px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-weight:800;font-size:14px;color:inherit;padding:6px}
+.hn .ic{width:24px;height:24px;color:var(--coral)}
+.hemo{font-size:24px;line-height:1}
+.hinfo{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:14px}
+.meteo{display:flex;align-items:center;gap:12px;background:var(--paper);border:0;border-radius:18px;padding:10px 14px;text-align:left;font:inherit;color:inherit;width:100%}
+.memo{font-size:34px;line-height:1}
+.mtxt{flex:1}
+.mtxt b{display:block;font:600 18px Fredoka,sans-serif}
+.mtxt small{color:var(--muted);font-weight:700}
+.mwear{display:flex;gap:2px;font-size:24px}
+.mwear i{font-style:normal}
+.evbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin-top:10px}
+.evbox h4{margin:0 0 6px;font:600 16px Fredoka,sans-serif;color:var(--muted)}
+.evl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.evl li{display:flex;align-items:center;gap:8px;background:var(--paper);border-radius:12px;padding:8px 12px}
+.evl b{min-width:44px}
+.eemo{font-size:22px}
+.mlist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.merci{display:flex;align-items:center;gap:8px;background:#fff3f7;border:2px solid #ffd0e0;border-radius:18px;padding:8px 12px;text-align:left;font:inherit;color:#1d2140;width:100%}
+.merci .av{width:40px;height:40px;flex:none}
+.merci .arrow{font-weight:800;color:#ef4f9b}
+.mt{flex:1}.mt b{display:block;font:600 17px/1.2 Fredoka,sans-serif}.mt small{color:#7a6070;font-weight:700}
+.kmood{font-size:.8em}
+.moodbox h3{font-size:20px}
+.moods{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.mood{background:var(--paper);border:3px solid transparent;border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;font:inherit;color:inherit}
+.mood span{font-size:38px;line-height:1.1}
+.mood small{font-weight:800}
+.mood.on{border-color:var(--k)}
+.moodsmall{background:var(--paper);border:0;border-radius:999px;padding:8px 16px;font:inherit;font-weight:800;color:inherit;margin-top:6px}
+.actor{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.actor>span{font-weight:800;margin-right:4px}
+.actor .pk{display:flex;flex-direction:column;align-items:center;opacity:.5}
+.actor .pk.on{opacity:1}
+.actor .pk small{font-weight:800}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.mday{background:var(--paper);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.mday.now{outline:3px solid var(--coral)}
+.mday>b{font:600 16px Fredoka,sans-serif}
+.mslot{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:6px 8px;text-align:left;font:inherit;color:inherit;min-height:48px}
+.mslot.on{border-color:var(--coral)}
+.mslot small{display:block;color:var(--muted);font-weight:800;font-size:12px}
+.mslot span{font-weight:800}
+.ing{width:100%;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:8px}
+.voters{display:flex;gap:2px;margin-top:4px}.voters .av{width:26px;height:26px}
+.gt .gemo,.clist2 .gemo{font-size:34px;line-height:1}
+.tile.gt{min-height:96px}
+.clist2{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-direction:column;gap:8px}
+.clist2 li{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:16px;padding:8px 12px}
+.clist2 li>div{flex:1}.clist2 b{display:block;font-size:18px}.clist2 small{color:var(--muted)}
+.clist2.got li{opacity:.6}.clist2.got b{text-decoration:line-through}
+.hwcb.on{background:var(--ok);border-color:var(--ok);color:#fff}
+@media(max-width:600px){.hnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.task{gap:12px;padding:14px}.task .ti{width:38px;height:38px}.cb{width:46px;height:46px}.kid .st{width:15px;height:15px}}
 </style>
 </head>
@@ -560,7 +614,7 @@ const keyOf = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d
 const today = () => keyOf(new Date());
 const gid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const col = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : COLORS[0];
-const S = {cfg:null, tasks:[], days:{}, pend:{}, status:'loading', view:'home', kid:null, ptab:'tasks', edit:null, pinOpen:false, pin:'', pinErr:false, confirm:null, pop:null, note:'', xtext:'', greet:{}, looks:{}, buys:[], uses:[], hw:[], hwpics:{}, rwDay:6, hwKid:'', hwDate:'', last:Date.now(), day:today()};
+const S = {cfg:null, tasks:[], days:{}, pend:{}, status:'loading', view:'home', kid:null, ptab:'tasks', edit:null, pinOpen:false, pin:'', pinErr:false, confirm:null, pop:null, note:'', xtext:'', greet:{}, plats:[], menus:{}, courses:[], mercis:[], events:[], moods:{}, meteo:null, parentUntil:0, looks:{}, buys:[], uses:[], hw:[], hwpics:{}, rwDay:6, hwKid:'', hwDate:'', last:Date.now(), day:today()};
 let db = null, dirty = false, tts = null;
 let actx = null;
 const SFX = {
@@ -827,7 +881,7 @@ function vJournal(){
   h += '<div class="chips" style="margin:12px 0 18px"><button class="chip' + (!S.jwho ? ' on' : '') + '" data-act="jwho" data-v="">Tout le monde</button>' + kids().map(k => '<button class="chip' + (S.jwho === k.id ? ' on' : '') + '" data-act="jwho" data-v="' + esc(k.id) + '">' + esc(k.name) + '</button>').join('') + '</div>';
   const ev = eventsOf(sel);
   h += '<div class="jgrid">' + kids().filter(k => !S.jwho || k.id === S.jwho).map(k => { const l = ev.filter(e => e.kid === k.id), sum = l.reduce((a, e) => a + e.p, 0);
-    return '<div class="jcard" style="--k:' + col(k.color) + '"><div class="jhead">' + avatar(k) + '<div><b>' + esc(k.name) + '</b><small>' + l.length + ' tâche' + (l.length > 1 ? 's' : '') + ' · ' + sum + ' étoile' + (sum > 1 ? 's' : '') + '</small></div></div>' + (l.length ? evRows(l) : '<p class="muted">Rien ce jour-là.</p>') + '</div>'; }).join('') + '</div></div></section>';
+    return '<div class="jcard" style="--k:' + col(k.color) + '"><div class="jhead">' + avatar(k) + '<div><b>' + esc(k.name) + '</b><small>' + l.length + ' tâche' + (l.length > 1 ? 's' : '') + ' · ' + sum + ' étoile' + (sum > 1 ? 's' : '') + (moodOf(k.id, sel) ? ' · ' + moodOf(k.id, sel)[1] + ' ' + moodOf(k.id, sel)[2] : '') + '</small></div></div>' + (l.length ? evRows(l) : '<p class="muted">Rien ce jour-là.</p>') + '</div>'; }).join('') + '</div></div></section>';
   return h + foot();
 }
 function starsRow(n, cls){
@@ -952,9 +1006,15 @@ function vHome(){
   if (!ks.length) h += '<section class="band"><div class="wrap empty"><p>' + (S.status === 'loading' ? 'Chargement…' : 'Personne pour l’instant.') + '</p>' + (S.status === 'loading' ? '' : '<button class="btn" data-act="parent">Configurer dans l’espace parents</button>') + '</div></section>';
   else h += '<section class="band"><div class="wrap">' + ((new Date().getDay() === 0 && new Date().getHours() >= 17) ? '<button class="goal win" data-act="bilan" style="margin-bottom:18px">' + ic('etoile') + '<div><b>Dimanche soir : c’est l’heure du bilan !</b><small>Touchez ici pour voir la semaine de chacun.</small></div></button>' : '') + (offOf(dt) ? '<div class="goal win" style="margin-bottom:18px">' + ic('etoile') + '<div><b>' + esc(offOf(dt).label || 'Journée off') + '</b><small>Pas de tâches aujourd’hui. Profitez bien !</small></div></div>' : '') + (holiOf(dt) && holiMode() !== 'none' ? '<p class="holi">' + esc(holiOf(dt)[2]) + ' (zone B)</p>' : '') + specialBox() + '<h2 class="ask">Qui es-tu ?</h2><div class="kids" style="grid-template-columns:repeat(' + Math.min(4, ks.length) + ',minmax(0,1fr))">' + ks.filter(k => k.role !== 'parent').concat(ks.filter(k => k.role === 'parent')).map(k => {
     const ts = req(tasksFor(k.id, dt)), n = ptsDay(dt, k.id), tot = Math.max(n, ts.reduce((a, t) => a + Math.max(1, +t.pts || 1), 0));
-    return '<button class="kid" style="--k:' + col(k.color) + '" data-act="kid" data-id="' + esc(k.id) + '">' + avatar(k) + '<span class="kn">' + esc(k.name) + '</span>' + (function(){ const n = warnsOf(dt).filter(w => w.kid === k.id).length; return n ? '<span class="wb ' + LEVEL[Math.min(3, n)].c + '">' + ic('warn') + n + '</span>' : ''; })() + '' + '<span class="bar"><i style="width:' + (tot ? Math.round(n / tot * 100) : 0) + '%"></i></span><span class="km">' + n + ' / ' + tot + '</span>' + starsRow(ptsDay(dt, k.id)) + '</button>';
+    return '<button class="kid" style="--k:' + col(k.color) + '" data-act="kid" data-id="' + esc(k.id) + '">' + avatar(k) + '<span class="kn">' + esc(k.name) + (moodOf(k.id) ? ' <span class="kmood">' + moodOf(k.id)[1] + '</span>' : '') + '</span>' + (function(){ const n = warnsOf(dt).filter(w => w.kid === k.id).length; return n ? '<span class="wb ' + LEVEL[Math.min(3, n)].c + '">' + ic('warn') + n + '</span>' : ''; })() + '' + '<span class="bar"><i style="width:' + (tot ? Math.round(n / tot * 100) : 0) + '%"></i></span><span class="km">' + n + ' / ' + tot + '</span>' + starsRow(ptsDay(dt, k.id)) + '</button>';
   }).join('') + '</div>';
-    h += '<button class="btn ghost jbtn" data-act="journal">' + ic('coeur') + ' Qui a fait quoi ?</button>';
+    loadMeteo();
+    const ntodo = S.courses.filter(c => !c.done).length;
+    h += '<div class="hnav"><button class="hn" data-act="journal">' + ic('coeur') + '<span>Qui a fait quoi ?</span></button><button class="hn" data-act="go" data-v="menu"><span class="hemo">🍽️</span><span>Menu</span></button><button class="hn" data-act="go" data-v="courses"><span class="hemo">🛒</span><span>Courses' + (ntodo ? ' · ' + ntodo : '') + '</span></button><button class="hn" data-act="go" data-v="mercis"><span class="hemo">💌</span><span>Mercis</span></button></div>';
+    { const tdy = eventsOn(dt), tmw = eventsOn(addDays(dt, 1)), wk = mondayOf(dt), pl = (S.menus[wk] && S.menus[wk].slots) || {}, now0 = new Date().getHours() < 14 && lunchDay(dt) ? 'midi' : 'soir', meal = pl[dt + '_' + now0];
+      h += '<div class="hinfo">' + (new Date().getHours() >= 15 ? meteoCard(addDays(dt, 1), 'Demain') : meteoCard(dt, 'Aujourd’hui')) + (meal ? '<button class="meteo" data-act="go" data-v="menu"><span class="memo">🍽️</span><span class="mtxt"><b>Ce ' + now0 + ' : ' + esc(meal.title) + '</b><small>Voir le menu de la semaine</small></span></button>' : '') + '</div>';
+      if (tdy.length || tmw.length) h += '<div class="evbox">' + (tdy.length ? '<div><h4>Aujourd’hui</h4><ul class="evl">' + tdy.map(evLine).join('') + '</ul></div>' : '') + (tmw.length ? '<div><h4>Demain</h4><ul class="evl">' + tmw.map(evLine).join('') + '</ul></div>' : '') + '</div>';
+      const ml = mercisList(2); if (ml) h += '<div class="mlist small">' + ml + '</div>'; }
     const sh = sharedToday();
     if (sh.length){
       const open = sh.filter(t => !tDone(dt, t) && !claimers(dt, t.id).length).length;
@@ -980,6 +1040,10 @@ function vKid(){
     + (k.pics ? '<div class="stars" aria-label="' + n + ' sur ' + ts.length + '">' + ts.map(t => ic('etoile', tDone(dt, t, k.id) ? 'on' : '')).join('') + '</div>' : '')
     + '<div class="week">' + wd.map((d, i) => '<button class="day' + (d === dt ? ' now' : '') + (d > dt ? ' fut' : '') + (ws.marks[i] ? ' ' + ws.marks[i] : '') + (d === (S.kday || dt) ? ' sel' : '') + '"' + (d > dt ? ' disabled' : '') + ' data-act="kday" data-v="' + d + '" aria-label="' + esc(dayLabel(d)) + '"><b>' + DOW[i].l + '</b><span>' + (d > dt ? '' : ptsDay(d, k.id)) + '</span></button>').join('') + '</div><p class="weekhint">Touche un jour pour voir ce que tu as fait.</p></div></header>';
   h += '<section class="band" style="--k:' + col(k.color) + '"><div class="wrap">';
+  if (!moodOf(k.id) || S.moodEdit) h += moodBox(k); else h += '<button class="moodsmall" data-act="moodedit">' + moodOf(k.id)[1] + ' Aujourd’hui je me sens ' + esc(moodOf(k.id)[2].toLowerCase()) + ' · changer</button>';
+  { loadMeteo(); const evs = eventsOn(dt).concat(eventsOn(addDays(dt, 1)).map(x => Object.assign({}, x, {tm: 1}))).filter(x => !(x.who || []).length || x.who.indexOf(k.id) >= 0);
+    const mc = new Date().getHours() >= 15 ? meteoCard(addDays(dt, 1), 'Demain') : meteoCard(dt, 'Aujourd’hui');
+    if (mc || evs.length) h += '<div class="hinfo">' + mc + evs.map(x => '<div class="meteo"><span class="memo">' + esc(x.emo || '⭐') + '</span><span class="mtxt"><b>' + (x.tm ? 'Demain' : 'Aujourd’hui') + (x.time ? ' à ' + esc(x.time) : '') + '</b><small>' + esc(x.title) + '</small></span></div>').join('') + '</div>'; }
   const rw = String(k.reward || '').trim() || 'une surprise';
   const G = {soon:['', 'La semaine parfaite commence lundi', 'Tout faire chaque jour, du lundi au dimanche, pour gagner : '],
     win:[' win', 'Semaine parfaite !', 'Tu as gagné : '],
@@ -1036,7 +1100,7 @@ function vKid(){
   { const sel = (S.kday && S.kday <= dt) ? S.kday : dt, evs = eventsOf(sel).filter(e => e.kid === k.id), sum = evs.reduce((a, e) => a + e.p, 0);
     const hist = '<section class="sec hist" id="hist"><h3>' + (sel === dt ? 'Déjà fait aujourd’hui' : 'Fait ' + dayLabel(sel).replace(/^./, c => c.toLowerCase())) + ' <span class="cnt ok">' + evs.length + '</span><span class="sum">' + sum + ' étoile' + (sum > 1 ? 's' : '') + '</span></h3>'
       + (evs.length ? evRows(evs) : '<p class="muted">Rien pour l’instant.</p>')
-      + '<div class="row" style="margin-top:10px">' + (sel !== dt ? '<button class="btn sm" data-act="kday" data-v="' + dt + '">Revenir à aujourd’hui</button>' : (done.length ? '<button class="btn sm ghost" data-act="showdone">' + (S.showDone ? 'Fermer' : 'Modifier une tâche faite') + '</button>' : '')) + '<button class="btn sm ghost" data-act="journal">' + ic('coeur') + ' Ce que les autres ont fait</button></div>'
+      + '<div class="row" style="margin-top:10px">' + (sel !== dt ? '<button class="btn sm" data-act="kday" data-v="' + dt + '">Revenir à aujourd’hui</button>' : (done.length ? '<button class="btn sm ghost" data-act="showdone">' + (S.showDone ? 'Fermer' : 'Modifier une tâche faite') + '</button>' : '')) + '<button class="btn sm ghost" data-act="journal">' + ic('coeur') + ' Ce que les autres ont fait</button><button class="btn sm ghost" data-act="go" data-v="mercis">💌 Dire merci</button></div>'
       + (sel === dt && S.showDone && done.length ? '<div class="list mini" style="margin-top:10px">' + done.map(row).join('') + '</div>' : '') + '</section>';
     if (sel !== dt){ const i = h.indexOf('<p class="left">'); h = i >= 0 ? h.slice(0, i) + hist + h.slice(i) : h + hist; } else h += hist; }
   h += badgeSection(k);
@@ -1143,6 +1207,79 @@ function vHomework(){
     + '<button class="btn" data-act="hwadd">Ajouter le devoir</button></div>';
   return h + ks.map(k => '<div class="wrow"><h3 style="font-size:22px">' + esc(k.name) + '</h3>' + hwList(k.id, true) + '</div>').join('');
 }
+const MOODS = [['super','😄','Super'],['content','🙂','Content'],['bof','😐','Bof'],['fatigue','😴','Fatigué'],['triste','😢','Triste'],['colere','😠','En colère']];
+function moodOf(kid, dt){ const d = S.moods[dt || today()], v = d && d[kid]; return MOODS.filter(m => m[0] === v)[0] || null; }
+const GROC = [['🥛','Lait'],['🍞','Pain'],['🥣','Céréales'],['🍎','Fruits'],['🥕','Légumes'],['🧀','Fromage'],['🥚','Œufs'],['🍗','Viande'],['🐟','Poisson'],['🍝','Pâtes'],['🍚','Riz'],['🥤','Jus'],['🍪','Goûter'],['🍫','Chocolat'],['🧈','Beurre'],['🧻','Papier toilette'],['🧼','Savon'],['🪥','Dentifrice']];
+const MERCI = ['Merci pour ton aide !','Merci d’avoir mis la table','Merci d’avoir rangé','Merci pour le câlin','Tu es super !','Merci d’avoir partagé','Merci d’avoir été gentil'];
+const EVEMO = ['🏉','🤺','⚽','🏊','🎹','🎨','🎂','🩺','🏫','🎉','🚗','⭐'];
+function pickActor(){ const a = S.actor || S.kid || ''; return '<div class="actor"><span>Qui es-tu ?</span>' + kids().map(k => '<button class="pk' + (a === k.id ? ' on' : '') + '" style="--k:' + col(k.color) + '" data-act="actor" data-v="' + esc(k.id) + '" aria-label="' + esc(k.name) + '">' + avatar(k) + '</button>').join('') + '</div>'; }
+function actorId(){ return S.actor || S.kid || ''; }
+function parentOk(act0){ if (Date.now() < S.parentUntil) return true; S.pinAction = act0; S.pinOpen = true; S.pin = ''; S.pinErr = false; return false; }
+function lunchDay(d){ const w = dowOf(d); return w === 0 || w === 3 || w === 6 || !!holiOf(d); }
+function eventsOn(d){ const w = dowOf(d); return (S.events || []).filter(e => e.date ? e.date === d : (Array.isArray(e.days) && e.days.indexOf(w) >= 0)).sort((a, b) => (a.time || '') < (b.time || '') ? -1 : 1); }
+function evLine(e){ const who = (e.who || []).map(kname).join(', '); return '<li><span class="eemo">' + esc(e.emo || '⭐') + '</span><b>' + esc(e.time || '') + '</b><span>' + esc(e.title) + (who ? ' · ' + esc(who) : '') + '</span></li>'; }
+const WMO = c => c === 0 ? ['☀️','Grand soleil'] : c <= 2 ? ['🌤️','Un peu nuageux'] : c === 3 ? ['☁️','Nuageux'] : c <= 48 ? ['🌫️','Brouillard'] : c <= 57 ? ['🌦️','Bruine'] : c <= 67 ? ['🌧️','Pluie'] : c <= 77 ? ['🌨️','Neige'] : c <= 82 ? ['🌧️','Averses'] : c <= 86 ? ['🌨️','Averses de neige'] : ['⛈️','Orage'];
+function loadMeteo(){
+  if (S.meteo && Date.now() - S.meteo.at < 3600000) return;
+  S.meteo = S.meteo || {at: Date.now()}; S.meteo.at = Date.now();
+  try { fetch('https://api.open-meteo.com/v1/forecast?latitude=48.69&longitude=6.18&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FParis&forecast_days=3').then(r => r.json()).then(j => { if (j && j.daily){ S.meteo = {at: Date.now(), d: j.daily}; render(true); } }).catch(() => {}); } catch(e){}
+}
+function meteoFor(d){
+  const m = S.meteo && S.meteo.d; if (!m || !m.time) return null; const i = m.time.indexOf(d); if (i < 0) return null;
+  const mx = Math.round(m.temperature_2m_max[i]), mn = Math.round(m.temperature_2m_min[i]), pr = m.precipitation_probability_max ? m.precipitation_probability_max[i] : 0, w = WMO(m.weathercode[i]);
+  const wear = []; if (mx < 8) wear.push(['🧥','manteau'], ['🧣','écharpe'], ['🧤','gants']); else if (mx < 14) wear.push(['🧥','manteau']); else if (mx < 20) wear.push(['👕','pull']); else wear.push(['👕','t-shirt']);
+  if (mx < 4) wear.push(['🧢','bonnet']); if (pr >= 50 || /Pluie|Averses|Bruine|Orage/.test(w[1])) wear.push(['☂️','parapluie'], ['🥾','bottes']); if (/Neige/.test(w[1])) wear.push(['🥾','bottes de neige']);
+  return {mx: mx, mn: mn, pr: pr, emo: w[0], txt: w[1], wear: wear};
+}
+function meteoCard(d, title){
+  const m = meteoFor(d); if (!m) return '';
+  const say0 = title + ' : ' + m.txt + ', entre ' + m.mn + ' et ' + m.mx + ' degrés. Il faut : ' + m.wear.map(x => x[1]).join(', ') + '.';
+  return '<button class="meteo" data-act="say" data-v="' + esc(say0) + '"><span class="memo">' + m.emo + '</span><span class="mtxt"><b>' + esc(title) + ' : ' + m.mn + '° / ' + m.mx + '°</b><small>' + esc(m.txt) + (m.pr >= 30 ? ' · pluie ' + m.pr + ' %' : '') + '</small></span><span class="mwear">' + m.wear.map(x => '<i title="' + esc(x[1]) + '">' + x[0] + '</i>').join('') + '</span></button>';
+}
+function moodBox(k){
+  const cur = moodOf(k.id);
+  return '<section class="sec moodbox"><h3>Comment tu te sens aujourd’hui ?</h3><div class="moods">' + MOODS.map(m => '<button class="mood' + (cur && cur[0] === m[0] ? ' on' : '') + '" data-act="mood" data-v="' + m[0] + '"><span>' + m[1] + '</span><small>' + m[2] + '</small></button>').join('') + '</div></section>';
+}
+function vMenu(){
+  const wd = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(today(), i)), me = actorId(), planOf = key => { const w = mondayOf(key.slice(0, 10)); return (S.menus[w] && S.menus[w].slots && S.menus[w].slots[key]) || null; };
+  let h = top('Menu de la semaine', 'Proposez vos idées et votez !', '<div class="toprow" style="margin-bottom:10px"><button class="back" data-act="home">‹ Retour</button></div>');
+  h += '<section class="band"><div class="wrap">' + pickActor();
+  h += '<h2 class="shoph">Le menu</h2><div class="mgrid">' + wd.map((d, i) => { const sl = (lunchDay(d) ? ['midi', 'soir'] : ['soir']); return '<div class="mday' + (d === today() ? ' now' : '') + '"><b>' + DLONG[dowOf(d)] + ' ' + (+d.slice(8)) + '</b>' + sl.map(x => { const key = d + '_' + x, p = planOf(key); return '<button class="mslot' + (S.mslot === key ? ' on' : '') + '" data-act="mslot" data-v="' + key + '"><small>' + x + '</small><span>' + (p ? esc(p.title) : '—') + '</span></button>'; }).join('') + '</div>'; }).join('') + '</div>';
+  if (S.mslot) h += '<div class="card"><h3>Choisir le plat pour ' + esc(S.mslot.replace('_', ' ').replace(/^(\d{4}-\d\d-(\d\d))/, (a, b, c) => DLONG[dowOf(b)] + ' ' + (+c))) + '</h3><div class="chips">' + S.plats.slice().sort((a, b) => Object.keys(b.votes || {}).length - Object.keys(a.votes || {}).length).map(p => '<button class="chip" data-act="mset" data-id="' + esc(p.id) + '">' + esc(p.title) + ' · ' + Object.keys(p.votes || {}).filter(x => p.votes[x]).length + ' ♥</button>').join('') + '<button class="chip" data-act="mset" data-id="">Vider</button></div><p class="muted">Les ingrédients du plat choisi s’ajoutent à la liste de courses.</p></div>';
+  h += '<h2 class="shoph">Les idées de plats</h2><div class="xadd"><input id="mpt" maxlength="50" placeholder="Une idée de plat ou de dessert" autocomplete="off"><button class="btn" data-act="madd">Proposer</button></div><input id="mpi" maxlength="200" class="ing" placeholder="Ingrédients (facultatif, séparés par des virgules)" autocomplete="off">';
+  h += '<ul class="plist">' + S.plats.slice().sort((a, b) => Object.keys(b.votes || {}).filter(x => b.votes[x]).length - Object.keys(a.votes || {}).filter(x => a.votes[x]).length).map(p => { const v = Object.keys(p.votes || {}).filter(x => p.votes[x]), mine = v.indexOf(me) >= 0;
+    return '<li><div><b>' + esc(p.title) + '</b><small>' + (p.by ? 'Idée de ' + esc(kname(p.by)) : '') + (p.ing ? ' · ' + esc(p.ing) : '') + '</small><div class="voters">' + v.map(id => { const kk = kids().find(x => x.id === id); return kk ? avatar(kk) : ''; }).join('') + '</div></div><button class="btn sm' + (mine ? '' : ' ghost') + '" data-act="mvote" data-id="' + esc(p.id) + '">♥ ' + v.length + '</button><button class="btn sm ghost" data-act="mdel" data-id="' + esc(p.id) + '" aria-label="Supprimer">×</button></li>'; }).join('') + '</ul>';
+  return h + '</div></section>' + foot();
+}
+function vCourses(){
+  const me = actorId(), todo = S.courses.filter(c => !c.done).sort((a, b) => (a.at || 0) - (b.at || 0)), got = S.courses.filter(c => c.done);
+  let h = top('Liste de courses', todo.length + ' article' + (todo.length > 1 ? 's' : '') + ' à acheter', '<div class="toprow" style="margin-bottom:10px"><button class="back" data-act="home">‹ Retour</button></div>');
+  h += '<section class="band"><div class="wrap">' + pickActor() + '<div class="tiles">' + GROC.map(g => '<button class="tile gt" data-act="cquick" data-v="' + esc(g[1]) + '" data-id="' + esc(g[0]) + '"><span class="gemo">' + g[0] + '</span><span>' + esc(g[1]) + '</span></button>').join('') + '</div>';
+  h += '<div class="xadd"><input id="cit" maxlength="60" placeholder="Autre chose…" autocomplete="off"><button class="btn" data-act="cadd">Ajouter</button></div>';
+  h += '<ul class="clist2">' + todo.map(c => '<li><button class="hwcb" data-act="ctog" data-id="' + esc(c.id) + '">' + ic('check') + '</button><span class="gemo">' + esc(c.emo || '🛒') + '</span><div><b>' + esc(c.text) + '</b><small>' + (c.by ? esc(kname(c.by)) : '') + (c.src ? ' · pour ' + esc(c.src) : '') + '</small></div><button class="xdel" data-act="cdel" data-id="' + esc(c.id) + '" aria-label="Retirer">×</button></li>').join('') + '</ul>';
+  if (!todo.length) h += '<p class="muted">La liste est vide.</p>';
+  if (got.length) h += '<h3 style="margin-top:22px">Dans le caddie (' + got.length + ')</h3><ul class="clist2 got">' + got.map(c => '<li><button class="hwcb on" data-act="ctog" data-id="' + esc(c.id) + '">' + ic('check') + '</button><span class="gemo">' + esc(c.emo || '🛒') + '</span><div><b>' + esc(c.text) + '</b></div></li>').join('') + '</ul><button class="btn ghost" data-act="cclear">Vider le caddie</button>';
+  return h + '</div></section>' + foot();
+}
+function mercisList(n){ return S.mercis.slice().sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, n).map(m => { const fk = kids().find(x => x.id === m.from), tk = kids().find(x => x.id === m.to); return '<button class="merci" data-act="say" data-v="' + esc((fk ? fk.name : 'Quelqu’un') + ' dit à ' + (tk ? tk.name : '') + ' : ' + m.text) + '">' + (fk ? avatar(fk) : '') + '<span class="arrow">→</span>' + (tk ? avatar(tk) : '') + '<span class="mt"><b>' + esc(m.text) + '</b><small>' + esc((fk ? fk.name : '') + ' à ' + (tk ? tk.name : '') + ' · ' + fmtD(new Date(m.at || 0).getFullYear() + '-' + pad2(new Date(m.at || 0).getMonth() + 1) + '-' + pad2(new Date(m.at || 0).getDate()))) + '</small></span></button>'; }).join(''); }
+function vMercis(){
+  const me = actorId(), to = S.mto || '';
+  let h = top('Le mur des mercis', 'Dites merci à ceux qui vous aident', '<div class="toprow" style="margin-bottom:10px"><button class="back" data-act="home">‹ Retour</button></div>');
+  h += '<section class="band"><div class="wrap">' + pickActor() + '<div class="card"><h3>Dire merci à…</h3><div class="actor">' + kids().filter(k => k.id !== me).map(k => '<button class="pk' + (to === k.id ? ' on' : '') + '" style="--k:' + col(k.color) + '" data-act="mto" data-v="' + esc(k.id) + '" aria-label="' + esc(k.name) + '">' + avatar(k) + '<small>' + esc(k.name) + '</small></button>').join('') + '</div>'
+    + (to ? '<div class="chips" style="margin-top:12px">' + MERCI.map(t => '<button class="chip big" data-act="msend" data-v="' + esc(t) + '">' + esc(t) + '</button>').join('') + '</div><div class="xadd"><input id="mtt" maxlength="80" placeholder="Ou écris ton merci…" autocomplete="off"><button class="btn" data-act="msendt">Envoyer</button></div>' : '') + '</div>';
+  h += '<div class="mlist">' + (mercisList(40) || '<p class="muted">Pas encore de merci. Soyez les premiers !</p>') + '</div>';
+  return h + '</div></section>' + foot();
+}
+function vPlanning(){
+  const e = S.evEdit || {who: [], days: [], emo: '⭐', time: '', title: '', date: ''};
+  let h = '<p class="muted">Activités régulières (rugby, escrime…) ou ponctuelles (anniversaire, médecin). Elles s’affichent sur l’accueil aujourd’hui et demain.</p>';
+  h += '<div class="card"><label class="f"><span>Activité</span><input id="evt" maxlength="50" placeholder="Ex. Rugby" autocomplete="off"></label><div class="f"><span>Image</span><div class="chips">' + EVEMO.map(x => '<button class="chip' + (e.emo === x ? ' on' : '') + '" data-act="evemo" data-v="' + x + '">' + x + '</button>').join('') + '</div></div>'
+    + '<div class="f"><span>Pour qui</span><div class="chips">' + kids().map(k => '<button class="chip' + (e.who.indexOf(k.id) >= 0 ? ' on' : '') + '" data-act="evwho" data-v="' + esc(k.id) + '">' + esc(k.name) + '</button>').join('') + '</div></div>'
+    + '<div class="f"><span>Chaque semaine le</span><div class="chips">' + DOW.map(x => '<button class="chip' + (e.days.indexOf(x.d) >= 0 ? ' on' : '') + '" data-act="evday" data-v="' + x.d + '">' + x.n + '</button>').join('') + '</div></div>'
+    + '<div class="row"><label class="f" style="flex:1"><span>Ou une seule fois le</span><input id="evd" type="date"></label><label class="f" style="flex:1"><span>Heure</span><input id="evh" type="time" value="14:00"></label></div><button class="btn" data-act="evadd">Ajouter</button></div>';
+  h += '<ul class="plist">' + (S.events || []).slice().sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1).map(x => '<li><span class="eemo">' + esc(x.emo || '⭐') + '</span><div><b>' + esc(x.title) + '</b><small>' + esc((x.date ? dayLabel(x.date) : 'chaque ' + (x.days || []).map(d => DLONG[d]).join(', ')) + (x.time ? ' à ' + x.time : '') + ((x.who || []).length ? ' · ' + x.who.map(kname).join(', ') : '')) + '</small></div><button class="btn sm ghost" data-act="evdel" data-id="' + esc(x.id) + '">Supprimer</button></li>').join('') + '</ul>';
+  return h;
+}
 function vBonus(){
   const all = allExtras(), wait = all.filter(x => x.st === 'wait'), seen = all.filter(x => x.st !== 'wait').slice(0, 15);
   const idd = x => esc(x.date + '|' + x.id);
@@ -1219,11 +1356,11 @@ function vSettings(){
 }
 function vParent(){
   const nw = allExtras().filter(x => x.st === 'wait').length;
-  const tabs = [['tasks','Tâches'],['bonus','Bonus' + (nw ? '<span class="badge">' + nw + '</span>' : '')],['warn','Avertissements'],['hw','Devoirs'],['dash','Tableau de bord'],['kids','Famille'],['scores','Scores'],['settings','Réglages']];
+  const tabs = [['tasks','Tâches'],['bonus','Bonus' + (nw ? '<span class="badge">' + nw + '</span>' : '')],['warn','Avertissements'],['hw','Devoirs'],['dash','Tableau de bord'],['plan','Planning'],['kids','Famille'],['scores','Scores'],['settings','Réglages']];
   const pm = kids().filter(k => k.role === 'parent').map(k => k.name), par = (pm.length ? pm : ((S.cfg && Array.isArray(S.cfg.parents)) ? S.cfg.parents : [])).filter(Boolean).join(' et ');
   let h = top(par ? 'Bonjour ' + par : 'Espace parents', 'Les changements arrivent en direct sur tous les appareils.', '<div class="toprow" style="margin-bottom:10px"><button class="back" data-act="home">‹ Fermer</button></div>');
   h += '<nav class="tabs">' + tabs.map(t => '<button class="tab' + (S.ptab === t[0] ? ' on' : '') + '" data-act="ptab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</nav>';
-  h += '<section class="band"><div class="wrap">' + ({tasks:vTasks, bonus:vBonus, warn:vWarn, hw:vHomework, dash:vDash, kids:vKids, scores:vScores, settings:vSettings}[S.ptab] || vTasks)() + '</div></section>';
+  h += '<section class="band"><div class="wrap">' + ({tasks:vTasks, bonus:vBonus, warn:vWarn, hw:vHomework, dash:vDash, plan:vPlanning, kids:vKids, scores:vScores, settings:vSettings}[S.ptab] || vTasks)() + '</div></section>';
   return h + foot();
 }
 function vWarnPop(){
@@ -1242,7 +1379,7 @@ function render(fromData){
   if (fromData && a && a.tagName === 'INPUT'){ dirty = true; return; }
   dirty = false;
   let h = S.note ? '<div class="note" role="status">' + esc(S.note) + '</div>' : '';
-  h += S.view === 'kid' ? vKid() : S.view === 'parent' ? vParent() : S.view === 'bilan' ? vBilan() : S.view === 'journal' ? vJournal() : S.view === 'shop' ? vShop() : S.view === 'routine' ? vRoutine() : vHome();
+  h += S.view === 'kid' ? vKid() : S.view === 'parent' ? vParent() : S.view === 'bilan' ? vBilan() : S.view === 'journal' ? vJournal() : S.view === 'shop' ? vShop() : S.view === 'routine' ? vRoutine() : S.view === 'menu' ? vMenu() : S.view === 'courses' ? vCourses() : S.view === 'mercis' ? vMercis() : vHome();
   if (S.view === 'home' || S.view === 'kid'){
     const all = warnsOf(today()), mx = Math.max(0, ...kids().map(k => all.filter(w => w.kid === k.id).length));
     h += '<button class="pfab" data-act="parent" aria-label="Espace parents">' + ic('cle') + '<span>Parents</span></button>';
@@ -1273,7 +1410,7 @@ function act(a, v, id){
   if (a !== 'tog') S.note = '';
   const e = S.edit;
   switch (a){
-    case 'home': S.view = 'home'; S.edit = null; S.xtext = ''; break;
+    case 'home': S.view = 'home'; S.edit = null; S.xtext = ''; S.actor = ''; S.kid = null; break;
     case 'xsug': { addExtra(v); sfx('claim'); confetti(false); const kk = kids().find(x => x.id === S.kid); if (kk && kk.pics) say('C’est noté : ' + v + '. Papa ou maman vont regarder.'); break; }
     case 'say': say(v || ''); return;
     case 'hclaim': {
@@ -1305,6 +1442,35 @@ function act(a, v, id){
     case 'wclose': S.warnOpen = false; break;
     case 'infox': S.info = null; break;
     case 'showdone': S.showDone = !S.showDone; break;
+    case 'go': S.goBack = S.view; S.view = v; S.mslot = null; S.mto = ''; if (!S.actor && S.kid && S.goBack === 'kid') S.actor = S.kid; window.scrollTo(0, 0); break;
+    case 'actor': S.actor = v; if (S.mto === v) S.mto = ''; break;
+    case 'mood': { if (!db) return; const dt = today(), key = S.kid, o = {}; o[key] = v; const dd = Object.assign({}, S.moods[dt] || {}); dd[key] = v; S.moods = Object.assign({}, S.moods); S.moods[dt] = dd; write('moods/' + dt, () => db.doc('moods/' + dt).get().then(s0 => s0.exists ? db.doc('moods/' + dt).update(o) : db.doc('moods/' + dt).set(o))); S.moodEdit = false; const kk = kids().find(x => x.id === S.kid), m = MOODS.filter(x => x[0] === v)[0]; if (kk && kk.pics && m) say(m[2]); beep(SFX.claim); break; }
+    case 'moodedit': S.moodEdit = true; break;
+    case 'madd': { if (!db) return; const t = ((document.getElementById('mpt') || {}).value || '').trim(), ing = ((document.getElementById('mpi') || {}).value || '').trim(); if (!t){ S.note = 'Écris une idée de plat.'; break; } const id0 = gid(), me = actorId(), votes = {}; if (me) votes[me] = true; const val = {title: t.slice(0, 50), ing: ing.slice(0, 200), by: me, votes: votes, at: Date.now()}; S.plats = S.plats.concat([Object.assign({id: id0}, val)]); write('plats/' + id0, () => db.doc('plats/' + id0).set(val)); confetti(false); break; }
+    case 'mvote': { if (!db) return; const me = actorId(); if (!me){ S.note = 'Touche d’abord ton visage en haut.'; break; } const p = S.plats.filter(x => x.id === id)[0]; if (!p) break; const on = !(p.votes && p.votes[me]); p.votes = Object.assign({}, p.votes || {}); p.votes[me] = on; const o = {votes: {}}; o.votes[me] = on; write('plats/' + id, () => db.doc('plats/' + id).update(o)); if (on) beep(SFX.claim); break; }
+    case 'mdel': { if (!db) return; const p = S.plats.filter(x => x.id === id)[0]; if (!p) break; if (p.by !== actorId() && !parentOk({a: 'mdel', id: id, msg: 'Un parent confirme la suppression.'})) break; S.plats = S.plats.filter(x => x.id !== id); write('plats/' + id, () => db.doc('plats/' + id).delete()); break; }
+    case 'mslot': if (!parentOk({a: 'mslot', v: v, msg: 'Les parents choisissent le menu.'})) break; S.mslot = S.mslot === v ? null : v; break;
+    case 'mset': { if (!db || !S.mslot) return; const wk = mondayOf(S.mslot.slice(0, 10)), p = S.plats.filter(x => x.id === id)[0], o = {slots: {}}; o.slots[S.mslot] = p ? {pid: p.id, title: p.title} : null;
+      const cur = Object.assign({}, S.menus[wk] || {}); cur.slots = Object.assign({}, cur.slots || {}); cur.slots[S.mslot] = o.slots[S.mslot]; S.menus = Object.assign({}, S.menus); S.menus[wk] = cur;
+      write('menus/' + wk, () => db.doc('menus/' + wk).get().then(s0 => s0.exists ? db.doc('menus/' + wk).update(o) : db.doc('menus/' + wk).set(o)));
+      if (p && p.ing){ p.ing.split(',').map(x => x.trim()).filter(Boolean).slice(0, 20).forEach(x => { if (S.courses.some(c => !c.done && c.text.toLowerCase() === x.toLowerCase())) return; const cid = gid(), cv = {text: x.slice(0, 60), by: '', src: p.title, emo: '🛒', done: false, at: Date.now()}; S.courses = S.courses.concat([Object.assign({id: cid}, cv)]); write('courses/' + cid, () => db.doc('courses/' + cid).set(cv)); }); S.note = 'Ingrédients ajoutés à la liste de courses.'; }
+      S.mslot = null; break; }
+    case 'cquick': case 'cadd': { if (!db) return; let t = v, emo = id || '🛒'; if (a === 'cadd'){ t = ((document.getElementById('cit') || {}).value || '').trim(); emo = '🛒'; } if (!t){ S.note = 'Écris un article.'; break; }
+      if (S.courses.some(c => !c.done && c.text.toLowerCase() === t.toLowerCase())){ S.note = t + ' est déjà sur la liste.'; break; }
+      const cid = gid(), cv = {text: t.slice(0, 60), by: actorId(), emo: emo, done: false, at: Date.now()}; S.courses = S.courses.concat([Object.assign({id: cid}, cv)]); write('courses/' + cid, () => db.doc('courses/' + cid).set(cv)); beep(SFX.claim); const kk = kids().find(x => x.id === actorId()); if (kk && kk.pics) say('C’est noté : ' + t); break; }
+    case 'ctog': { if (!db) return; const c = S.courses.filter(x => x.id === id)[0]; if (!c) break; c.done = !c.done; write('courses/' + id, () => db.doc('courses/' + id).update({done: c.done})); break; }
+    case 'cdel': { if (!db) return; S.courses = S.courses.filter(x => x.id !== id); write('courses/' + id, () => db.doc('courses/' + id).delete()); break; }
+    case 'cclear': { if (!db) return; S.courses.filter(c => c.done).forEach(c => write('courses/' + c.id, () => db.doc('courses/' + c.id).delete())); S.courses = S.courses.filter(c => !c.done); break; }
+    case 'mto': S.mto = v; break;
+    case 'msend': case 'msendt': { if (!db) return; const me = actorId(); if (!me){ S.note = 'Touche d’abord ton visage en haut.'; break; } let t = v; if (a === 'msendt') t = ((document.getElementById('mtt') || {}).value || '').trim(); if (!t || !S.mto) break;
+      const mid = gid(), mv = {from: me, to: S.mto, text: t.slice(0, 80), at: Date.now()}; S.mercis = S.mercis.concat([Object.assign({id: mid}, mv)]); write('mercis/' + mid, () => db.doc('mercis/' + mid).set(mv)); confetti(true); beep(SFX.all); const kk = kids().find(x => x.id === me); if (kk && kk.pics) say('Merci envoyé à ' + kname(S.mto) + ' !'); S.mto = ''; break; }
+    case 'evemo': S.evEdit = Object.assign({who: [], days: [], emo: '⭐'}, S.evEdit || {}); S.evEdit.emo = v; break;
+    case 'evwho': { S.evEdit = Object.assign({who: [], days: [], emo: '⭐'}, S.evEdit || {}); const i = S.evEdit.who.indexOf(v); if (i >= 0) S.evEdit.who.splice(i, 1); else S.evEdit.who.push(v); break; }
+    case 'evday': { S.evEdit = Object.assign({who: [], days: [], emo: '⭐'}, S.evEdit || {}); const d = +v, i = S.evEdit.days.indexOf(d); if (i >= 0) S.evEdit.days.splice(i, 1); else S.evEdit.days.push(d); break; }
+    case 'evadd': { if (!db) return; const e0 = S.evEdit || {who: [], days: [], emo: '⭐'}, t = ((document.getElementById('evt') || {}).value || '').trim(), dte = (document.getElementById('evd') || {}).value || '', tm = (document.getElementById('evh') || {}).value || '';
+      if (!t || (!dte && !e0.days.length)){ S.note = 'Donne un nom et un jour (ou une date).'; break; }
+      const eid = gid(), ev = {title: t.slice(0, 50), emo: e0.emo || '⭐', who: e0.who || [], days: dte ? [] : e0.days, date: dte, time: /^\d\d:\d\d$/.test(tm) ? tm : ''}; S.events = S.events.concat([Object.assign({id: eid}, ev)]); write('events/' + eid, () => db.doc('events/' + eid).set(ev)); S.evEdit = null; S.note = 'Activité ajoutée.'; break; }
+    case 'evdel': { if (!db) return; S.events = S.events.filter(x => x.id !== id); write('events/' + id, () => db.doc('events/' + id).delete()); break; }
     case 'froutine': e.routine = v || ''; break;
     case 'fschool': e.school = v === '1'; break;
     case 'holimode': setCfg({holidayMode: v}); break;
@@ -1410,7 +1576,7 @@ function act(a, v, id){
     case 'xval': { if (!db) return; const b = id.indexOf('|'), dt = id.slice(0, b), eid = id.slice(b + 1);
       const val = v === 'no' ? {st: 'no', p: 0} : v === 'undo' ? {st: 'wait', p: 0} : {st: 'ok', p: Math.max(1, Math.min(3, +v || 1))};
       const x = {}; x[eid] = val; localX(dt, eid, val); dayWrite(dt, {extras: x}); break; }
-    case 'kid': { S.view = 'kid'; S.kid = id; S.kday = null; S.showDone = false; S.badgePop = null; window.scrollTo(0, 0); const kk = kids().find(x => x.id === id);
+    case 'kid': { S.view = 'kid'; S.kid = id; S.actor = id; S.moodEdit = false; S.kday = null; S.showDone = false; S.badgePop = null; window.scrollTo(0, 0); const kk = kids().find(x => x.id === id);
       if (kk && kk.pics){
         const g = S.greet[kk.id] === today(); S.greet[kk.id] = today();
         const nd = req(tasksFor(kk.id, today())).filter(t => tDone(today(), t, kk.id)).length;
@@ -1438,7 +1604,7 @@ function act(a, v, id){
     case 'pin':
       S.pinErr = false;
       if (v === '<') S.pin = S.pin.slice(0, -1); else if (S.pin.length < 4) S.pin += v;
-      if (S.pin.length === 4){ if (S.pin === pinNow() && S.pinAction){ const pa = S.pinAction; S.pinAction = null; S.pinOpen = false; S.unlock = true; act(pa.a, pa.v, pa.id); S.unlock = false; return; } else if (S.pin === pinNow()){ S.pinOpen = false; S.view = 'parent'; S.edit = null; window.scrollTo(0, 0); } else { S.pinErr = true; S.pin = ''; } }
+      if (S.pin.length === 4){ if (S.pin === pinNow()) S.parentUntil = Date.now() + 600000; if (S.pin === pinNow() && S.pinAction){ const pa = S.pinAction; S.pinAction = null; S.pinOpen = false; S.unlock = true; act(pa.a, pa.v, pa.id); S.unlock = false; return; } else if (S.pin === pinNow()){ S.pinOpen = false; S.view = 'parent'; S.edit = null; window.scrollTo(0, 0); } else { S.pinErr = true; S.pin = ''; } }
       break;
     case 'ptab': S.ptab = v; S.edit = null; break;
     case 'cancel': S.edit = null; break;
@@ -1497,7 +1663,7 @@ app.addEventListener('click', ev => {
 
 setInterval(() => {
   const idle = Date.now() - S.last;
-  if ((S.view === 'kid' || S.view === 'journal' || S.view === 'shop' || S.view === 'routine') && idle > 180000){ S.view = 'home'; S.xtext = ''; render(); }
+  if (['kid', 'journal', 'shop', 'routine', 'menu', 'courses', 'mercis'].indexOf(S.view) >= 0 && idle > 180000){ S.actor = ''; S.view = 'home'; S.xtext = ''; render(); }
   else if (S.view === 'parent' && idle > 600000){ S.view = 'home'; S.edit = null; render(); }
   if (S.day !== today()){ S.day = today(); render(); }
 }, 15000);
@@ -1529,6 +1695,12 @@ if (window.claude && window.claude.use) window.claude.use('tts').then(t => { tts
   db.collection('buys').onSnapshot(s => { S.buys = s.docs.map(d => Object.assign({id: d.id}, d.data())); render(true); }, () => {});
   db.collection('uses').onSnapshot(s => { S.uses = s.docs.map(d => Object.assign({id: d.id}, d.data())); render(true); }, () => {});
   db.collection('hw').onSnapshot(s => { S.hw = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.kid && x.due); render(true); }, () => {});
+  db.collection('plats').onSnapshot(s => { S.plats = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.title); render(true); }, () => {});
+  db.collection('menus').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); S.menus = o; render(true); }, () => {});
+  db.collection('courses').onSnapshot(s => { S.courses = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.text); render(true); }, () => {});
+  db.collection('mercis').onSnapshot(s => { S.mercis = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.text && x.to); render(true); }, () => {});
+  db.collection('events').onSnapshot(s => { S.events = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.title); render(true); }, () => {});
+  db.collection('moods').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); S.moods = o; render(true); }, () => {});
   db.collection('hwpics').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); S.hwpics = o; render(true); }, () => {});
 }).catch(() => { S.status = 'off'; render(true); });
 }
