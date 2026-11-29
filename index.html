@@ -731,6 +731,37 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .hbd{background:#fff;border:2.5px solid var(--ol);border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#2a2440}
 .hbd .bdg{width:48px;height:56px}.hbd small{font-size:12px;color:#5e5873;font-weight:700}
 @media(max-width:600px){.hw{grid-template-columns:92px minmax(0,1fr) 54px}.hwl{font-size:12px}}
+.etabar{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+.eta{display:flex;align-items:center;gap:10px;background:#fff;border:2.5px solid var(--ol);box-shadow:0 3px 0 var(--ol);border-left:10px solid var(--k);border-radius:18px;padding:6px 12px;color:#2a2440;font-size:17px}
+.eta .av.face{width:44px;height:44px}
+.keta{position:absolute;top:8px;left:8px;background:#fff;color:#2a2440;border:2px solid var(--ol);border-radius:12px;padding:1px 7px;font-size:12px;font-weight:800}
+.etabox{background:#fff;border:2.5px solid var(--ol);box-shadow:0 3px 0 var(--ol);border-radius:22px;padding:14px;margin-bottom:16px;color:#2a2440}
+.etabox h3{font-size:20px;margin-bottom:8px}.etabox .chips{display:flex;flex-wrap:wrap;gap:8px}.etabox .chip small{font-weight:700;opacity:.7}
+.etarow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.etarow input{font:inherit;font-size:18px;padding:8px 12px;border-radius:12px;min-height:44px;background:#fff;color:#2a2440}
+.etanow{margin:0 0 8px}
+.duopick{text-align:center}.duopick h2{margin-bottom:14px}
+.duol{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.duob{background:#fff;border:3px solid #2a2440;box-shadow:0 4px 0 #2a2440;border-radius:22px;padding:12px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:110px;font-size:18px}
+.duob .av.face{width:70px;height:70px}
+.duoh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.duop{display:flex;align-items:center;gap:6px;background:#fff;border:3px solid #2a2440;border-radius:18px;padding:4px 10px;opacity:.55}
+.duop.on{opacity:1;box-shadow:0 0 0 4px var(--k)}
+.duop .av.face{width:38px;height:38px}.duop span{font:700 22px Fredoka,sans-serif}
+.duovs{font-weight:800;color:#5e5873}
+@media(max-width:600px){.duoh{gap:6px}.duop{padding:3px 7px;gap:4px}.duop b{font-size:14px}.duop .av.face{width:30px;height:30px}.duovs{font-size:13px}}
+.tmsg{font:600 20px Fredoka,sans-serif;margin-bottom:10px;text-align:center}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(86vw,360px)}
+.tcell{aspect-ratio:1;min-height:90px;background:#fff;border:3px solid #2a2440;border-radius:18px;font-size:clamp(40px,12vw,64px);box-shadow:0 4px 0 #2a2440}
+.tcell.win{background:#ffe07a}
+.p4grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;background:#2d7ff9;border:3px solid #2a2440;border-radius:16px;padding:7px;width:min(94vw,480px)}
+.p4c{aspect-ratio:1;min-height:36px;border-radius:50%;background:#fff;border:2px solid #2a2440;padding:0}
+.p4c.p0{background:#ff4d4d}.p4c.p1{background:#ffd23c}
+.duelbody{padding:0!important;justify-content:stretch!important;align-items:stretch!important}
+.dz{flex:1;border:0;border-top:4px solid #2a2440;background:var(--k);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font:700 30px Fredoka,sans-serif}
+.dz.top{transform:rotate(180deg);border-top:0}
+.dz .dzn{font-size:20px;opacity:.9}
+.dz.go{background:#2fbf71}.dz.bad{background:#d93b30}.dz.ok{background:#ffd35c;color:#2a2440}
 /* -- toutes les pages -- */
 .top{border-bottom:3px solid var(--ol);border-radius:0 0 28px 28px}
 .top.pg-chat{--pg:#9fd0ff}.top.pg-mercis{--pg:#ffb8cc}.top.pg-planning{--pg:#a9e7c3}.top.pg-menu{--pg:#ffd35c}.top.pg-courses{--pg:#ffc59a}.top.pg-journal{--pg:#cdbdff}.top.pg-parent,.top.pg-routine{--pg:#dfe3f0}.top.pg-bilan{--pg:#ffd35c}
@@ -765,6 +796,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea{border:2
 
 .av.face .avb [fill]:not([stroke]):not([opacity]),.av.face .acc [fill]:not([stroke]):not([opacity]){stroke:#2a2440;stroke-width:1.6;stroke-linejoin:round;paint-order:stroke}
 .av.face{overflow:visible}
+.stk{width:32px;height:32px;flex:none}
 .ktl{display:flex;flex-direction:column;gap:5px;width:100%;margin-top:6px;text-align:left}
 .kti{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.85);border-radius:12px;padding:5px 8px;font-size:14px;font-weight:800;line-height:1.2;color:#2a2440}
 .kti i{width:22px;height:22px;flex:0 0 22px;border-radius:50%;border:2.5px solid var(--ol);background:#fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center}
@@ -959,7 +991,7 @@ const keyOf = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d
 const today = () => keyOf(new Date());
 const gid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const col = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : COLORS[0];
-const S = {cfg:null, tasks:[], days:{}, pend:{}, status:'loading', view:'home', kid:null, ptab:'tasks', edit:null, pinOpen:false, pin:'', pinErr:false, confirm:null, pop:null, note:'', xtext:'', greet:{}, plats:[], menus:{}, courses:[], mercis:[], events:[], moods:{}, meteo:null, parentUntil:0, looks:{}, buys:[], uses:[], hw:[], hwpics:{}, rwDay:6, hwKid:'', hwDate:'', last:Date.now(), day:today()};
+const S = {cfg:null, tasks:[], days:{}, pend:{}, status:'loading', view:'home', kid:null, ptab:'tasks', edit:null, pinOpen:false, pin:'', pinErr:false, confirm:null, pop:null, note:'', xtext:'', greet:{}, plats:[], menus:{}, courses:[], mercis:[], events:[], moods:{}, etas:{}, meteo:null, parentUntil:0, looks:{}, buys:[], uses:[], hw:[], hwpics:{}, rwDay:6, hwKid:'', hwDate:'', last:Date.now(), day:today()};
 let db = null, dirty = false, tts = null;
 let actx = null;
 const SFX = {
@@ -1355,20 +1387,20 @@ function top(title, sub, extra, k){
 }
 function foot(){
   const st = {loading:'Connexion…', ok:'Synchronisé en direct', slow:'Connexion lente : les données peuvent ne pas être à jour', off:'Code famille manquant : ouvre le lien famille', err:'Connexion perdue, recharge la page'}[S.status];
-  return '<div class="foot"><span>' + esc(st) + ' · v43</span><button class="lnk" data-act="parent">Espace parents</button></div>';
+  return '<div class="foot"><span>' + esc(st) + ' · v45</span><button class="lnk" data-act="parent">Espace parents</button></div>';
 }
 
 function vHome(){
   const ks = kids(), dt = today();
   let h = top('Happy Family', niceDate(), wxBadge());
   if (!ks.length) h += '<section class="band"><div class="wrap empty"><p>' + (S.status === 'loading' ? 'Chargement…' : 'Personne pour l’instant.') + '</p>' + (S.status === 'loading' ? '' : '<button class="btn" data-act="parent">Configurer dans l’espace parents</button>') + '</div></section>';
-  else h += '<section class="band"><div class="wrap">' + ((new Date().getDay() === 0 && new Date().getHours() >= 17) ? '<button class="goal win" data-act="bilan" style="margin-bottom:18px">' + ic('etoile') + '<div><b>Dimanche soir : c’est l’heure du bilan !</b><small>Touchez ici pour voir la semaine de chacun.</small></div></button>' : '') + (offOf(dt) ? '<div class="goal win" style="margin-bottom:18px">' + ic('etoile') + '<div><b>' + esc(offOf(dt).label || 'Journée off') + '</b><small>Pas de tâches aujourd’hui. Profitez bien !</small></div></div>' : '') + (holiOf(dt) && holiMode() !== 'none' ? '<p class="holi">' + esc(holiOf(dt)[2]) + ' (zone B)</p>' : '') + '<h2 class="ask">Qui es-tu ?</h2><div class="kids" style="grid-template-columns:repeat(' + Math.min(4, ks.length) + ',minmax(0,1fr))">' + ks.filter(k => k.role !== 'parent').concat(ks.filter(k => k.role === 'parent')).map(k => {
+  else h += '<section class="band"><div class="wrap">' + ((new Date().getDay() === 0 && new Date().getHours() >= 17) ? '<button class="goal win" data-act="bilan" style="margin-bottom:18px">' + ic('etoile') + '<div><b>Dimanche soir : c’est l’heure du bilan !</b><small>Touchez ici pour voir la semaine de chacun.</small></div></button>' : '') + (offOf(dt) ? '<div class="goal win" style="margin-bottom:18px">' + ic('etoile') + '<div><b>' + esc(offOf(dt).label || 'Journée off') + '</b><small>Pas de tâches aujourd’hui. Profitez bien !</small></div></div>' : '') + (holiOf(dt) && holiMode() !== 'none' ? '<p class="holi">' + esc(holiOf(dt)[2]) + ' (zone B)</p>' : '') + etaBanner() + '<h2 class="ask">Qui es-tu ?</h2><div class="kids" style="grid-template-columns:repeat(' + Math.min(4, ks.length) + ',minmax(0,1fr))">' + ks.filter(k => k.role !== 'parent').concat(ks.filter(k => k.role === 'parent')).map(k => {
     const ts = req(tasksFor(k.id, dt)), n = ptsDay(dt, k.id), tot = Math.max(n, ts.reduce((a, t) => a + Math.max(1, +t.pts || 1), 0));
-    return '<button class="kid" style="--k:' + col(k.color) + ';--kt:' + tint(col(k.color)) + '" data-act="kid" data-id="' + esc(k.id) + '">' + avatar(k, null, 1) + (msgUnread(k.id) ? '<span class="kmsg">💬 ' + msgUnread(k.id) + '</span>' : '') + '<span class="kn">' + esc(k.name) + (moodOf(k.id) ? ' <span class="kmood">' + moodOf(k.id)[1] + '</span>' : '') + '</span>' + (function(){ const n = warnsOf(dt).filter(w => w.kid === k.id).length; return n ? '<span class="wb ' + LEVEL[Math.min(3, n)].c + '">' + ic('warn') + n + '</span>' : ''; })() + '' + '<span class="bar"><i style="width:' + (tot ? Math.round(n / tot * 100) : 0) + '%"></i></span><span class="km">' + n + ' / ' + tot + ' aujourd’hui</span>' + (function(){ const lst = ts.slice().sort((a, b) => tDone(dt, a, k.id) - tDone(dt, b, k.id)), mx = 5, sh = lst.slice(0, mx); return sh.length ? '<span class="ktl">' + sh.map(x => { const d = tDone(dt, x, k.id); return '<span class="kti' + (d ? ' d' : '') + '"><i>' + (d ? ic('check') : '') + '</i><span>' + esc(x.title) + '</span></span>'; }).join('') + (lst.length > mx ? '<span class="ktm">+ ' + (lst.length - mx) + ' autre' + (lst.length - mx > 1 ? 's' : '') + '</span>' : '') + '</span>' : ''; })() + '</button>';
+    return '<button class="kid" style="--k:' + col(k.color) + ';--kt:' + tint(col(k.color)) + '" data-act="kid" data-id="' + esc(k.id) + '">' + avatar(k, null, 1) + (etaOf(k.id) ? '<span class="keta">🏠 ' + etaOf(k.id).t.replace(':', 'h') + '</span>' : '') + (msgUnread(k.id) ? '<span class="kmsg">💬 ' + msgUnread(k.id) + '</span>' : '') + '<span class="kn">' + esc(k.name) + (moodOf(k.id) ? ' <span class="kmood">' + moodOf(k.id)[1] + '</span>' : '') + '</span>' + (function(){ const n = warnsOf(dt).filter(w => w.kid === k.id).length; return n ? '<span class="wb ' + LEVEL[Math.min(3, n)].c + '">' + ic('warn') + n + '</span>' : ''; })() + '' + '<span class="bar"><i style="width:' + (tot ? Math.round(n / tot * 100) : 0) + '%"></i></span><span class="km">' + n + ' / ' + tot + ' aujourd’hui</span>' + (function(){ const lst = ts.slice().sort((a, b) => tDone(dt, a, k.id) - tDone(dt, b, k.id)), mx = 5, sh = lst.slice(0, mx); return sh.length ? '<span class="ktl">' + sh.map(x => { const d = tDone(dt, x, k.id); return '<span class="kti' + (d ? ' d' : '') + '"><i>' + (d ? ic('check') : '') + '</i><span>' + esc(x.title) + '</span></span>'; }).join('') + (lst.length > mx ? '<span class="ktm">+ ' + (lst.length - mx) + ' autre' + (lst.length - mx > 1 ? 's' : '') + '</span>' : '') + '</span>' : ''; })() + '</button>';
   }).join('') + '</div>';
     loadMeteo();
     const ntodo = S.courses.filter(c => !c.done).length;
-    { const nav = '<div class="hnav"><button class="hn" data-act="chat">' + stk('msg') + '<span>Messages</span></button><button class="hn" data-act="go" data-v="mercis">' + stk('merci') + '<span>Mercis</span></button><button class="hn" data-act="go" data-v="planning">' + stk('plan') + '<span>Planning</span></button><button class="hn" data-act="go" data-v="menu">' + stk('menu') + '<span>Menu</span></button><button class="hn" data-act="go" data-v="courses">' + stk('courses') + '<span>Courses</span>' + (ntodo ? '<span class="hbdg" style="background:#ffd35c;color:#2a2440">' + ntodo + '</span>' : '') + '</button><button class="hn" data-act="journal">' + stk('qui') + '<span>Qui a fait ?</span></button></div>'; const hi = h.indexOf('</div></header>'); if (hi >= 0) h = h.slice(0, hi).replace('<header class="top"', '<header class="top hm"').replace('<h1>', '<div class="ttl"><h1>' + stk('house')) + '</div>' + nav + h.slice(hi); else h += nav; }
+    { const nav = '<div class="hnav"><button class="hn" data-act="chat">' + stk('msg') + '<span>Messages</span></button><button class="hn" data-act="go" data-v="mercis">' + stk('merci') + '<span>Mercis</span></button><button class="hn" data-act="go" data-v="planning">' + stk('plan') + '<span>Planning</span></button><button class="hn" data-act="go" data-v="menu">' + stk('menu') + '<span>Menu</span></button><button class="hn" data-act="go" data-v="courses">' + stk('courses') + '<span>Courses</span>' + (ntodo ? '<span class="hbdg" style="background:#ffd35c;color:#2a2440">' + ntodo + '</span>' : '') + '</button><button class="hn" data-act="journal">' + stk('qui') + '<span>Qui a fait ?</span></button></div>'; const hi = h.indexOf('</div></header>'); if (hi >= 0) h = h.slice(0, hi).replace('<header class="top', '<header class="top hm').replace('<h1>', '<div class="ttl"><h1>' + stk('house')) + '</div>' + nav + h.slice(hi); else h += nav; }
     h += specialBox();
     { const tdy = eventsOn(dt), tmw = eventsOn(addDays(dt, 1)), wk = mondayOf(dt), pl = (S.menus[wk] && S.menus[wk].slots) || {}, now0 = new Date().getHours() < 14 && lunchDay(dt) ? 'midi' : 'soir', meal = pl[dt + '_' + now0];
       h += '<div class="hinfo">' + (meal ? '<button class="meteo" data-act="go" data-v="menu"><span class="memo">🍽️</span><span class="mtxt"><b>Ce ' + now0 + ' : ' + esc(meal.title) + '</b><small>Voir le menu de la semaine</small></span></button>' : '') + '</div>';
@@ -1390,6 +1422,15 @@ function vHome(){
   return h + foot();
 }
 
+function etaOf(kid){ const e = (S.etas[today()] || {})[kid]; if (!e || !e.t) return null; const p = e.t.split(':'), d = new Date(); d.setHours(+p[0], +p[1], 0, 0); if (Date.now() > d.getTime() + 20 * 60000) return null; return {t: e.t, ms: d.getTime(), home: e.home}; }
+function etaTxt(e){ const m = Math.round((e.ms - Date.now()) / 60000); return e.t.replace(':', 'h') + (m > 0 ? ' · dans ' + (m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60 ? pad2(m % 60) : '') : m + ' min') : ' · bientôt là'); }
+function etaBanner(){ const L = kids().map(k => [k, etaOf(k.id)]).filter(x => x[1]); return L.length ? '<div class="etabar">' + L.map(x => '<div class="eta" style="--k:' + col(x[0].color) + '">' + avatar(x[0]) + '<span><b>' + esc(x[0].name) + ' rentre à ' + esc(etaTxt(x[1])) + '</b></span></div>').join('') + '</div>' : ''; }
+function etaBox(k){
+  const e = etaOf(k.id), now = new Date(), opts = [15, 30, 45, 60, 90, 120].map(m => { const d = new Date(now.getTime() + m * 60000), mm = Math.ceil(d.getMinutes() / 5) * 5, d2 = new Date(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours(), mm); return d2.getDate() !== now.getDate() ? null : [m < 60 ? m + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) : ''), pad2(d2.getHours()) + ':' + pad2(d2.getMinutes())]; }).filter(Boolean);
+  let h = '<div class="etabox"><h3>🏠 Je serai à la maison à…</h3>' + (e ? '<p class="etanow">Prévu : <b>' + esc(etaTxt(e)) + '</b></p>' : '') + '<div class="chips">' + opts.map(o => '<button class="chip" data-act="etaset" data-v="' + o[1] + '">dans ' + o[0] + ' <small>(' + o[1].replace(':', 'h') + ')</small></button>').join('') + '</div>';
+  h += '<div class="etarow"><input type="time" id="etain" value="' + (e ? e.t : '') + '" aria-label="Heure d’arrivée"><button class="btn sm" data-act="etaset">Valider l’heure</button>' + (e ? '<button class="btn sm ghost" data-act="etaclr">Je suis rentré·e</button>' : '') + '</div><p class="muted" style="margin:6px 0 0;font-size:14px">Toute la famille le verra sur l’accueil, et un message est envoyé à tous.</p></div>';
+  return h;
+}
 function vHisto(){
   const k = kids().find(x => x.id === S.kid);
   if (!k){ S.view = 'home'; return vHome(); }
@@ -1414,11 +1455,12 @@ function vKid(){
   const k = kids().find(x => x.id === S.kid);
   if (!k){ S.view = 'home'; return vHome(); }
   const dt = today(), all = tasksFor(k.id, dt), ts = req(all), n = ts.filter(t => tDone(dt, t, k.id)).length, wd = weekDates(), ws = weekState(k);
-  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb' + (msgUnread(k.id) ? ' hot' : '') + '" data-act="chat">💬' + (msgUnread(k.id) ? ' ' + msgUnread(k.id) : ' Messages') + '</button>' + (allCredits(k.id) ? '<button class="back shopb" data-act="shop">🎮 Jouer · ' + allCredits(k.id) + '</button>' : '') + '<button class="back shopb" data-act="shop"><span class="hemo" style="font-size:18px">🛍️</span> Boutique · ' + Math.max(0, balance(k.id)) + '</button><button class="back shopb" data-act="histo">📈 Historique</button></div>'
+  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb' + (msgUnread(k.id) ? ' hot' : '') + '" data-act="chat">💬' + (msgUnread(k.id) ? ' ' + msgUnread(k.id) : ' Messages') + '</button>' + (allCredits(k.id) ? '<button class="back shopb" data-act="shop">🎮 Jouer · ' + allCredits(k.id) + '</button>' : '') + '<button class="back shopb" data-act="shop"><span class="hemo" style="font-size:18px">🛍️</span> Boutique · ' + Math.max(0, balance(k.id)) + '</button><button class="back shopb" data-act="etaopen">🏠 ' + (etaOf(k.id) ? etaOf(k.id).t.replace(':', 'h') : 'Je rentre à…') + '</button><button class="back shopb" data-act="histo">📈 Historique</button></div>'
     + '<div class="score">' + starsRow(weekPts(k.id), 'hdr') + '<span>' + weekPts(k.id) + ' points cette semaine · ' + totalPts(k.id) + ' en tout</span></div>'
     + (k.pics ? '<div class="stars" aria-label="' + n + ' sur ' + ts.length + '">' + ts.map(t => ic('etoile', tDone(dt, t, k.id) ? 'on' : '')).join('') + '</div>' : '')
     + '<div class="week">' + wd.map((d, i) => '<button class="day' + (d === dt ? ' now' : '') + (d > dt ? ' fut' : '') + (ws.marks[i] ? ' ' + ws.marks[i] : '') + (d === (S.kday || dt) ? ' sel' : '') + '"' + (d > dt ? ' disabled' : '') + ' data-act="kday" data-v="' + d + '" aria-label="' + esc(dayLabel(d)) + '"><b>' + DOW[i].l + '</b><span>' + (d > dt ? '' : ptsDay(d, k.id)) + '</span></button>').join('') + '</div></div></header>';
   h += '<section class="band" style="--k:' + col(k.color) + '"><div class="wrap">';
+  if (S.etaOpen) h += etaBox(k);
   if (!moodOf(k.id) || S.moodEdit) h += moodBox(k); else h += '<button class="moodsmall" data-act="moodedit">' + moodOf(k.id)[1] + ' Aujourd’hui je me sens ' + esc(moodOf(k.id)[2].toLowerCase()) + ' · changer</button>';
   { loadMeteo(); const evs = eventsOn(dt).concat(eventsOn(addDays(dt, 1)).map(x => Object.assign({}, x, {tm: 1}))).filter(x => !(x.who || []).length || x.who.indexOf(k.id) >= 0);
     const mc = '';
@@ -1561,7 +1603,10 @@ const GAMES = [
   {id:'blocs', name:'Les blocs', emo:'🧱', cost:3, desc:'Empile les blocs et fais des lignes'},
   {id:'simon', name:'Simon', emo:'🎵', cost:2, desc:'Répète la suite de couleurs'},
   {id:'etoiles', name:'Attrape-étoiles', emo:'🧺', cost:2, desc:'Attrape les étoiles, évite les bombes'},
-  {id:'calcul', name:'Calcul éclair', emo:'🧮', cost:2, desc:'Un maximum de bonnes réponses en 60 s'}];
+  {id:'calcul', name:'Calcul éclair', emo:'🧮', cost:2, desc:'Un maximum de bonnes réponses en 60 s'},
+  {id:'morpion', name:'Morpion à deux', emo:'❌', cost:2, duo:true, desc:'À deux : aligne 3 symboles, le premier à 2 manches gagne'},
+  {id:'p4', name:'Puissance 4 à deux', emo:'🔴', cost:2, duo:true, desc:'À deux : aligne 4 jetons'},
+  {id:'duel', name:'Duel éclair à deux', emo:'⚡', cost:2, duo:true, desc:'À deux face à face : touche dès que ça devient vert, le premier à 5 gagne'}];
 const gameOf = id => GAMES.filter(g => g.id === id)[0];
 function gameCredits(kid, gid0){
   const b = (S.buys || []).filter(x => x.kid === kid && x.item === 'game:' + gid0).reduce((a, x) => a + (+x.n || 1), 0);
@@ -1608,7 +1653,8 @@ function gameStart(kid, id){
   G = {kid: kid, id: id, root: root, body: root.querySelector('.gbody'), timers: [], raf: 0, pics: !!kk.pics, score: 0, over: false};
   gTap(root.querySelector('.gx'), () => gameClose());
   if (G.pics) say(g.name + ' ! C’est parti !');
-  ({memory: gMemory, taupe: gTaupe, ballons: gBallons, blocs: gBlocs, simon: gSimon, etoiles: gEtoiles, calcul: gCalcul})[id]();
+  const fn = ({memory: gMemory, taupe: gTaupe, ballons: gBallons, blocs: gBlocs, simon: gSimon, etoiles: gEtoiles, calcul: gCalcul, morpion: gMorpion, p4: gP4, duel: gDuel})[id];
+  if (g.duo) gDuoPick(kk, fn); else fn();
 }
 function gameEnd(title, line){
   if (!G || G.over) return; G.over = true; gameClear();
@@ -1791,6 +1837,63 @@ function gEtoiles(){
     G.raf = requestAnimationFrame(loop);
   };
   G.raf = requestAnimationFrame(loop);
+}
+
+function gDuoPick(me, fn){
+  gSet('gsc', ''); gSet('gtm', '');
+  const box = gEl('div', 'duopick', '<h2>Contre qui joues-tu ?</h2><div class="duol"></div>'); G.body.appendChild(box);
+  kids().filter(k => k.id !== me.id).forEach(k => { const b = gEl('button', 'duob', avatar(k) + '<b>' + esc(k.name) + '</b>'); b.style.setProperty('--k', col(k.color)); box.querySelector('.duol').appendChild(b); gTap(b, () => { G.P = [me, k]; G.W = [0, 0]; box.remove(); fn(); }); });
+  if (G.pics) say('Contre qui joues-tu ?');
+}
+function gDuoHead(turn, extra){
+  const P = G.P; let hd = G.body.querySelector('.duoh'); if (!hd){ hd = gEl('div', 'duoh'); G.body.insertBefore(hd, G.body.firstChild); }
+  hd.innerHTML = P.map((k, i) => '<div class="duop' + (turn === i ? ' on' : '') + '" style="--k:' + col(k.color) + '">' + avatar(k) + '<b>' + esc(k.name) + '</b><span>' + G.W[i] + '</span></div>').join('<span class="duovs">' + (extra || 'contre') + '</span>');
+}
+function gDuoEnd(i, what){ const w = G.P[i]; gameEnd(w.name + ' gagne !', what + ' · ' + G.W[0] + ' à ' + G.W[1]); }
+function gMorpion(){
+  const SY = ['❌', '⭕']; let first = 0;
+  function round(){
+    G.body.querySelectorAll('.tgrid,.tmsg').forEach(e => e.remove());
+    let turn = first, cells = Array(9).fill(-1), done = false; gDuoHead(turn, 'manche');
+    const msg = gEl('div', 'tmsg', 'Au tour de ' + esc(G.P[turn].name) + ' ' + SY[turn]); G.body.appendChild(msg);
+    const grid = gEl('div', 'tgrid'); G.body.appendChild(grid);
+    const L = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+    for (let i = 0; i < 9; i++){ const b = gEl('button', 'tcell'); grid.appendChild(b); gTap(b, () => {
+      if (done || cells[i] >= 0) return; cells[i] = turn; b.textContent = SY[turn]; b.classList.add('p' + turn); try { beep(SFX.claim); } catch(e){}
+      const win = L.find(l => l.every(x => cells[x] === turn));
+      if (win){ done = true; win.forEach(x => grid.children[x].classList.add('win')); G.W[turn]++; gDuoHead(-1, 'manche'); msg.textContent = G.P[turn].name + ' gagne la manche !'; if (G.W[turn] >= 2) return gAfter(900, () => gDuoEnd(turn, 'Morpion')); first = 1 - first; return gAfter(1300, round); }
+      if (cells.every(c => c >= 0)){ done = true; msg.textContent = 'Match nul ! On rejoue.'; first = 1 - first; return gAfter(1300, round); }
+      turn = 1 - turn; gDuoHead(turn, 'manche'); msg.textContent = 'Au tour de ' + G.P[turn].name + ' ' + SY[turn];
+    }); }
+  }
+  round();
+}
+function gP4(){
+  const C = 7, R = 6, b = Array(C * R).fill(-1); let turn = 0, done = false;
+  gDuoHead(turn); const msg = gEl('div', 'tmsg', 'Au tour de ' + esc(G.P[0].name) + ' 🔴'); G.body.appendChild(msg);
+  const grid = gEl('div', 'p4grid'); G.body.appendChild(grid);
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++){ const e = gEl('button', 'p4c'); e.dataset.c = c; grid.appendChild(e); gTap(e, () => drop(c)); }
+  const at = (r, c) => (r < 0 || r >= R || c < 0 || c >= C) ? -2 : b[r * C + c];
+  function wins(r, c, p){ return [[0,1],[1,0],[1,1],[1,-1]].some(d => { let n = 1; for (const s of [1, -1]){ let rr = r + d[0] * s, cc = c + d[1] * s; while (at(rr, cc) === p){ n++; rr += d[0] * s; cc += d[1] * s; } } return n >= 4; }); }
+  function drop(c){
+    if (done) return; let r = R - 1; while (r >= 0 && b[r * C + c] >= 0) r--; if (r < 0) return;
+    b[r * C + c] = turn; grid.children[r * C + c].classList.add('p' + turn); try { beep(SFX.claim); } catch(e){}
+    if (wins(r, c, turn)){ done = true; G.W[turn]++; gDuoHead(-1); msg.textContent = G.P[turn].name + ' a aligné 4 jetons !'; return gAfter(1000, () => gDuoEnd(turn, 'Puissance 4')); }
+    if (b.every(x => x >= 0)){ done = true; return gAfter(800, () => gameEnd('Match nul !', 'La grille est pleine.')); }
+    turn = 1 - turn; gDuoHead(turn); msg.textContent = 'Au tour de ' + G.P[turn].name + (turn ? ' 🟡' : ' 🔴');
+  }
+}
+function gDuel(){
+  G.body.classList.add('duelbody');
+  const zs = [1, 0].map(i => { const z = gEl('button', 'dz' + (i ? ' top' : ''), '<span class="dzn"></span><span class="dzm">Prêt ?</span>'); z.style.setProperty('--k', col(G.P[i].color)); G.body.appendChild(z); gTap(z, () => hit(i)); return [i, z]; });
+  const Z = i => zs.find(x => x[0] === i)[1];
+  let st = 'wait', go = 0;
+  function show(){ [0, 1].forEach(i => { Z(i).querySelector('.dzn').textContent = G.P[i].name + ' · ' + G.W[i]; }); }
+  function setAll(cls, txt){ [0, 1].forEach(i => { const z = Z(i); z.classList.remove('go', 'bad', 'ok'); if (cls) z.classList.add(cls); z.querySelector('.dzm').textContent = txt; }); }
+  function next(){ st = 'wait'; setAll('', 'Attends…'); go = gAfter(1500 + Math.random() * 2500, () => { st = 'go'; setAll('go', 'TOUCHE !'); try { beep(SFX.claim); } catch(e){} }); }
+  function point(i, why){ G.W[i]++; show(); st = 'pause'; Z(i).classList.add('ok'); Z(i).querySelector('.dzm').textContent = why; Z(1 - i).querySelector('.dzm').textContent = '…'; if (G.W[i] >= 5) return gAfter(900, () => gDuoEnd(i, 'Duel éclair')); gAfter(1300, next); }
+  function hit(i){ if (st === 'go') point(i, 'Le plus rapide !'); else if (st === 'wait'){ clearTimeout(go); Z(i).classList.add('bad'); point(1 - i, 'Point gagné : l’autre a touché trop tôt'); } }
+  show(); gSet('gsc', 'Premier à 5'); gAfter(800, next);
 }
 
 function gCalcul(){
@@ -2298,6 +2401,9 @@ function act(a, v, id){
     case 'wxclose': S.wxOpen = false; break;
     case 'infox': S.info = null; break;
     case 'showdone': S.showDone = !S.showDone; break;
+    case 'etaopen': S.etaOpen = !S.etaOpen; break;
+    case 'etaset': { if (!db || !S.kid) return; const inp = document.getElementById('etain'), tv = v || (inp ? inp.value : ''); if (!/^\d{2}:\d{2}$/.test(tv)){ if (inp) inp.focus(); return; } const dt = today(), o = {}; o[S.kid] = {t: tv, at: Date.now()}; S.etas = Object.assign({}, S.etas); S.etas[dt] = Object.assign({}, S.etas[dt] || {}, o); write('etas/' + dt, () => db.doc('etas/' + dt).get().then(s0 => s0.exists ? db.doc('etas/' + dt).update(o) : db.doc('etas/' + dt).set(o))); const keep = S.chatWith; S.chatWith = 'all'; S.actor = S.kid; msgSend('🏠 Je serai à la maison à ' + tv.replace(':', 'h')); S.chatWith = keep; S.scrollChat = false; S.etaOpen = false; S.note = 'C’est noté : retour prévu à ' + tv.replace(':', 'h') + '.'; break; }
+    case 'etaclr': { if (!db || !S.kid) return; const dt = today(), o = {}; o[S.kid] = {t: '', at: Date.now()}; S.etas = Object.assign({}, S.etas); S.etas[dt] = Object.assign({}, S.etas[dt] || {}, o); write('etas/' + dt, () => db.doc('etas/' + dt).update(o)); S.etaOpen = false; break; }
     case 'histo': S.view = 'histo'; window.scrollTo(0, 0); break;
     case 'showbadges': S.showBadges = !S.showBadges; break;
     case 'xopen': S.showExtra = true; break;
@@ -2455,7 +2561,7 @@ function act(a, v, id){
     case 'xval': { if (!db) return; const b = id.indexOf('|'), dt = id.slice(0, b), eid = id.slice(b + 1);
       const val = v === 'no' ? {st: 'no', p: 0} : v === 'undo' ? {st: 'wait', p: 0} : {st: 'ok', p: Math.max(1, Math.min(3, +v || 1))};
       const x = {}; x[eid] = val; localX(dt, eid, val); dayWrite(dt, {extras: x}); break; }
-    case 'kid': { S.view = 'kid'; S.showExtra = false; S.showBadges = false; S.kid = id; S.actor = id; S.moodEdit = false; S.kday = null; S.showDone = false; S.badgePop = null; window.scrollTo(0, 0); const kk = kids().find(x => x.id === id);
+    case 'kid': { S.view = 'kid'; S.etaOpen = false; S.showExtra = false; S.showBadges = false; S.kid = id; S.actor = id; S.moodEdit = false; S.kday = null; S.showDone = false; S.badgePop = null; window.scrollTo(0, 0); const kk = kids().find(x => x.id === id);
       if (kk && kk.pics){
         const g = S.greet[kk.id] === today(); S.greet[kk.id] = today();
         const nd = req(tasksFor(kk.id, today())).filter(t => tDone(today(), t, kk.id)).length;
@@ -2585,6 +2691,7 @@ if (window.claude && window.claude.use) window.claude.use('tts').then(t => { tts
     render(true); }, () => {});
   db.collection('mercis').onSnapshot(s => { S.mercis = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.text && x.to); render(true); }, () => {});
   db.collection('events').onSnapshot(s => { S.events = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.title); render(true); }, () => {});
+  db.collection('etas').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); S.etas = o; render(true); }, () => {});
   db.collection('moods').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); S.moods = o; render(true); }, () => {});
   db.collection('hwpics').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); S.hwpics = o; render(true); }, () => {});
 }).catch(() => { S.status = 'off'; render(true); });
