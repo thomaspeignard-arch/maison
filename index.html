@@ -360,6 +360,54 @@ button.goal{width:100%;text-align:left;color:inherit;font:inherit}
 .zoomimg{max-width:96vw;max-height:92vh;border-radius:12px;background:#fff}
 textarea{width:100%;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+.cf{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:50;overflow:hidden}
+.cf i{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:2px;transform:translate(0,0)}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.bcard2{background:var(--paper);border:0;border-radius:18px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;color:inherit;font:inherit;text-align:center}
+.bcard2 b{font:600 15px/1.15 Fredoka,sans-serif}
+.bcard2 small{color:var(--muted);font-weight:800;font-size:13px}
+.bcard2 .rbar{width:80%;height:6px;display:block}
+.bdg{width:60px;height:70px}
+.bdg .rib{fill:#c9ccd9}.bdg .med{fill:#d9dce6}.bdg .inn{fill:#eef0f5}
+.bdg svg{fill:none;stroke:#9aa0bb;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.bdg.ok .rib{fill:var(--coral)}.bdg.ok .med{fill:#f5b301}.bdg.ok .inn{fill:#ffd95a}.bdg.ok svg{stroke:#7a4b00}
+.bcard2:not(.ok){opacity:.85}
+.rtbtn{display:flex;align-items:center;gap:14px;width:100%;margin:16px 0 4px;padding:16px 18px;border:0;border-radius:22px;background:var(--k);color:#fff;text-align:left;font:inherit;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.rtbtn .ic{width:40px;height:40px;fill:var(--sun);color:#fff}
+.rtbtn b{display:block;font:700 24px/1.1 Fredoka,sans-serif}
+.rtbtn span{flex:1}
+.rtbtn .go{flex:none;font-size:28px}
+.holi{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:var(--paper);font-weight:800;color:var(--muted)}
+.rt{min-height:100vh;background:var(--k);color:#fff;padding:16px max(5vw,16px) 40px;display:flex;flex-direction:column}
+.rttop{display:flex;align-items:center;gap:12px}
+.rttop .av.face{width:80px;height:80px;margin-left:auto}
+.rtdots{display:flex;gap:8px;flex-wrap:wrap}
+.rtdots i{width:18px;height:18px;border-radius:50%;border:3px solid #fff;opacity:.6}
+.rtdots i.on{background:#fff;opacity:1}
+.rtdots i.cur{opacity:1;background:var(--sun);border-color:var(--sun)}
+.rtcard{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px 0}
+.rtn{margin:0;font-weight:800;opacity:.85}
+.rtsay{background:none;border:0;color:#fff;display:flex;flex-direction:column;align-items:center;gap:10px;font:inherit}
+.rtic{width:min(42vw,220px);height:min(42vw,220px);fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rtcard.done .rtic{fill:var(--sun);stroke:#fff}
+.rtsay h2,.rtcard h2{font-size:clamp(34px,7vw,56px);margin:0}
+.rtst .tps{width:34px;height:34px;color:#fff}
+.rtbig{min-height:76px;font-size:26px;padding:0 36px;border-radius:40px;background:#fff;color:var(--k);display:inline-flex;align-items:center;gap:10px}
+.rtbig .ic{width:34px;height:34px;stroke-width:5}
+.rtcard .btn.ghost{background:rgba(255,255,255,.2);color:#fff}
+.dnav{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.dnav h3{font-size:24px;min-width:180px;text-align:center}
+.dchart{width:100%;height:auto;display:block}
+.dchart .gl{stroke:var(--line);stroke-width:1}
+.dchart .tl{fill:var(--muted);font:700 12px Nunito,sans-serif}
+.dleg{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px;font-weight:800}
+.dleg i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.sgrid.sub{margin-top:10px}
+.scard{background:var(--paper);border:3px solid transparent;border-radius:18px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:2px;color:inherit;font:inherit}
+.scard.on{border-color:var(--k)}
+.scard .av{width:80px;height:80px}
+.scard b{font:600 16px Fredoka,sans-serif}
 @media(max-width:600px){.task{gap:12px;padding:14px}.task .ti{width:38px;height:38px}.cb{width:46px;height:46px}.kid .st{width:15px;height:15px}}
 </style>
 </head>
@@ -543,6 +591,24 @@ function beep(seq){
     });
   } catch(e){}
 }
+let lastXY = [200, 300];
+function confetti(big){
+  try {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cols = ['#ff5a4e', '#ffc93c', '#2d7ff9', '#10a37f', '#ef4f9b', '#8a5cf6'], box = document.createElement('div'), n = big ? 90 : 36, ps = [];
+    box.className = 'cf';
+    for (let i = 0; i < n; i++){
+      const p = document.createElement('i'), ang = Math.random() * Math.PI * 2, dist = (big ? 140 : 70) + Math.random() * (big ? 260 : 110);
+      const dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist * 0.7 - (big ? 120 : 60) + (big ? 260 : 150), rot = Math.random() * 720 - 360, dur = (big ? 1.4 : 1) + Math.random() * 0.5;
+      p.style.cssText = 'left:' + lastXY[0] + 'px;top:' + lastXY[1] + 'px;background:' + cols[i % cols.length] + ';' + (i % 3 ? '' : 'border-radius:50%;') + (i % 4 ? '' : 'width:6px;height:14px;');
+      p.style.transition = 'transform ' + dur.toFixed(2) + 's cubic-bezier(.15,.7,.35,1), opacity ' + (dur * 0.5).toFixed(2) + 's ease-in ' + (dur * 0.55).toFixed(2) + 's';
+      ps.push([p, 'translate(' + dx.toFixed(0) + 'px,' + dy.toFixed(0) + 'px) rotate(' + rot.toFixed(0) + 'deg)']); box.appendChild(p);
+    }
+    document.body.appendChild(box);
+    requestAnimationFrame(() => requestAnimationFrame(() => ps.forEach(q => { q[0].style.transform = q[1]; q[0].style.opacity = '0'; })));
+    setTimeout(() => { if (box.parentNode) box.parentNode.removeChild(box); }, 2300);
+  } catch(e){}
+}
 function sfx(n){ const k = kids().find(x => x.id === S.kid); if (k && k.sfx) beep(SFX[n]); }
 function say(text){
   S.last = Date.now();
@@ -568,14 +634,22 @@ function addDays(k, n){ const p = k.split('-'); return keyOf(new Date(+p[0], +p[
 function mondayOf(k){ return addDays(k, -((dowOf(k) + 6) % 7)); }
 function dowOf(k){ const p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }
 function offOf(dt){ const L = (S.cfg && Array.isArray(S.cfg.off)) ? S.cfg.off : []; return L.filter(o => o && o.from && dt >= o.from && dt <= (o.to || o.from))[0] || null; }
+const HOLI = [['2026-10-17','2026-11-01','Vacances de la Toussaint'],['2026-12-19','2027-01-03','Vacances de Noël'],['2027-02-20','2027-03-07','Vacances d’hiver'],['2027-04-17','2027-05-02','Vacances de printemps'],['2027-05-06','2027-05-09','Pont de l’Ascension'],['2027-07-03','2027-09-01','Vacances d’été'],['2027-10-23','2027-11-07','Vacances de la Toussaint'],['2027-12-18','2028-01-02','Vacances de Noël']];
+function holiOf(dt){ for (let i = 0; i < HOLI.length; i++) if (dt >= HOLI[i][0] && dt <= HOLI[i][1]) return HOLI[i]; return null; }
+function holiMode(){ return (S.cfg && S.cfg.holidayMode) || 'school'; }
 function tasksFor(kid, dt){
   if (offOf(dt)) return [];
+  const ho = holiOf(dt), hm0 = holiMode();
+  if (ho && hm0 === 'off') return [];
+  const school = ho && hm0 === 'school';
   const dw = dowOf(dt);
   return S.tasks.filter(t => {
     if (+t.order > 1e12 && +t.order >= dayEnd(dt)) return false;
     if (Array.isArray(t.who) && t.who.length){ if (t.who.indexOf(kid) < 0) return false; }
     else if (isPar(kid)) return false;
+    if (school && t.school) return false;
     if (t.once) return t.once === dt;
+    if (school && t.slot === 'midi') return true;
     return !(Array.isArray(t.days) && t.days.length) || t.days.indexOf(dw) >= 0;
   });
 }
@@ -634,6 +708,82 @@ function weekState(k){
   const marks = wd.map(d => d > dt ? '' : dayPerfect(d, k.id) ? 'ok' : (d === dt ? '' : 'ko'));
   const okN = marks.filter(m => m === 'ok').length;
   return {st: marks.indexOf('ko') >= 0 ? 'ko' : okN === 7 ? 'win' : 'run', left: 7 - okN, marks: marks};
+}
+function firstDay(k){ const s0 = sinceOf(k); let f = s0 || ''; for (const d in S.days) if (!f || d < f) f = d; return f || today(); }
+function streak(k, pred){
+  const f = firstDay(k); let d = today(), n = 0;
+  if (!pred(d)) d = addDays(d, -1);
+  for (let i = 0; i < 400 && d >= f; i++){ if (!pred(d)) break; n++; d = addDays(d, -1); }
+  return n;
+}
+function countAll(fn){ let n = 0; for (const d in S.days) n += fn(d); return n; }
+function helpCount(kid){ return countAll(d => { let n = 0; S.tasks.forEach(t => { if (!t.shared) return; if (t.rep) n += repsOf(d, t.id).filter(r => r.kid === kid).length; else if (entryP(d, t.id, kid) > 0) n++; }); return n; }); }
+const BADGES = [
+  {id:'first', name:'Premier pas', icon:'etoile', desc:'Gagner sa première étoile', goal:1, val:k => totalPts(k.id) > 0 ? 1 : 0},
+  {id:'s50', name:'50 étoiles', icon:'etoile', desc:'50 étoiles en tout', goal:50, val:k => totalPts(k.id)},
+  {id:'s200', name:'200 étoiles', icon:'etoile', desc:'200 étoiles en tout', goal:200, val:k => totalPts(k.id)},
+  {id:'s500', name:'500 étoiles', icon:'etoile', desc:'500 étoiles en tout', goal:500, val:k => totalPts(k.id)},
+  {id:'p3', name:'Série de 3', icon:'feu', desc:'3 jours parfaits d’affilée', goal:3, val:k => streak(k, d => req(tasksFor(k.id, d)).length > 0 && dayPerfect(d, k.id))},
+  {id:'p7', name:'Série de 7', icon:'feu', desc:'7 jours parfaits d’affilée', goal:7, val:k => streak(k, d => req(tasksFor(k.id, d)).length > 0 && dayPerfect(d, k.id))},
+  {id:'week', name:'Semaine parfaite', icon:'coeur', desc:'Une semaine parfaite', goal:1, val:k => perfectWeeks(k)},
+  {id:'bed', name:'Lit au carré', icon:'bed', desc:'Faire son lit 7 jours d’affilée', goal:7, kids:true, val:k => streak(k, d => isDone(d, 't1', k.id))},
+  {id:'teeth', name:'Sourire éclatant', icon:'dents', desc:'Dents matin et soir 7 jours d’affilée', goal:7, kids:true, val:k => streak(k, d => isDone(d, 't2', k.id) && isDone(d, 't2s', k.id))},
+  {id:'help', name:'Coup de main', icon:'coeur', desc:'10 tâches pour la famille', goal:10, val:k => helpCount(k.id)},
+  {id:'dish', name:'Roi du lave-vaisselle', icon:'vaisselle', desc:'Vider le lave-vaisselle 10 fois', goal:10, val:k => countAll(d => repsOf(d, 't25').filter(r => r.kid === k.id).length)},
+  {id:'extra', name:'Toujours prêt', icon:'etoile', desc:'5 choses en plus validées', goal:5, kids:true, val:k => countAll(d => extrasOf(d).filter(x => x.kid === k.id && x.st === 'ok').length)},
+  {id:'calm', name:'Calme olympien', icon:'coeur', desc:'7 jours sans avertissement', goal:7, kids:true, val:k => streak(k, d => !warnsOf(d).some(w => w.kid === k.id))}
+];
+function badgesFor(k){ return BADGES.filter(b => !b.kids || k.role !== 'parent').map(b => { const v = Math.min(b.goal, b.val(k) || 0); return {b: b, v: v, ok: v >= b.goal}; }); }
+function badgeSvg(b, ok){ return '<svg class="bdg' + (ok ? ' ok' : '') + '" viewBox="0 0 48 56" aria-hidden="true"><path d="M14 36l-4 18 8-5 6 7 2-14zM34 36l4 18-8-5-6 7-2-14z" class="rib"/><circle cx="24" cy="24" r="20" class="med"/><circle cx="24" cy="24" r="15" class="inn"/><svg x="12" y="12" width="24" height="24" viewBox="0 0 48 48"><use href="#i-' + (b.icon || 'etoile') + '"></use></svg></svg>'; }
+function badgeSection(k){
+  const L = badgesFor(k), got = L.filter(x => x.ok);
+  try { const key = 'mb_' + k.id, seen = JSON.parse(localStorage.getItem(key) || 'null'); const ids = got.map(x => x.b.id);
+    if (seen === null) localStorage.setItem(key, JSON.stringify(ids));
+    else { const nw = got.filter(x => seen.indexOf(x.b.id) < 0); if (nw.length){ localStorage.setItem(key, JSON.stringify(ids)); S.badgePop = nw.map(x => x.b.name); setTimeout(() => { confetti(true); beep(SFX.all); }, 250); } } } catch(e){}
+  const sorted = got.concat(L.filter(x => !x.ok).sort((a, b) => b.v / b.b.goal - a.v / a.b.goal));
+  return '<section class="sec"><h3>' + ic('coeur') + ' Mes badges <span class="cnt ok">' + got.length + ' / ' + L.length + '</span></h3>' + (S.badgePop ? '<div class="bravo">' + ic('etoile') + 'Nouveau badge : ' + esc(S.badgePop.join(', ')) + ' !</div>' : '') + '<div class="bgrid">' + sorted.map(x => '<button class="bcard2' + (x.ok ? ' ok' : '') + '" data-act="say" data-v="' + esc(x.b.name + '. ' + x.b.desc + (x.ok ? '. Gagné !' : '. ' + x.v + ' sur ' + x.b.goal)) + '">' + badgeSvg(x.b, x.ok) + '<b>' + esc(x.b.name) + '</b><small>' + (x.ok ? 'Gagné !' : x.v + ' / ' + x.b.goal) + '</small>' + (x.ok ? '' : '<span class="rbar"><i style="width:' + Math.round(x.v / x.b.goal * 100) + '%"></i></span>') + '</button>').join('') + '</div></section>';
+}
+function routineKind(){ const hr = new Date().getHours(); return hr < 12 ? 'matin' : hr >= 16 ? 'soir' : ''; }
+function routineTasks(k, kind){ const dt = today(); return req(tasksFor(k.id, dt)).filter(t => t.routine === kind && !t.shared); }
+function vRoutine(){
+  const k = kids().find(x => x.id === S.kid), kind = S.rtKind; if (!k || !kind){ S.view = 'kid'; return vKid(); }
+  const dt = today(), all = routineTasks(k, kind), left = all.filter(t => !tDone(dt, t, k.id)), skipped = S.rtSkip || [];
+  const order = left.filter(t => skipped.indexOf(t.id) < 0).concat(left.filter(t => skipped.indexOf(t.id) >= 0)), cur = order[0];
+  let h = '<section class="rt" style="--k:' + col(k.color) + '"><div class="rttop"><button class="back" data-act="rtclose">‹ Quitter</button><div class="rtdots">' + all.map(t => '<i class="' + (tDone(dt, t, k.id) ? 'on' : t === cur ? 'cur' : '') + '"></i>').join('') + '</div>' + avatar(k) + '</div>';
+  if (!cur){
+    h += '<div class="rtcard done"><svg class="rtic" viewBox="0 0 48 48"><use href="#i-etoile"></use></svg><h2>Bravo ' + esc(k.name) + ' !</h2><p>Ta routine du ' + kind + ' est terminée.</p><button class="btn rtbig" data-act="rtclose">Retour</button></div>';
+    if (!S.rtDoneSaid){ S.rtDoneSaid = true; setTimeout(() => { confetti(true); beep(SFX.all); if (k.pics) say('Bravo ' + k.name + ', ta routine est terminée !'); }, 200); }
+  } else {
+    if (S.rtSaid !== cur.id){ S.rtSaid = cur.id; if (k.pics) setTimeout(() => say(cur.title), 150); }
+    h += '<div class="rtcard"><p class="rtn">' + (all.length - left.length + 1) + ' / ' + all.length + '</p><button class="rtsay" data-act="say" data-v="' + esc(cur.title) + '"><svg class="rtic" viewBox="0 0 48 48"><use href="#i-' + (ICONS.indexOf(cur.icon) >= 0 ? cur.icon : 'etoile') + '"></use></svg><h2>' + esc(cur.title) + '</h2></button><div class="tp rtst">' + tpStars(cur, false) + '</div>'
+      + '<button class="btn rtbig" data-act="rtdone" data-id="' + esc(cur.id) + '">' + ic('check') + ' C’est fait !</button>' + (order.length > 1 ? '<button class="btn ghost" data-act="rtlater" data-id="' + esc(cur.id) + '">Plus tard</button>' : '') + '</div>';
+  }
+  return h + '</section>';
+}
+function monthDays(m){ const p = m.split('-'), n = new Date(+p[0], +p[1], 0).getDate(), out = []; for (let i = 1; i <= n; i++){ const d = m + '-' + pad2(i); if (d <= today()) out.push(d); } return out; }
+function vDash(){
+  const ks = kids(), dt = today(), start = ks.reduce((a, k) => { const f = firstDay(k); return !a || f < a ? f : a; }, ''), m = S.dashM || today().slice(0, 7), days = monthDays(m).filter(d => !start || d >= start);
+  const mp = m.split('-'), mlabel = (function(){ try { const s0 = new Date(+mp[0], +mp[1] - 1, 1).toLocaleDateString('fr-FR', {month: 'long', year: 'numeric'}); return s0.charAt(0).toUpperCase() + s0.slice(1); } catch(e){ return m; } })();
+  const prevM = (function(){ const d = new Date(+mp[0], +mp[1] - 2, 1); return d.getFullYear() + '-' + pad2(d.getMonth() + 1); })(), nextM = (function(){ const d = new Date(+mp[0], +mp[1], 1); return d.getFullYear() + '-' + pad2(d.getMonth() + 1); })();
+  let h = '<div class="dnav"><button class="btn sm ghost" data-act="dashm" data-v="' + prevM + '">‹</button><h3>' + esc(mlabel) + '</h3><button class="btn sm ghost" data-act="dashm" data-v="' + nextM + '"' + (nextM > dt.slice(0, 7) ? ' disabled' : '') + '>›</button></div>';
+  if (!days.length) return h + '<p class="muted">Pas encore de données pour ce mois.</p>';
+  const series = ks.map(k => ({k: k, v: days.map(d => ptsDay(d, k.id))}));
+  const max = Math.max(4, Math.max.apply(null, series.map(x => Math.max.apply(null, x.v)))), W = 700, H = 220, L = 30, B = 24, T = 10, xs = i => L + (days.length > 1 ? i * (W - L - 10) / (days.length - 1) : (W - L) / 2), ys = v => T + (H - T - B) * (1 - v / max);
+  let svg = '<svg class="dchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Étoiles par jour">';
+  [0, 0.5, 1].forEach(f => { const v = Math.round(max * f), y = ys(v); svg += '<line x1="' + L + '" x2="' + (W - 10) + '" y1="' + y + '" y2="' + y + '" class="gl"/><text x="' + (L - 6) + '" y="' + (y + 4) + '" text-anchor="end" class="tl">' + v + '</text>'; });
+  days.forEach((d, i) => { if (i % 5 === 0 || i === days.length - 1) svg += '<text x="' + xs(i) + '" y="' + (H - 6) + '" text-anchor="middle" class="tl">' + (+d.slice(8)) + '</text>'; });
+  series.forEach(sr => { svg += '<polyline fill="none" stroke="' + col(sr.k.color) + '" stroke-width="3" stroke-linejoin="round" points="' + sr.v.map((v, i) => xs(i).toFixed(1) + ',' + ys(v).toFixed(1)).join(' ') + '"/>' + (days.length <= 31 ? sr.v.map((v, i) => '<circle cx="' + xs(i).toFixed(1) + '" cy="' + ys(v).toFixed(1) + '" r="3" fill="' + col(sr.k.color) + '"/>').join('') : ''); });
+  svg += '</svg>';
+  h += '<div class="card"><h3>Étoiles par jour</h3><div class="dleg">' + ks.map(k => '<span><i style="background:' + col(k.color) + '"></i>' + esc(k.name) + '</span>').join('') + '</div>' + svg + '</div>';
+  const st = ks.map(k => { let pts = 0, tasks = 0, perf = 0, help = 0, ext = 0, warn = 0, act = 0; days.forEach(d => { pts += ptsDay(d, k.id); const ev = eventsOf(d).filter(e => e.kid === k.id && e.kind !== 'skip'); tasks += ev.filter(e => e.kind !== 'extra').length; ext += ev.filter(e => e.kind === 'extra').length; const rq = req(tasksFor(k.id, d)); if (d < dt && (!sinceOf(k) || d >= sinceOf(k)) && rq.length){ act++; if (dayPerfect(d, k.id)) perf++; } S.tasks.forEach(t => { if (!t.shared) return; if (t.rep) help += repsOf(d, t.id).filter(r => r.kid === k.id).length; else if (entryP(d, t.id, k.id) > 0) help++; }); warn += warnsOf(d).filter(w => w.kid === k.id).length; }); return {k: k, pts: pts, tasks: tasks, perf: perf, act: act, help: help, ext: ext, warn: warn}; });
+  h += '<div class="card"><h3>Le mois de chacun</h3><div class="scroll"><table><thead><tr><th>Qui</th><th>Étoiles</th><th>Tâches</th><th>Jours parfaits</th><th>Pour la famille</th><th>En plus</th><th>Avert.</th></tr></thead><tbody>' + st.map(x => '<tr><td><b>' + esc(x.k.name) + '</b></td><td>' + x.pts + '</td><td>' + x.tasks + '</td><td>' + x.perf + ' / ' + x.act + '</td><td>' + x.help + '</td><td>' + x.ext + '</td><td>' + (x.k.role === 'parent' ? '' : x.warn) + '</td></tr>').join('') + '</tbody></table></div></div>';
+  const miss = {};
+  days.forEach(d => { if (d >= dt) return; ks.forEach(k => { if (sinceOf(k) && d < sinceOf(k)) return; req(tasksFor(k.id, d)).forEach(t => { if (!tDone(d, t, k.id)){ const o = miss[t.id] = miss[t.id] || {t: t, n: 0, by: {}, seen: {}}; if (t.shared){ if (o.seen[d]) return; o.seen[d] = 1; o.n++; o.by.famille = (o.by.famille || 0) + 1; } else { o.n++; o.by[k.id] = (o.by[k.id] || 0) + 1; } } }); }); });
+  const top = Object.keys(miss).map(id => miss[id]).sort((a, b) => b.n - a.n).slice(0, 8);
+  h += '<div class="card"><h3>Tâches les plus oubliées</h3>' + (top.length ? '<ul class="plist">' + top.map(o => '<li>' + ic(o.t.icon, 'ti') + '<div><b>' + esc(o.t.title) + '</b><small>' + Object.keys(o.by).map(id => (id === 'famille' ? 'Personne ne l’a fait' : esc(kname(id))) + ' ' + o.by[id] + ' fois').join(' · ') + '</small></div><span class="cnt" style="--k:var(--coral)">' + o.n + '</span></li>').join('') + '</ul>' : '<p class="muted">Rien d’oublié ce mois-ci. Bravo à tous !</p>') + '</div>';
+  const best = st.slice().sort((a, b) => b.help - a.help)[0];
+  if (best && best.help) h += '<div class="tip"><p><b>Champion de l’entraide ce mois-ci : ' + esc(best.k.name) + '</b> avec ' + best.help + ' tâche' + (best.help > 1 ? 's' : '') + ' pour la famille.</p></div>';
+  return h;
 }
 function perfectWeeks(k){
   const cur = weekDates()[0], since = sinceOf(k); if (!since) return weekState(k).st === 'win' ? 1 : 0;
@@ -702,20 +852,57 @@ const accOf = id => ACC.filter(a => a.id === id)[0];
 function spent(kid){ return (S.buys || []).filter(b => b.kid === kid).reduce((a, b) => a + (+b.cost || 0), 0); }
 function balance(kid){ return totalPts(kid) - spent(kid); }
 function owns(kid, item){ return (S.buys || []).some(b => b.kid === kid && b.item === item); }
-function lookOf(kid){ const l = (S.looks || {})[kid] || {}, o = {}; ['head', 'eyes', 'neck'].forEach(sl => { if (l[sl] && accOf(l[sl])) o[sl] = l[sl]; }); return o; }
+const STYLES = [['rond','Rond'],['monstre','Monstre'],['animal','Animal'],['perso','Personnage'],['robot','Robot']];
+const ANIMALS = [['renard','Renard'],['chat','Chat'],['lapin','Lapin'],['panda','Panda'],['ours','Ours']];
+const SKINS = ['#f6d3b3','#e8b48a','#c68642','#8d5524'];
+const HAIRS = ['#2b1d14','#6b3a1f','#c8862a','#e8c15a','#d9542b'];
+const okHex = v => /^#[0-9a-f]{6}$/i.test(v || '');
+function lookOf(kid){
+  const l = (S.looks || {})[kid] || {}, o = {};
+  ['head', 'eyes', 'neck'].forEach(sl => { if (l[sl] && accOf(l[sl])) o[sl] = l[sl]; });
+  o.style = STYLES.some(x => x[0] === l.style) ? l.style : 'rond';
+  o.animal = ANIMALS.some(x => x[0] === l.animal) ? l.animal : 'renard';
+  o.skin = okHex(l.skin) ? l.skin : SKINS[0]; o.hair = okHex(l.hair) ? l.hair : HAIRS[1];
+  return o;
+}
+function avBase(lk, c){
+  switch (lk.style){
+    case 'monstre': return {ink: '#1d2140', cheek: '#ff9fb0', svg: '<path d="M8 8 L11 -6 L18 4Z M40 8 L37 -6 L30 4Z" fill="' + c + '"/><path d="M8 8 L11 -6 L14 3Z M40 8 L37 -6 L34 3Z" fill="#fff" opacity=".35"/><path d="M1 28C1 -1 47 -1 47 28V44l-6-5-6 5-5-5-6 5-6-5-5 5-6-5-6 5Z" fill="' + c + '" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="18" cy="21" r="6.5" fill="#fff"/><circle cx="30" cy="21" r="6.5" fill="#fff"/>'};
+    case 'robot': return {ink: '#7dffb0', cheek: '#7dffb0', svg: '<line x1="24" y1="-4" x2="24" y2="4" stroke="#8a90b0" stroke-width="2.5"/><circle cx="24" cy="-6" r="3.5" fill="#ffc93c"/><rect x="-2" y="17" width="5" height="12" rx="2" fill="#5b6182"/><rect x="45" y="17" width="5" height="12" rx="2" fill="#5b6182"/><rect x="2" y="3" width="44" height="44" rx="10" fill="' + c + '" stroke="#fff" stroke-width="1.5"/><rect x="7" y="9" width="34" height="31" rx="6" fill="#0b2a24"/><circle cx="10" cy="44" r="1.6" fill="#ffc93c"/><circle cx="15" cy="44" r="1.6" fill="#ef4f9b"/>'};
+    case 'perso': return {ink: '#1d2140', cheek: '#ff9fb0', svg: '<path d="M6 30C2 4 46 4 42 30L42 40 6 40Z" fill="' + lk.hair + '"/><path d="M8 56C8 44 16 42 24 42S40 44 40 56Z" fill="' + c + '"/><circle cx="24" cy="24" r="17" fill="' + lk.skin + '"/><path d="M7 22C6 4 42 4 41 22C36 12 26 13 24 9C21 14 12 13 7 22Z" fill="' + lk.hair + '"/>'};
+    case 'animal': {
+      const a = lk.animal;
+      if (a === 'chat') return {ink: '#1d2140', cheek: '#ff9fb0', svg: '<path d="M4 16 6 -4 20 8Z M44 16 42 -4 28 8Z" fill="#9aa0b5"/><path d="M8 10 9 1 16 7Z M40 10 39 1 32 7Z" fill="#ffc6d3"/><ellipse cx="24" cy="25" rx="22" ry="20" fill="#9aa0b5"/><path d="M24 27l-3-2.5h6Z" fill="#ef4f9b"/><path d="M2 26h11M2 31l11-2M46 26H35M46 31l-11-2" stroke="#5b6182" stroke-width="1.2"/>'};
+      if (a === 'lapin') return {ink: '#1d2140', cheek: '#ff9fb0', svg: '<ellipse cx="15" cy="-2" rx="5.5" ry="15" fill="#f3eef6"/><ellipse cx="33" cy="-2" rx="5.5" ry="15" fill="#f3eef6"/><ellipse cx="15" cy="-1" rx="2.5" ry="11" fill="#ffc6d3"/><ellipse cx="33" cy="-1" rx="2.5" ry="11" fill="#ffc6d3"/><circle cx="24" cy="26" r="21" fill="#f3eef6" stroke="#d8d2e0" stroke-width="1"/><ellipse cx="24" cy="27" rx="2.5" ry="2" fill="#ef4f9b"/>'};
+      if (a === 'panda') return {ink: '#1d2140', cheek: '#ff9fb0', svg: '<circle cx="8" cy="7" r="7" fill="#1d2140"/><circle cx="40" cy="7" r="7" fill="#1d2140"/><circle cx="24" cy="25" r="22" fill="#fff" stroke="#d8dbe6" stroke-width="1"/><ellipse cx="17" cy="21" rx="6" ry="7.5" transform="rotate(20 17 21)" fill="#1d2140"/><ellipse cx="31" cy="21" rx="6" ry="7.5" transform="rotate(-20 31 21)" fill="#1d2140"/><ellipse cx="24" cy="28" rx="3" ry="2.2" fill="#1d2140"/>', eyeInk: '#fff'};
+      if (a === 'ours') return {ink: '#1d2140', cheek: '#ff9fb0', svg: '<circle cx="7" cy="7" r="7" fill="#8a5a36"/><circle cx="41" cy="7" r="7" fill="#8a5a36"/><circle cx="7" cy="7" r="3.5" fill="#d9a77c"/><circle cx="41" cy="7" r="3.5" fill="#d9a77c"/><circle cx="24" cy="25" r="22" fill="#8a5a36"/><ellipse cx="24" cy="31" rx="10" ry="8" fill="#d9a77c"/><ellipse cx="24" cy="27" rx="3.5" ry="2.5" fill="#1d2140"/>'};
+      return {ink: '#1d2140', cheek: '#ff9fb0', svg: '<path d="M3 18 4 -6 20 8Z M45 18 44 -6 28 8Z" fill="#f08a24"/><path d="M7 12 7 1 15 8Z M41 12 41 1 33 8Z" fill="#ffd9b0"/><ellipse cx="24" cy="25" rx="22" ry="20" fill="#f08a24"/><path d="M8 30Q24 52 40 30Q32 24 24 27Q16 24 8 30Z" fill="#fff"/><ellipse cx="24" cy="28" rx="3" ry="2.2" fill="#1d2140"/>'};
+    }
+    default: return {ink: '#fff', cheek: '#fff', round: true, svg: '<circle cx="24" cy="24" r="22.5" fill="' + c + '" stroke="#fff" stroke-width="1.5"/>'};
+  }
+}
 function avatar(k, look){
   const lk = look || lookOf(k.id), over = sl => lk[sl] && accOf(lk[sl]) ? accOf(lk[sl]).svg : '';
-  const r = mood(k), c = col(k.color), m = (r * 2 - 1) * 10, w = 'stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"';
-  const eyes = r >= 1 ? '<path d="M14 22q4-5 8 0M26 22q4-5 8 0" ' + w + '/>' : '<circle cx="18" cy="21" r="2.8" fill="#fff"/><circle cx="30" cy="21" r="2.8" fill="#fff"/>';
-  const brows = r < 0.34 ? '<path d="M13 14l8 3M35 14l-8 3" ' + w + '/>' : r < 0.67 ? '<path d="M14 15h7M27 15h7" ' + w + '/>' : '';
-  const mouth = r < 0.2 ? '<path d="M15 34q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0" ' + w + '/>' : '<path d="M15 32Q24 ' + (32 + m).toFixed(1) + ' 33 32" ' + w + '/>';
-  const cheeks = r >= 1 ? '<circle cx="11" cy="29" r="3.5" fill="#fff" opacity=".35"/><circle cx="37" cy="29" r="3.5" fill="#fff" opacity=".35"/>' : '';
-  const nb = ptsDay(today(), k.id), label = nb + ' étoile' + (nb > 1 ? 's' : '') + ' aujourd’hui';
-  if (!nb && new Date().getHours() < 12){
-    const z = '<path d="M14 21q4 3 8 0M26 21q4 3 8 0" ' + w + '/><ellipse cx="24" cy="33" rx="3" ry="2.4" fill="#fff"/><text x="36" y="4" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#7a80a8">z</text><text x="43" y="-4" font-family="Fredoka,sans-serif" font-weight="700" font-size="9" fill="#7a80a8">z</text>';
-    return '<svg class="av face" viewBox="-7 -13 62 74" role="img" aria-label="' + esc(k.name) + ', encore endormi"><circle cx="24" cy="24" r="22.5" fill="' + c + '" stroke="#fff" stroke-width="1.5"/>' + z + over('neck') + over('eyes') + over('head') + '</svg>';
+  const c = col(k.color), B = avBase(lk, c), ink = B.ink, eink = B.eyeInk || ink, w = 'stroke="' + ink + '" stroke-width="3" stroke-linecap="round" fill="none"', we = 'stroke="' + eink + '" stroke-width="3" stroke-linecap="round" fill="none"';
+  const r = mood(k), m = (r * 2 - 1) * 10, my = lk.style === 'animal' ? 35 : 32;
+  const nb = ptsDay(today(), k.id), sleepy = !nb && new Date().getHours() < 12, label = sleepy ? 'encore endormi' : nb + ' étoile' + (nb > 1 ? 's' : '') + ' aujourd’hui';
+  let f;
+  if (sleepy) f = '<path d="M14 21q4 3 8 0M26 21q4 3 8 0" ' + we + '/><ellipse cx="24" cy="' + (my + 1) + '" rx="3" ry="2.4" fill="' + ink + '"/><text x="38" y="2" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#7a80a8">z</text><text x="45" y="-6" font-family="Fredoka,sans-serif" font-weight="700" font-size="9" fill="#7a80a8">z</text>';
+  else {
+    const eyes = r >= 1 ? '<path d="M14 22q4-5 8 0M26 22q4-5 8 0" ' + we + '/>' : '<circle cx="18" cy="21" r="2.8" fill="' + eink + '"/><circle cx="30" cy="21" r="2.8" fill="' + eink + '"/>';
+    const brows = r < 0.34 ? '<path d="M13 13l8 3M35 13l-8 3" ' + w + '/>' : r < 0.67 ? '<path d="M14 14h7M27 14h7" ' + w + '/>' : '';
+    const mouth = r < 0.2 ? '<path d="M15 ' + (my + 2) + 'q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0" ' + w + '/>' : '<path d="M16 ' + my + 'Q24 ' + (my + m).toFixed(1) + ' 32 ' + my + '" ' + w + '/>';
+    const cheeks = r >= 1 ? '<circle cx="11" cy="29" r="3.5" fill="' + B.cheek + '" opacity="' + (B.round ? '.35' : '.7') + '"/><circle cx="37" cy="29" r="3.5" fill="' + B.cheek + '" opacity="' + (B.round ? '.35' : '.7') + '"/>' : '';
+    f = brows + eyes + cheeks + mouth;
   }
-  return '<svg class="av face" viewBox="-7 -13 62 74" role="img" aria-label="' + esc(k.name) + ', ' + label + '"><circle cx="24" cy="24" r="22.5" fill="' + c + '" stroke="#fff" stroke-width="1.5"/>' + brows + eyes + cheeks + mouth + over('neck') + over('eyes') + over('head') + '</svg>';
+  return '<svg class="av face" viewBox="-7 -13 62 74" role="img" aria-label="' + esc(k.name) + ', ' + label + '">' + B.svg + f + over('neck') + over('eyes') + over('head') + '</svg>';
+}
+function styleBox(k){
+  const lk = lookOf(k.id), pv = o => avatar(k, Object.assign({}, lk, o));
+  let h = '<h2 class="shoph">Mon style</h2><p class="muted" style="margin-top:-6px">Gratuit, tu peux changer quand tu veux.</p><div class="sgrid">' + STYLES.map(st => '<button class="scard' + (lk.style === st[0] ? ' on' : '') + '" data-act="avstyle" data-v="' + st[0] + '">' + pv({style: st[0]}) + '<b>' + st[1] + '</b></button>').join('') + '</div>';
+  if (lk.style === 'animal') h += '<div class="sgrid sub">' + ANIMALS.map(a => '<button class="scard' + (lk.animal === a[0] ? ' on' : '') + '" data-act="avanimal" data-v="' + a[0] + '">' + pv({animal: a[0]}) + '<b>' + a[1] + '</b></button>').join('') + '</div>';
+  if (lk.style === 'perso') h += '<div class="f" style="margin-top:12px"><span>Peau</span><div class="chips">' + SKINS.map(x => '<button class="chip col' + (lk.skin === x ? ' on' : '') + '" style="--c:' + x + '" data-act="avskin" data-v="' + x + '" aria-label="Couleur de peau"></button>').join('') + '</div></div><div class="f"><span>Cheveux</span><div class="chips">' + HAIRS.map(x => '<button class="chip col' + (lk.hair === x ? ' on' : '') + '" style="--c:' + x + '" data-act="avhair" data-v="' + x + '" aria-label="Couleur des cheveux"></button>').join('') + '</div></div>';
+  return h;
 }
 
 const queues = {};
@@ -760,7 +947,7 @@ function vHome(){
   const ks = kids(), dt = today();
   let h = top('La maison', niceDate());
   if (!ks.length) h += '<section class="band"><div class="wrap empty"><p>' + (S.status === 'loading' ? 'Chargement…' : 'Personne pour l’instant.') + '</p>' + (S.status === 'loading' ? '' : '<button class="btn" data-act="parent">Configurer dans l’espace parents</button>') + '</div></section>';
-  else h += '<section class="band"><div class="wrap">' + ((new Date().getDay() === 0 && new Date().getHours() >= 17) ? '<button class="goal win" data-act="bilan" style="margin-bottom:18px">' + ic('etoile') + '<div><b>Dimanche soir : c’est l’heure du bilan !</b><small>Touchez ici pour voir la semaine de chacun.</small></div></button>' : '') + (offOf(dt) ? '<div class="goal win" style="margin-bottom:18px">' + ic('etoile') + '<div><b>' + esc(offOf(dt).label || 'Journée off') + '</b><small>Pas de tâches aujourd’hui. Profitez bien !</small></div></div>' : '') + specialBox() + '<h2 class="ask">Qui es-tu ?</h2><div class="kids" style="grid-template-columns:repeat(' + Math.min(4, ks.length) + ',minmax(0,1fr))">' + ks.filter(k => k.role !== 'parent').concat(ks.filter(k => k.role === 'parent')).map(k => {
+  else h += '<section class="band"><div class="wrap">' + ((new Date().getDay() === 0 && new Date().getHours() >= 17) ? '<button class="goal win" data-act="bilan" style="margin-bottom:18px">' + ic('etoile') + '<div><b>Dimanche soir : c’est l’heure du bilan !</b><small>Touchez ici pour voir la semaine de chacun.</small></div></button>' : '') + (offOf(dt) ? '<div class="goal win" style="margin-bottom:18px">' + ic('etoile') + '<div><b>' + esc(offOf(dt).label || 'Journée off') + '</b><small>Pas de tâches aujourd’hui. Profitez bien !</small></div></div>' : '') + (holiOf(dt) && holiMode() !== 'none' ? '<p class="holi">' + esc(holiOf(dt)[2]) + ' (zone B)</p>' : '') + specialBox() + '<h2 class="ask">Qui es-tu ?</h2><div class="kids" style="grid-template-columns:repeat(' + Math.min(4, ks.length) + ',minmax(0,1fr))">' + ks.filter(k => k.role !== 'parent').concat(ks.filter(k => k.role === 'parent')).map(k => {
     const ts = req(tasksFor(k.id, dt)), n = ptsDay(dt, k.id), tot = Math.max(n, ts.reduce((a, t) => a + Math.max(1, +t.pts || 1), 0));
     return '<button class="kid" style="--k:' + col(k.color) + '" data-act="kid" data-id="' + esc(k.id) + '">' + avatar(k) + '<span class="kn">' + esc(k.name) + '</span>' + (function(){ const n = warnsOf(dt).filter(w => w.kid === k.id).length; return n ? '<span class="wb ' + LEVEL[Math.min(3, n)].c + '">' + ic('warn') + n + '</span>' : ''; })() + '' + '<span class="bar"><i style="width:' + (tot ? Math.round(n / tot * 100) : 0) + '%"></i></span><span class="km">' + n + ' / ' + tot + '</span>' + starsRow(ptsDay(dt, k.id)) + '</button>';
   }).join('') + '</div>';
@@ -798,6 +985,9 @@ function vKid(){
   { const wl = warnsOf(dt).filter(w => w.kid === k.id); if (wl.length){ const L = LEVEL[Math.min(3, wl.length)]; h += k.pics ? '<button class="wbtn" data-act="say" data-v="' + esc(L.t + ' ! ' + wl.map(w => w.what).join(', ') + '.' + (wl.length >= 3 ? ' Sanction : ' + sanctionTxt() + '.' : ' Encore ' + (3 - wl.length) + ' et c’est la sanction.')) + '">' + warnPanel(k, wl) + '</button>' : warnPanel(k, wl); } }
   if (ts.length && n === ts.length) h += '<div class="bravo">' + ic('etoile') + 'Bravo ' + esc(k.name) + ', tout est fait !</div>';
   if (!all.length) h += '<div class="empty"><p>' + (offOf(dt) ? esc((offOf(dt).label || 'Journée off') + ' : pas de tâches aujourd’hui. Profite !') : 'Rien à faire aujourd’hui. Profite !') + '</p></div>';
+  { const kind = routineKind(), rts = kind ? routineTasks(k, kind) : [], rl = rts.filter(t => !tDone(dt, t, k.id)).length;
+    if (rts.length && rl) h += '<button class="rtbtn" data-act="routine" data-v="' + kind + '">' + ic('etoile') + '<span><b>Ma routine du ' + kind + '</b><small>' + rl + ' étape' + (rl > 1 ? 's' : '') + ' · une tâche à la fois</small></span><span class="go">▶</span></button>';
+    const ho = holiOf(dt); if (ho && holiMode() !== 'none') h += '<p class="holi">' + esc(ho[2]) + (holiMode() === 'school' ? ' : les devoirs sont en pause, et on mange à la maison le midi.' : ' : pas de tâches.') + '</p>'; }
   { const hwl = hwList(k.id, false); if (hwl){ const n = hwFor(k.id).filter(x => !x.done).length; h += '<section class="sec hw"><h3>' + ic('devoirs') + ' Mes devoirs <span class="cnt">' + n + '</span></h3>' + hwl + '</section>'; } }
   const row = t => {
     const d = tDone(dt, t, k.id), late = isLate(t) ? '<small class="who late">' + ic('warn') + ' Trop tard : demande à un parent</small>' : '';
@@ -846,6 +1036,7 @@ function vKid(){
       + '<div class="row" style="margin-top:10px">' + (sel !== dt ? '<button class="btn sm" data-act="kday" data-v="' + dt + '">Revenir à aujourd’hui</button>' : (done.length ? '<button class="btn sm ghost" data-act="showdone">' + (S.showDone ? 'Fermer' : 'Modifier une tâche faite') + '</button>' : '')) + '<button class="btn sm ghost" data-act="journal">' + ic('coeur') + ' Ce que les autres ont fait</button></div>'
       + (sel === dt && S.showDone && done.length ? '<div class="list mini" style="margin-top:10px">' + done.map(row).join('') + '</div>' : '') + '</section>';
     if (sel !== dt){ const i = h.indexOf('<p class="left">'); h = i >= 0 ? h.slice(0, i) + hist + h.slice(i) : h + hist; } else h += hist; }
+  h += badgeSection(k);
   h += '<div style="margin-top:22px"></div>';
   h += '<button class="goal' + G[0] + '" data-act="say" data-v="' + esc(G[1] + '. ' + G[2] + rw) + '">' + ic('etoile') + '<div><b>' + G[1] + '</b><small>' + G[2] + esc(rw) + '</small></div></button>';
   const xs = extrasOf(dt).filter(x => x.kid === k.id);
@@ -918,6 +1109,7 @@ function vShop(){
       return '<div class="rcard' + (st.unlocked && !st.used ? ' on' : '') + (st.used ? ' used' : '') + '"><button class="rsay" data-act="say" data-v="' + esc(r.title + '. ' + txt) + '">' + ic(st.unlocked ? 'etoile' : 'cle', 'ri') + '<span><b>' + esc(r.title) + '</b><small>' + esc(txt) + '</small></span></button><div class="rbar"><i style="width:' + Math.min(100, Math.round(wk / Math.max(1, +r.minPts || 1) * 100)) + '%"></i></div>' + btn + '</div>';
     }).join('') + '</div>';
   }
+  h += styleBox(k);
   h += '<h2 class="shoph">Accessoires pour mon avatar</h2><div class="agrid">' + ACC.map(a => {
     const own = owns(k.id, a.id), on = lk[a.slot] === a.id, pl = Object.assign({}, lk); pl[a.slot] = a.id;
     const b = on ? '<button class="btn sm ghost" data-act="unequip" data-v="' + a.slot + '">Enlever</button>' : own ? '<button class="btn sm" data-act="equip" data-id="' + a.id + '">Mettre</button>' : '<button class="btn sm' + (bal < a.cost ? ' off' : '') + '" data-act="buy" data-id="' + a.id + '">Acheter · ' + a.cost + ' ★</button>';
@@ -973,6 +1165,8 @@ function fTask(){
   + '<div class="f"><span>Pour qui</span><div class="chips"><button class="chip' + (!e.who.length ? ' on' : '') + '" data-act="fwhoall">Tous les enfants</button>' + kids().map(k => '<button class="chip' + (e.who.indexOf(k.id) >= 0 ? ' on' : '') + '" data-act="fwho" data-v="' + esc(k.id) + '">' + esc(k.name) + '</button>').join('') + '</div></div>'
   + '<div class="f"><span>Collective</span><div class="seg"><button class="chip' + (!e.shared ? ' on' : '') + '" data-act="fshared" data-v="0">Chacun la fait</button><button class="chip' + (e.shared ? ' on' : '') + '" data-act="fshared" data-v="1">Une seule personne suffit</button></div></div>'
   + '<div class="f"><span>Moment (pour l’accueil)</span><div class="seg">' + [['','Toute la journée'],['midi','Midi (jusqu’à 14h30)'],['soir','Soir (après 14h30)']].map(m => '<button class="chip' + ((e.slot || '') === m[0] ? ' on' : '') + '" data-act="fslot" data-v="' + m[0] + '">' + m[1] + '</button>').join('') + '</div></div>'
+  + '<div class="f"><span>Routine guidée</span><div class="seg">' + [['','Aucune'],['matin','Matin'],['soir','Soir']].map(o => '<button class="chip' + ((e.routine || '') === o[0] ? ' on' : '') + '" data-act="froutine" data-v="' + o[0] + '">' + o[1] + '</button>').join('') + '</div></div>'
+  + '<div class="f"><span>Vacances scolaires</span><div class="seg"><button class="chip' + (!e.school ? ' on' : '') + '" data-act="fschool" data-v="0">Continue</button><button class="chip' + (e.school ? ' on' : '') + '" data-act="fschool" data-v="1">En pause (tâche d’école)</button></div></div>'
   + '<div class="f"><span>Bouton « pas aujourd’hui »</span><div class="seg"><button class="chip' + (!e.canSkip ? ' on' : '') + '" data-act="fskip" data-v="0">Non</button><button class="chip' + (e.canSkip ? ' on' : '') + '" data-act="fskip" data-v="1">Oui</button></div>' + (e.canSkip ? '<input id="fsl" maxlength="40" style="margin-top:8px" value="' + esc(e.skipLabel || '') + '" placeholder="Ex. Pas de devoirs aujourd’hui">' : '') + '</div>'
   + '<div class="f"><span>Enfants</span><div class="seg"><button class="chip' + (!e.needParent ? ' on' : '') + '" data-act="fneedp" data-v="0">Seuls</button><button class="chip' + (e.needParent ? ' on' : '') + '" data-act="fneedp" data-v="1">Avec un parent (code demandé)</button></div></div>'
   + '<div class="f"><span>Combien de fois</span><div class="seg"><button class="chip' + (!e.rep ? ' on' : '') + '" data-act="frep" data-v="0">Une fois par jour</button><button class="chip' + (e.rep ? ' on' : '') + '" data-act="frep" data-v="1">Quand il faut, avec l’heure</button></div>' + (e.rep ? '<div class="seg" style="margin-top:8px"><button class="chip' + (!e.max1 ? ' on' : '') + '" data-act="fmax1" data-v="0">Plusieurs fois par jour</button><button class="chip' + (e.max1 ? ' on' : '') + '" data-act="fmax1" data-v="1">Une fois par jour maximum</button></div>' : '') + '</div>'
@@ -1014,17 +1208,19 @@ function vSettings(){
   h += '<div class="card"><h3>Vacances et journées off</h3><p class="muted">Pas de tâches ces jours-là, et la semaine parfaite n’est pas cassée.</p><ul class="plist">' + off.map(o => '<li><div><b>' + esc(o.label || 'Journée off') + '</b><small>' + esc(o.from === (o.to || o.from) ? dayLabel(o.from) : 'du ' + dayLabel(o.from).toLowerCase() + ' au ' + dayLabel(o.to).toLowerCase()) + '</small></div><button class="btn sm ghost" data-act="offdel" data-id="' + esc(o.id) + '">Supprimer</button></li>').join('') + '</ul>'
     + '<div class="row" style="margin:10px 0 14px"><button class="btn" data-act="offday" data-v="0">Aujourd’hui off</button><button class="btn ghost" data-act="offday" data-v="1">Demain off</button></div>'
     + '<div class="f"><span>Vacances</span><div class="row"><input id="ofa" type="date" value="' + today() + '"><input id="ofb" type="date" value="' + addDays(today(), 6) + '"></div></div><label class="f"><span>Nom (facultatif)</span><input id="ofl" maxlength="40" placeholder="Ex. Vacances de Noël" autocomplete="off"></label><button class="btn" data-act="offadd">Ajouter la période</button></div>';
+  { const hmv = holiMode(), nx = HOLI.filter(x => x[1] >= today()).slice(0, 3);
+    h += '<div class="card"><h3>Vacances scolaires (Nancy, zone B)</h3><p class="muted">Prochaines : ' + nx.map(x => esc(x[2]) + ' du ' + (+x[0].slice(8)) + '/' + x[0].slice(5, 7) + ' au ' + (+x[1].slice(8)) + '/' + x[1].slice(5, 7)).join(' · ') + '.</p><div class="f"><span>Pendant les vacances scolaires</span><div class="seg">' + [['school','Tâches d’école en pause, midi tous les jours'],['off','Aucune tâche'],['none','Comme d’habitude']].map(o => '<button class="chip' + (hmv === o[0] ? ' on' : '') + '" data-act="holimode" data-v="' + o[0] + '">' + o[1] + '</button>').join('') + '</div></div><p class="muted">Calendrier connu jusqu’à début janvier 2028.</p></div>'; }
   h += '<div class="card"><h3>Sauvegarde</h3><p class="muted">Une copie complète est faite automatiquement chaque jour et gardée 4 mois. Vous pouvez aussi télécharger une copie sur cet appareil.</p><button class="btn" data-act="backup">Télécharger une sauvegarde</button></div>';
   return h + '<div class="card"><h3>Code parents</h3><label class="f"><span>Nouveau code (4 chiffres)</span><input id="fpin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="' + (pinNow() === '1234' ? '1234 actuellement' : '••••') + '"></label><button class="btn" data-act="savepin">Changer le code</button></div>'
     + '<div class="tip"><p><b>Sur le vieil iPad ou iPhone</b></p><p>Ouvre ce lien dans Safari, puis Partager › Sur l’écran d’accueil : l’appli a son icône.</p><p>Pour que les enfants restent dedans : Réglages › Accessibilité › Accès guidé, puis triple-clic sur le bouton.</p><p>Tout ce que tu changes ici, depuis ton téléphone, apparaît en direct sur l’iPad.</p></div>';
 }
 function vParent(){
   const nw = allExtras().filter(x => x.st === 'wait').length;
-  const tabs = [['tasks','Tâches'],['bonus','Bonus' + (nw ? '<span class="badge">' + nw + '</span>' : '')],['warn','Avertissements'],['hw','Devoirs'],['kids','Famille'],['scores','Scores'],['settings','Réglages']];
+  const tabs = [['tasks','Tâches'],['bonus','Bonus' + (nw ? '<span class="badge">' + nw + '</span>' : '')],['warn','Avertissements'],['hw','Devoirs'],['dash','Tableau de bord'],['kids','Famille'],['scores','Scores'],['settings','Réglages']];
   const pm = kids().filter(k => k.role === 'parent').map(k => k.name), par = (pm.length ? pm : ((S.cfg && Array.isArray(S.cfg.parents)) ? S.cfg.parents : [])).filter(Boolean).join(' et ');
   let h = top(par ? 'Bonjour ' + par : 'Espace parents', 'Les changements arrivent en direct sur tous les appareils.', '<div class="toprow" style="margin-bottom:10px"><button class="back" data-act="home">‹ Fermer</button></div>');
   h += '<nav class="tabs">' + tabs.map(t => '<button class="tab' + (S.ptab === t[0] ? ' on' : '') + '" data-act="ptab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</nav>';
-  h += '<section class="band"><div class="wrap">' + ({tasks:vTasks, bonus:vBonus, warn:vWarn, hw:vHomework, kids:vKids, scores:vScores, settings:vSettings}[S.ptab] || vTasks)() + '</div></section>';
+  h += '<section class="band"><div class="wrap">' + ({tasks:vTasks, bonus:vBonus, warn:vWarn, hw:vHomework, dash:vDash, kids:vKids, scores:vScores, settings:vSettings}[S.ptab] || vTasks)() + '</div></section>';
   return h + foot();
 }
 function vWarnPop(){
@@ -1043,7 +1239,7 @@ function render(fromData){
   if (fromData && a && a.tagName === 'INPUT'){ dirty = true; return; }
   dirty = false;
   let h = S.note ? '<div class="note" role="status">' + esc(S.note) + '</div>' : '';
-  h += S.view === 'kid' ? vKid() : S.view === 'parent' ? vParent() : S.view === 'bilan' ? vBilan() : S.view === 'journal' ? vJournal() : S.view === 'shop' ? vShop() : vHome();
+  h += S.view === 'kid' ? vKid() : S.view === 'parent' ? vParent() : S.view === 'bilan' ? vBilan() : S.view === 'journal' ? vJournal() : S.view === 'shop' ? vShop() : S.view === 'routine' ? vRoutine() : vHome();
   if (S.view === 'home' || S.view === 'kid'){
     const all = warnsOf(today()), mx = Math.max(0, ...kids().map(k => all.filter(w => w.kid === k.id).length));
     h += '<button class="pfab" data-act="parent" aria-label="Espace parents">' + ic('cle') + '<span>Parents</span></button>';
@@ -1074,7 +1270,7 @@ function act(a, v, id){
   const e = S.edit;
   switch (a){
     case 'home': S.view = 'home'; S.edit = null; S.xtext = ''; break;
-    case 'xsug': { addExtra(v); sfx('claim'); const kk = kids().find(x => x.id === S.kid); if (kk && kk.pics) say('C’est noté : ' + v + '. Papa ou maman vont regarder.'); break; }
+    case 'xsug': { addExtra(v); sfx('claim'); confetti(false); const kk = kids().find(x => x.id === S.kid); if (kk && kk.pics) say('C’est noté : ' + v + '. Papa ou maman vont regarder.'); break; }
     case 'say': say(v || ''); return;
     case 'hclaim': {
       if (!db) return; const t = S.tasks.find(x => x.id === id); if (!t || (!t.rep && doneBy(today(), t))) break;
@@ -1093,7 +1289,7 @@ function act(a, v, id){
       const rid = gid(), val = {task: id, kid: S.kid, at: Date.now(), p: Math.max(1, +t.pts || 1)};
       const d = cloneDay(dt); d.reps = d.reps || {}; d.reps[rid] = val; S.days[dt] = d; S.pop = id;
       if (claimers(dt, id).indexOf(S.kid) >= 0) setClaim(id, S.kid, false);
-      const r = {}; r[rid] = val; dayWrite(dt, {reps: r}); sfx('coin');
+      const r = {}; r[rid] = val; dayWrite(dt, {reps: r}); sfx('coin'); confetti(false);
       const kk = kids().find(x => x.id === S.kid); if (kk && kk.pics) say('Bravo ! ' + t.title + ', c’est noté à ' + hm(val.at).replace('h', ' heures ') + '.');
       break; }
     case 'repdel': {
@@ -1104,6 +1300,14 @@ function act(a, v, id){
     case 'wopen': S.warnOpen = true; { const kk = kids().find(x => x.id === S.kid); if (S.view === 'kid' && kk && kk.pics){ const n = warnsOf(today()).filter(w => w.kid === kk.id).length; say(n ? n + ' avertissement' + (n > 1 ? 's' : '') + ' aujourd’hui.' + (n >= 3 ? ' C’est la sanction.' : ' Attention, à 3 c’est la sanction.') : 'Aucun avertissement aujourd’hui. Bravo !'); } } break;
     case 'wclose': S.warnOpen = false; break;
     case 'showdone': S.showDone = !S.showDone; break;
+    case 'froutine': e.routine = v || ''; break;
+    case 'fschool': e.school = v === '1'; break;
+    case 'holimode': setCfg({holidayMode: v}); break;
+    case 'dashm': if (v && v <= today().slice(0, 7)) S.dashM = v; break;
+    case 'routine': S.rtKind = v; S.rtSkip = []; S.rtSaid = null; S.rtDoneSaid = false; S.view = 'routine'; window.scrollTo(0, 0); break;
+    case 'rtclose': S.view = 'kid'; S.rtKind = null; window.scrollTo(0, 0); break;
+    case 'rtlater': S.rtSkip = (S.rtSkip || []).filter(x => x !== id).concat([id]); S.rtSaid = null; break;
+    case 'rtdone': { const dt = today(), t = S.tasks.find(x => x.id === id); if (!t || tDone(dt, t, S.kid)) break; S.view = 'routine'; act('tog', null, id); S.view = 'routine'; render(); return; }
     case 'shop': S.shopKid = S.kid || id; S.shopBack = S.view; S.view = 'shop'; window.scrollTo(0, 0); break;
     case 'shopback': S.view = S.shopBack === 'kid' ? 'kid' : 'home'; window.scrollTo(0, 0); break;
     case 'buy': {
@@ -1114,7 +1318,7 @@ function act(a, v, id){
       const bid = gid(), val = {kid: kid, item: a.id, cost: a.cost, at: Date.now()}; S.buys = (S.buys || []).concat([Object.assign({id: bid}, val)]);
       write('buys/' + bid, () => db.doc('buys/' + bid).set(val));
       const nl = Object.assign({}, lookOf(kid)); nl[a.slot] = a.id; S.looks = Object.assign({}, S.looks); S.looks[kid] = nl; write('looks/' + kid, () => db.doc('looks/' + kid).set(nl));
-      beep(SFX.all); if (kk.pics) say('Bravo, tu as acheté ' + a.name + ' !'); break; }
+      beep(SFX.all); confetti(true); if (kk.pics) say('Bravo, tu as acheté ' + a.name + ' !'); break; }
     case 'equip': case 'unequip': {
       if (!db) return; const kid = S.shopKid, nl = Object.assign({}, lookOf(kid));
       if (a === 'equip'){ const it = accOf(id); if (!it || !owns(kid, it.id)) break; nl[it.slot] = it.id; } else delete nl[v];
@@ -1123,7 +1327,11 @@ function act(a, v, id){
       if (!db) return; const r = rewardsList().filter(x => x.id === id)[0], kk = kids().find(x => x.id === S.shopKid); if (!r || !kk || !rewardState(kk, r).unlocked) break;
       if (!S.unlock){ S.pinAction = {a: 'ruse', id: id, msg: 'Un parent confirme : ' + r.title + '.'}; S.pinOpen = true; S.pin = ''; S.pinErr = false; if (kk.pics) say('Demande à papa ou maman de taper le code.'); break; }
       const week = weekDates()[0], uid = week + '__' + r.id + '__' + kk.id, val = {kid: kk.id, rid: r.id, week: week, at: Date.now()};
-      S.uses = (S.uses || []).concat([Object.assign({id: uid}, val)]); write('uses/' + uid, () => db.doc('uses/' + uid).set(val)); beep(SFX.all); if (kk.pics) say('Super ! Profite bien : ' + r.title); break; }
+      S.uses = (S.uses || []).concat([Object.assign({id: uid}, val)]); write('uses/' + uid, () => db.doc('uses/' + uid).set(val)); beep(SFX.all); confetti(true); if (kk.pics) say('Super ! Profite bien : ' + r.title); break; }
+    case 'avstyle': case 'avanimal': case 'avskin': case 'avhair': {
+      if (!db) return; const kid = S.shopKid, nl = Object.assign({}, lookOf(kid)), key = {avstyle: 'style', avanimal: 'animal', avskin: 'skin', avhair: 'hair'}[a];
+      nl[key] = v; S.looks = Object.assign({}, S.looks); S.looks[kid] = nl; write('looks/' + kid, () => db.doc('looks/' + kid).set(nl)); beep(SFX.claim);
+      const kk = kids().find(x => x.id === kid); if (kk && kk.pics){ const lab = (STYLES.concat(ANIMALS).filter(x => x[0] === v)[0] || [])[1]; if (lab) say(lab); } break; }
     case 'rwday': S.rwDay = +v; break;
     case 'rwadd': { const t = (document.getElementById('rwt') || {}).value || '', m = +((document.getElementById('rwm') || {}).value || 0); if (!t.trim()){ S.note = 'Écris le nom de la récompense.'; break; }
       setCfg({rewards: rewardsList().concat([{id: gid(), title: t.trim().slice(0, 60), minPts: Math.max(0, Math.min(500, m || 0)), fromDay: +S.rwDay}])}); S.note = 'Récompense ajoutée.'; break; }
@@ -1154,7 +1362,7 @@ function act(a, v, id){
         S.note = 'Devoir ajouté pour ' + kname(kid) + '.'; render();
       });
       break; }
-    case 'hwtog': { if (!db) return; const x = (S.hw || []).filter(y => y.id === id)[0]; if (!x) break; x.done = !x.done; write('hw/' + id, () => db.doc('hw/' + id).update({done: x.done, doneAt: Date.now()})); sfx(x.done ? 'ok' : 'undo'); const kk = kids().find(y => y.id === S.kid); if (kk && kk.pics) say(x.done ? 'Bravo !' : 'Pas encore fait.'); break; }
+    case 'hwtog': { if (!db) return; const x = (S.hw || []).filter(y => y.id === id)[0]; if (!x) break; x.done = !x.done; write('hw/' + id, () => db.doc('hw/' + id).update({done: x.done, doneAt: Date.now()})); sfx(x.done ? 'ok' : 'undo'); if (x.done) confetti(false); const kk = kids().find(y => y.id === S.kid); if (kk && kk.pics) say(x.done ? 'Bravo !' : 'Pas encore fait.'); break; }
     case 'hwdel': { if (!db) return; const x = (S.hw || []).filter(y => y.id === id)[0]; S.hw = (S.hw || []).filter(y => y.id !== id); write('hw/' + id, () => db.doc('hw/' + id).delete()); if (x && x.pics) x.pics.forEach(pid => write('hwpics/' + pid, () => db.doc('hwpics/' + pid).delete())); break; }
     case 'hwzoom': S.zoom = id; break;
     case 'hwzoomx': S.zoom = null; break;
@@ -1197,7 +1405,7 @@ function act(a, v, id){
     case 'xval': { if (!db) return; const b = id.indexOf('|'), dt = id.slice(0, b), eid = id.slice(b + 1);
       const val = v === 'no' ? {st: 'no', p: 0} : v === 'undo' ? {st: 'wait', p: 0} : {st: 'ok', p: Math.max(1, Math.min(3, +v || 1))};
       const x = {}; x[eid] = val; localX(dt, eid, val); dayWrite(dt, {extras: x}); break; }
-    case 'kid': { S.view = 'kid'; S.kid = id; S.kday = null; S.showDone = false; window.scrollTo(0, 0); const kk = kids().find(x => x.id === id);
+    case 'kid': { S.view = 'kid'; S.kid = id; S.kday = null; S.showDone = false; S.badgePop = null; window.scrollTo(0, 0); const kk = kids().find(x => x.id === id);
       if (kk && kk.pics){
         const g = S.greet[kk.id] === today(); S.greet[kk.id] = today();
         const nd = req(tasksFor(kk.id, today())).filter(t => tDone(today(), t, kk.id)).length;
@@ -1212,7 +1420,7 @@ function act(a, v, id){
       if (isDone(dt, id, S.kid) && !S.sure){ S.ask = {a: 'tog', id: id, text: 'Sûr de modifier ? « ' + t.title + ' » ne sera plus cochée.'}; const k0 = kids().find(x => x.id === S.kid); if (k0 && k0.pics) say('Tu es sûre de vouloir enlever : ' + t.title + ' ?'); break; }
       const p = isDone(dt, id, S.kid) ? 0 : Math.max(1, +t.pts || 1), k = id + '__' + S.kid;
       S.pend[dt + '|' + k] = p; if (p) S.pop = id;
-      { const kx = kids().find(x => x.id === S.kid); if (kx && kx.sfx) beep(SFX[!p ? 'undo' : req(tasksFor(kx.id, dt)).every(x => tDone(dt, x, kx.id)) ? 'all' : 'ok']); }
+      { const kx = kids().find(x => x.id === S.kid), al = kx ? req(tasksFor(kx.id, dt)).every(x => tDone(dt, x, kx.id)) : false; if (kx && kx.sfx) beep(SFX[!p ? 'undo' : al ? 'all' : 'ok']); if (p) confetti(al); }
       const kk = kids().find(x => x.id === S.kid);
       if (kk && kk.pics){ const all = req(tasksFor(kk.id, dt)).every(x => tDone(dt, x, kk.id)); const nd = req(tasksFor(kk.id, dt)).filter(x => tDone(dt, x, kk.id)).length; say(!p ? t.title + ' : pas encore fait.' : all ? 'Bravo ' + kk.name + ', tout est fait ! Tu es super !' : nd > 1 ? 'Encore une tâche, bravo !' : 'Bravo ! ' + t.title + ', c’est fait.'); }
       const done = {}; done[k] = {p: p, at: Date.now()};
@@ -1231,7 +1439,7 @@ function act(a, v, id){
     case 'cancel': S.edit = null; break;
     case 'newtask': S.edit = {kind:'task', title:'', icon:'etoile', pts:1, who:[], days:[], mode:'all'}; break;
     case 'edtask': { const t = S.tasks.find(x => x.id === id); if (!t) return;
-      S.edit = {kind:'task', id:t.id, title:t.title || '', icon:t.icon || 'etoile', pts:Math.max(1, +t.pts || 1), who:(t.who || []).slice(), days:(t.days || []).slice(), mode:t.once ? 'once' : ((t.days && t.days.length) ? 'days' : 'all'), order:t.order, shared:!!t.shared, rep:!!t.rep, slot:t.slot || '', needParent:!!t.needParent, max1:!!t.max1, canSkip:!!t.canSkip, skipLabel:t.skipLabel || ''};
+      S.edit = {kind:'task', id:t.id, title:t.title || '', icon:t.icon || 'etoile', pts:Math.max(1, +t.pts || 1), who:(t.who || []).slice(), days:(t.days || []).slice(), mode:t.once ? 'once' : ((t.days && t.days.length) ? 'days' : 'all'), order:t.order, shared:!!t.shared, rep:!!t.rep, slot:t.slot || '', needParent:!!t.needParent, max1:!!t.max1, routine:t.routine || '', school:!!t.school, canSkip:!!t.canSkip, skipLabel:t.skipLabel || ''};
       window.scrollTo(0, 0); break; }
     case 'ficon': e.icon = v; break;
     case 'fpts': e.pts = Math.min(10, Math.max(1, e.pts + (+v))); break;
@@ -1243,7 +1451,7 @@ function act(a, v, id){
       const title = (e.title || '').trim(); if (!title){ S.note = 'Donne un nom à la tâche.'; break; }
       if (!db){ S.note = 'Synchronisation indisponible.'; break; }
       const tid = e.id || gid(), mode = (e.mode === 'days' && !e.days.length) ? 'all' : e.mode;
-      const body = {title: title, icon: e.icon, pts: e.pts, who: e.who, days: mode === 'days' ? e.days : [], once: mode === 'once' ? today() : '', order: e.order || Date.now(), shared: !!e.shared, rep: !!e.rep, slot: e.slot || '', needParent: !!e.needParent, max1: !!(e.rep && e.max1), canSkip: !!e.canSkip, skipLabel: e.canSkip ? (String(e.skipLabel || '').trim() || 'Pas aujourd’hui') : ''};
+      const body = {title: title, icon: e.icon, pts: e.pts, who: e.who, days: mode === 'days' ? e.days : [], once: mode === 'once' ? today() : '', order: e.order || Date.now(), shared: !!e.shared, rep: !!e.rep, slot: e.slot || '', needParent: !!e.needParent, max1: !!(e.rep && e.max1), routine: e.routine || '', school: !!e.school, canSkip: !!e.canSkip, skipLabel: e.canSkip ? (String(e.skipLabel || '').trim() || 'Pas aujourd’hui') : ''};
       const ix = S.tasks.findIndex(x => x.id === tid), local = Object.assign({id: tid}, body);
       if (ix >= 0) S.tasks[ix] = local; else S.tasks.push(local);
       write('tasks/' + tid, () => db.doc('tasks/' + tid).set(body)); S.edit = null; break;
@@ -1277,13 +1485,14 @@ function act(a, v, id){
   render();
 }
 app.addEventListener('click', ev => {
+  lastXY = [ev.clientX || window.innerWidth / 2, ev.clientY || window.innerHeight / 2];
   const b = ev.target.closest('[data-act]'); if (!b) return;
   ev.preventDefault(); act(b.dataset.act, b.dataset.v, b.dataset.id);
 });
 
 setInterval(() => {
   const idle = Date.now() - S.last;
-  if ((S.view === 'kid' || S.view === 'journal' || S.view === 'shop') && idle > 120000){ S.view = 'home'; S.xtext = ''; render(); }
+  if ((S.view === 'kid' || S.view === 'journal' || S.view === 'shop' || S.view === 'routine') && idle > 180000){ S.view = 'home'; S.xtext = ''; render(); }
   else if (S.view === 'parent' && idle > 600000){ S.view = 'home'; S.edit = null; render(); }
   if (S.day !== today()){ S.day = today(); render(); }
 }, 15000);
