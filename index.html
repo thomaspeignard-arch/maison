@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Happy Family">
+<meta name="theme-color" content="#ffd35c">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
 <title>Happy Family</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -1387,7 +1391,7 @@ function top(title, sub, extra, k){
 }
 function foot(){
   const st = {loading:'Connexion…', ok:'Synchronisé en direct', slow:'Connexion lente : les données peuvent ne pas être à jour', off:'Code famille manquant : ouvre le lien famille', err:'Connexion perdue, recharge la page'}[S.status];
-  return '<div class="foot"><span>' + esc(st) + ' · v46</span><button class="lnk" data-act="parent">Espace parents</button></div>';
+  return '<div class="foot"><span>' + esc(st) + ' · v47</span><button class="lnk" data-act="parent">Espace parents</button></div>';
 }
 
 function vHome(){
@@ -1431,6 +1435,38 @@ function etaBox(k){
   h += '<div class="etarow"><input type="time" id="etain" value="' + (e ? e.t : '') + '" aria-label="Heure d’arrivée"><button class="btn sm" data-act="etaset">Valider l’heure</button>' + (e ? '<button class="btn sm ghost" data-act="etaclr">Je suis rentré·e</button>' : '') + '</div><p class="muted" style="margin:6px 0 0;font-size:14px">Toute la famille le verra sur l’accueil, et un message est envoyé à tous.</p></div>';
   return h;
 }
+const VAPID = 'BN8bcJEWUbnW64gGRa6muGWaUgSldldRW8LrjaUGIe1YG-YJsvAIthVNS3tNxMK_6ZLAadkMkgn5gclufi7wJ94';
+let swReg = null;
+try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').then(r => { swReg = r; }).catch(() => {}); } catch(e){}
+try { if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev => { const c = ev.data && ev.data.chat; if (c){ S.actor = c; S.kid = c; S.view = 'chat'; render(); } }); } catch(e){}
+try { const qc = new URLSearchParams(location.search).get('chat'); if (qc){ S.actor = qc; S.kid = qc; S.view = 'chat'; history.replaceState(null, '', location.pathname); } } catch(e){}
+function pushKids(){ try { return JSON.parse(localStorage.getItem('hfPushKids') || '[]'); } catch(e){ return []; } }
+function pushOnFor(kid){ return pushKids().indexOf(kid) >= 0 && typeof Notification !== 'undefined' && Notification.permission === 'granted'; }
+function b64u(s){ const p = '='.repeat((4 - s.length % 4) % 4), b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+function hashStr(s){ let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0; let h2 = 52711; for (let i = s.length - 1; i >= 0; i--) h2 = ((h2 << 5) + h2 + s.charCodeAt(i)) >>> 0; return h.toString(16) + h2.toString(16); }
+async function pushToggle(kid){
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), standalone = window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (ios && !standalone){ S.ask = {a: 'askno', title: 'D’abord, installe l’appli', yes: 'D’accord', text: 'Sur iPhone et iPad, les notifications ne marchent que depuis l’icône de l’écran d’accueil. Dans Safari : bouton Partager, puis « Sur l’écran d’accueil ». Ouvre ensuite Happy Family depuis cette icône et touche à nouveau 🔔. Il faut iOS 16.4 ou plus récent.'}; render(); return; }
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || typeof Notification === 'undefined'){ S.ask = {a: 'askno', title: 'Pas possible sur cet appareil', yes: 'D’accord', text: 'Cet appareil ou ce navigateur ne gère pas les notifications. Sur iPhone, il faut au moins iOS 16.4 (Réglages › Général › Mise à jour logicielle).'}; render(); return; }
+  try {
+    const reg = swReg || await navigator.serviceWorker.ready;
+    let ks = pushKids(), on = ks.indexOf(kid) >= 0 && Notification.permission === 'granted';
+    if (on) ks = ks.filter(x => x !== kid);
+    else {
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted'){ S.ask = {a: 'askno', title: 'Notifications refusées', yes: 'D’accord', text: 'Pour les activer plus tard, autorise les notifications de Happy Family dans les réglages de l’appareil.'}; render(); return; }
+      ks = ks.filter(x => x !== kid).concat([kid]);
+    }
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly: true, applicationServerKey: b64u(VAPID)});
+    const path = 'push/' + hashStr(sub.endpoint);
+    localStorage.setItem('hfPushKids', JSON.stringify(ks));
+    if (ks.length) write(path, () => db.doc(path).set({kids: ks, sub: JSON.parse(JSON.stringify(sub)), at: Date.now(), ua: navigator.userAgent.slice(0, 120)}));
+    else write(path, () => db.doc(path).delete());
+    S.note = ks.indexOf(kid) >= 0 ? '🔔 Notifications activées sur cet appareil pour ' + kname(kid) + '.' : '🔕 Notifications coupées pour ' + kname(kid) + ' sur cet appareil.';
+    render();
+  } catch(e){ S.ask = {a: 'askno', title: 'Ça n’a pas marché', yes: 'D’accord', text: 'Impossible d’activer les notifications : ' + (e && e.message || e)}; render(); }
+}
 function vHisto(){
   const k = kids().find(x => x.id === S.kid);
   if (!k){ S.view = 'home'; return vHome(); }
@@ -1455,7 +1491,7 @@ function vKid(){
   const k = kids().find(x => x.id === S.kid);
   if (!k){ S.view = 'home'; return vHome(); }
   const dt = today(), all = tasksFor(k.id, dt), ts = req(all), n = ts.filter(t => tDone(dt, t, k.id)).length, wd = weekDates(), ws = weekState(k);
-  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb' + (msgUnread(k.id) ? ' hot' : '') + '" data-act="chat">💬' + (msgUnread(k.id) ? ' ' + msgUnread(k.id) : ' Messages') + '</button>' + (allCredits(k.id) ? '<button class="back shopb" data-act="shop">🎮 Jouer · ' + allCredits(k.id) + '</button>' : '') + '<button class="back shopb" data-act="shop"><span class="hemo" style="font-size:18px">🛍️</span> Boutique · ' + Math.max(0, balance(k.id)) + '</button>' + (k.role === 'parent' ? '<button class="back shopb" data-act="etaopen">🏠 ' + (etaOf(k.id) ? etaOf(k.id).t.replace(':', 'h') : 'Je rentre à…') + '</button>' : '') + '<button class="back shopb" data-act="histo">📈 Historique</button></div>'
+  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb' + (msgUnread(k.id) ? ' hot' : '') + '" data-act="chat">💬' + (msgUnread(k.id) ? ' ' + msgUnread(k.id) : ' Messages') + '</button>' + (allCredits(k.id) ? '<button class="back shopb" data-act="shop">🎮 Jouer · ' + allCredits(k.id) + '</button>' : '') + '<button class="back shopb" data-act="shop"><span class="hemo" style="font-size:18px">🛍️</span> Boutique · ' + Math.max(0, balance(k.id)) + '</button>' + (k.role === 'parent' ? '<button class="back shopb" data-act="etaopen">🏠 ' + (etaOf(k.id) ? etaOf(k.id).t.replace(':', 'h') : 'Je rentre à…') + '</button>' : '') + '<button class="back shopb" data-act="histo">📈 Historique</button><button class="back shopb" data-act="pushtog">' + (pushOnFor(k.id) ? '🔔 Notifs activées' : '🔕 Notifs') + '</button></div>'
     + '<div class="score">' + starsRow(weekPts(k.id), 'hdr') + '<span>' + weekPts(k.id) + ' points cette semaine · ' + totalPts(k.id) + ' en tout</span></div>'
     + (k.pics ? '<div class="stars" aria-label="' + n + ' sur ' + ts.length + '">' + ts.map(t => ic('etoile', tDone(dt, t, k.id) ? 'on' : '')).join('') + '</div>' : '')
     + '<div class="week">' + wd.map((d, i) => '<button class="day' + (d === dt ? ' now' : '') + (d > dt ? ' fut' : '') + (ws.marks[i] ? ' ' + ws.marks[i] : '') + (d === (S.kday || dt) ? ' sel' : '') + '"' + (d > dt ? ' disabled' : '') + ' data-act="kday" data-v="' + d + '" aria-label="' + esc(dayLabel(d)) + '"><b>' + DOW[i].l + '</b><span>' + (d > dt ? '' : ptsDay(d, k.id)) + '</span></button>').join('') + '</div></div></header>';
@@ -2404,6 +2440,7 @@ function act(a, v, id){
     case 'etaopen': S.etaOpen = !S.etaOpen; break;
     case 'etaset': { if (!db || !S.kid) return; const inp = document.getElementById('etain'), tv = v || (inp ? inp.value : ''); if (!/^\d{2}:\d{2}$/.test(tv)){ if (inp) inp.focus(); return; } const dt = today(), o = {}; o[S.kid] = {t: tv, at: Date.now()}; S.etas = Object.assign({}, S.etas); S.etas[dt] = Object.assign({}, S.etas[dt] || {}, o); write('etas/' + dt, () => db.doc('etas/' + dt).get().then(s0 => s0.exists ? db.doc('etas/' + dt).update(o) : db.doc('etas/' + dt).set(o))); const keep = S.chatWith; S.chatWith = 'all'; S.actor = S.kid; msgSend('🏠 Je serai à la maison à ' + tv.replace(':', 'h')); S.chatWith = keep; S.scrollChat = false; S.etaOpen = false; S.note = 'C’est noté : retour prévu à ' + tv.replace(':', 'h') + '.'; break; }
     case 'etaclr': { if (!db || !S.kid) return; const dt = today(), o = {}; o[S.kid] = {t: '', at: Date.now()}; S.etas = Object.assign({}, S.etas); S.etas[dt] = Object.assign({}, S.etas[dt] || {}, o); write('etas/' + dt, () => db.doc('etas/' + dt).update(o)); S.etaOpen = false; break; }
+    case 'pushtog': if (S.kid) pushToggle(S.kid); return;
     case 'histo': S.view = 'histo'; window.scrollTo(0, 0); break;
     case 'showbadges': S.showBadges = !S.showBadges; break;
     case 'xopen': S.showExtra = true; break;
