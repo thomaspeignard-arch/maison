@@ -476,6 +476,70 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .wx .wxi{font-size:26px;line-height:1}
 .wx small{display:block;font:800 11px Nunito,sans-serif;opacity:.9;line-height:1}
 .toprow .wx{margin-bottom:0}
+.kidtop .top{padding-top:12px;padding-bottom:14px}
+.top .score{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px;margin-top:8px}
+.srow.hdr{max-height:44px;width:auto;margin:0}
+.top .score span{font-size:15px}
+.week{margin-top:8px}
+.week .day{padding:3px 0}
+.ktop{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+.ktop>*{flex:1 1 280px;margin:0!important}
+.ktop .moodbox h3{font-size:16px;margin-bottom:6px}
+.ktop .moods{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.ktop .mood{padding:4px 2px;border-width:2px}
+.ktop .mood span{font-size:26px}
+.ktop .mood small{font-size:11px}
+.ktop .hinfo{margin:0}
+.ktop .meteo{padding:6px 10px}
+.ktop .memo{font-size:24px}
+.ktop .mtxt b{font-size:16px}
+.rtbtn{padding:10px 14px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.rtbtn b{font-size:20px}
+.rtbtn .ic{width:30px;height:30px}
+.kgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:6px}
+.kmain .list{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.kmain .task{min-height:64px;padding:10px 12px;gap:10px}
+.kmain .task .ti{width:34px;height:34px}
+.kmain .tt{font-size:19px}
+.kmain .cb{width:44px;height:44px}
+.kmain .sec{margin-top:14px}
+.kmain .sec h3{font-size:19px;margin-bottom:8px}
+.kside .sec{margin-top:14px}
+.kside .sec h3{font-size:18px;flex-wrap:wrap}
+.kside .ev{gap:4px}.kside .ev li{min-height:40px;padding:6px 10px}
+.kside .bgrid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.kside .bdg{width:44px;height:52px}
+.kside .goal{padding:10px 12px}
+.kside .goal b{font-size:18px}
+.kside .row .btn{font-size:14px}
+.sec h3 .lnk{margin-left:auto;min-height:32px;font-size:14px}
+.xopen{margin-top:14px;width:100%}
+.kmain .task.shr{grid-column:1/-1}
+.ev .evt:empty{display:none}
+@media(max-width:900px){.kgrid{grid-template-columns:1fr}}
+.top{padding-top:14px;padding-bottom:16px}
+.top h1{font-size:clamp(28px,4.4vw,42px)}
+.top p{font-size:15px;margin-top:2px}
+.band{padding-top:clamp(12px,2vw,22px)}
+.ask{font-size:22px;margin-bottom:10px}
+.kid{padding:10px 8px;gap:4px}
+.kid .av.face{width:clamp(48px,10vw,80px);height:clamp(48px,10vw,80px)}
+.kn{font-size:clamp(14px,2.6vw,22px)}
+.hn{min-height:52px;font-size:13px}
+.hemo{font-size:20px}
+.spec{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 14px;margin:14px 0 0}
+.spec .rsay{flex:1 1 260px}
+.spec h3{font-size:14px;margin:0}
+.spec b{font-size:19px}
+.spec p{font-size:13px;margin:2px 0 0}
+.specppl{gap:6px}
+.sp .av{width:38px;height:38px}
+.sp small{font-size:11px}
+.ctask{padding:8px 12px}
+.ctask .ti{width:32px;height:32px}
+.cinfo b{font-size:18px}
+.pk{min-width:48px;min-height:48px}
+.pk .av{width:40px;height:40px}
 @media(max-width:600px){.task{gap:12px;padding:14px}.task .ti{width:38px;height:38px}.cb{width:46px;height:46px}.kid .st{width:15px;height:15px}}
 </style>
 </head>
@@ -809,7 +873,8 @@ function badgeSection(k){
     if (seen === null) localStorage.setItem(key, JSON.stringify(ids));
     else { const nw = got.filter(x => seen.indexOf(x.b.id) < 0); if (nw.length){ localStorage.setItem(key, JSON.stringify(ids)); S.badgePop = nw.map(x => x.b.name); setTimeout(() => { confetti(true); beep(SFX.all); }, 250); } } } catch(e){}
   const sorted = got.concat(L.filter(x => !x.ok).sort((a, b) => b.v / b.b.goal - a.v / a.b.goal));
-  return '<section class="sec"><h3>' + ic('coeur') + ' Mes badges <span class="cnt ok">' + got.length + ' / ' + L.length + '</span></h3>' + (S.badgePop ? '<div class="bravo">' + ic('etoile') + 'Nouveau badge : ' + esc(S.badgePop.join(', ')) + ' !</div>' : '') + '<div class="bgrid">' + sorted.map(x => '<button class="bcard2' + (x.ok ? ' ok' : '') + '" data-act="say" data-v="' + esc(x.b.name + '. ' + x.b.desc + (x.ok ? '. Gagné !' : '. ' + x.v + ' sur ' + x.b.goal)) + '">' + badgeSvg(x.b, x.ok) + '<b>' + esc(x.b.name) + '</b><small>' + (x.ok ? 'Gagné !' : x.v + ' / ' + x.b.goal) + '</small>' + (x.ok ? '' : '<span class="rbar"><i style="width:' + Math.round(x.v / x.b.goal * 100) + '%"></i></span>') + '</button>').join('') + '</div></section>';
+  const shown = S.showBadges ? sorted : sorted.slice(0, Math.max(4, got.length));
+  return '<section class="sec"><h3>' + ic('coeur') + ' Mes badges <span class="cnt ok">' + got.length + ' / ' + L.length + '</span><button class="lnk" data-act="showbadges">' + (S.showBadges ? 'Moins' : 'Tout voir') + '</button></h3>' + (S.badgePop ? '<div class="bravo">' + ic('etoile') + 'Nouveau badge : ' + esc(S.badgePop.join(', ')) + ' !</div>' : '') + '<div class="bgrid">' + shown.map(x => '<button class="bcard2' + (x.ok ? ' ok' : '') + '" data-act="say" data-v="' + esc(x.b.name + '. ' + x.b.desc + (x.ok ? '. Gagné !' : '. ' + x.v + ' sur ' + x.b.goal)) + '">' + badgeSvg(x.b, x.ok) + '<b>' + esc(x.b.name) + '</b><small>' + (x.ok ? 'Gagné !' : x.v + ' / ' + x.b.goal) + '</small>' + (x.ok ? '' : '<span class="rbar"><i style="width:' + Math.round(x.v / x.b.goal * 100) + '%"></i></span>') + '</button>').join('') + '</div></section>';
 }
 function routineKind(){ const hr = new Date().getHours(); return hr < 12 ? 'matin' : hr >= 16 ? 'soir' : ''; }
 function routineTasks(k, kind){ const dt = today(); return req(tasksFor(k.id, dt)).filter(t => t.routine === kind && !t.shared); }
@@ -1022,13 +1087,14 @@ function vHome(){
   const ks = kids(), dt = today();
   let h = top('La maison', niceDate(), wxBadge());
   if (!ks.length) h += '<section class="band"><div class="wrap empty"><p>' + (S.status === 'loading' ? 'Chargement…' : 'Personne pour l’instant.') + '</p>' + (S.status === 'loading' ? '' : '<button class="btn" data-act="parent">Configurer dans l’espace parents</button>') + '</div></section>';
-  else h += '<section class="band"><div class="wrap">' + ((new Date().getDay() === 0 && new Date().getHours() >= 17) ? '<button class="goal win" data-act="bilan" style="margin-bottom:18px">' + ic('etoile') + '<div><b>Dimanche soir : c’est l’heure du bilan !</b><small>Touchez ici pour voir la semaine de chacun.</small></div></button>' : '') + (offOf(dt) ? '<div class="goal win" style="margin-bottom:18px">' + ic('etoile') + '<div><b>' + esc(offOf(dt).label || 'Journée off') + '</b><small>Pas de tâches aujourd’hui. Profitez bien !</small></div></div>' : '') + (holiOf(dt) && holiMode() !== 'none' ? '<p class="holi">' + esc(holiOf(dt)[2]) + ' (zone B)</p>' : '') + specialBox() + '<h2 class="ask">Qui es-tu ?</h2><div class="kids" style="grid-template-columns:repeat(' + Math.min(4, ks.length) + ',minmax(0,1fr))">' + ks.filter(k => k.role !== 'parent').concat(ks.filter(k => k.role === 'parent')).map(k => {
+  else h += '<section class="band"><div class="wrap">' + ((new Date().getDay() === 0 && new Date().getHours() >= 17) ? '<button class="goal win" data-act="bilan" style="margin-bottom:18px">' + ic('etoile') + '<div><b>Dimanche soir : c’est l’heure du bilan !</b><small>Touchez ici pour voir la semaine de chacun.</small></div></button>' : '') + (offOf(dt) ? '<div class="goal win" style="margin-bottom:18px">' + ic('etoile') + '<div><b>' + esc(offOf(dt).label || 'Journée off') + '</b><small>Pas de tâches aujourd’hui. Profitez bien !</small></div></div>' : '') + (holiOf(dt) && holiMode() !== 'none' ? '<p class="holi">' + esc(holiOf(dt)[2]) + ' (zone B)</p>' : '') + '<h2 class="ask">Qui es-tu ?</h2><div class="kids" style="grid-template-columns:repeat(' + Math.min(4, ks.length) + ',minmax(0,1fr))">' + ks.filter(k => k.role !== 'parent').concat(ks.filter(k => k.role === 'parent')).map(k => {
     const ts = req(tasksFor(k.id, dt)), n = ptsDay(dt, k.id), tot = Math.max(n, ts.reduce((a, t) => a + Math.max(1, +t.pts || 1), 0));
     return '<button class="kid" style="--k:' + col(k.color) + '" data-act="kid" data-id="' + esc(k.id) + '">' + avatar(k) + '<span class="kn">' + esc(k.name) + (moodOf(k.id) ? ' <span class="kmood">' + moodOf(k.id)[1] + '</span>' : '') + '</span>' + (function(){ const n = warnsOf(dt).filter(w => w.kid === k.id).length; return n ? '<span class="wb ' + LEVEL[Math.min(3, n)].c + '">' + ic('warn') + n + '</span>' : ''; })() + '' + '<span class="bar"><i style="width:' + (tot ? Math.round(n / tot * 100) : 0) + '%"></i></span><span class="km">' + n + ' / ' + tot + '</span>' + starsRow(ptsDay(dt, k.id)) + '</button>';
   }).join('') + '</div>';
     loadMeteo();
     const ntodo = S.courses.filter(c => !c.done).length;
     h += '<div class="hnav"><button class="hn" data-act="journal">' + ic('coeur') + '<span>Qui a fait quoi ?</span></button><button class="hn" data-act="go" data-v="menu"><span class="hemo">🍽️</span><span>Menu</span></button><button class="hn" data-act="go" data-v="courses"><span class="hemo">🛒</span><span>Courses' + (ntodo ? ' · ' + ntodo : '') + '</span></button><button class="hn" data-act="go" data-v="mercis"><span class="hemo">💌</span><span>Mercis</span></button><button class="hn" data-act="go" data-v="planning"><span class="hemo">📅</span><span>Planning</span></button></div>';
+    h += specialBox();
     { const tdy = eventsOn(dt), tmw = eventsOn(addDays(dt, 1)), wk = mondayOf(dt), pl = (S.menus[wk] && S.menus[wk].slots) || {}, now0 = new Date().getHours() < 14 && lunchDay(dt) ? 'midi' : 'soir', meal = pl[dt + '_' + now0];
       h += '<div class="hinfo">' + (meal ? '<button class="meteo" data-act="go" data-v="menu"><span class="memo">🍽️</span><span class="mtxt"><b>Ce ' + now0 + ' : ' + esc(meal.title) + '</b><small>Voir le menu de la semaine</small></span></button>' : '') + '</div>';
       if (tdy.length || tmw.length) h += '<div class="evbox">' + (tdy.length ? '<div><h4>Aujourd’hui</h4><ul class="evl">' + tdy.map(evLine).join('') + '</ul></div>' : '') + (tmw.length ? '<div><h4>Demain</h4><ul class="evl">' + tmw.map(evLine).join('') + '</ul></div>' : '') + '</div>';
@@ -1056,7 +1122,7 @@ function vKid(){
   let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb" data-act="shop">' + ic('etoile') + ' Boutique · ' + Math.max(0, balance(k.id)) + '</button></div>'
     + '<div class="score">' + starsRow(weekPts(k.id), 'hdr') + '<span>' + weekPts(k.id) + ' points cette semaine · ' + totalPts(k.id) + ' en tout</span></div>'
     + (k.pics ? '<div class="stars" aria-label="' + n + ' sur ' + ts.length + '">' + ts.map(t => ic('etoile', tDone(dt, t, k.id) ? 'on' : '')).join('') + '</div>' : '')
-    + '<div class="week">' + wd.map((d, i) => '<button class="day' + (d === dt ? ' now' : '') + (d > dt ? ' fut' : '') + (ws.marks[i] ? ' ' + ws.marks[i] : '') + (d === (S.kday || dt) ? ' sel' : '') + '"' + (d > dt ? ' disabled' : '') + ' data-act="kday" data-v="' + d + '" aria-label="' + esc(dayLabel(d)) + '"><b>' + DOW[i].l + '</b><span>' + (d > dt ? '' : ptsDay(d, k.id)) + '</span></button>').join('') + '</div><p class="weekhint">Touche un jour pour voir ce que tu as fait.</p></div></header>';
+    + '<div class="week">' + wd.map((d, i) => '<button class="day' + (d === dt ? ' now' : '') + (d > dt ? ' fut' : '') + (ws.marks[i] ? ' ' + ws.marks[i] : '') + (d === (S.kday || dt) ? ' sel' : '') + '"' + (d > dt ? ' disabled' : '') + ' data-act="kday" data-v="' + d + '" aria-label="' + esc(dayLabel(d)) + '"><b>' + DOW[i].l + '</b><span>' + (d > dt ? '' : ptsDay(d, k.id)) + '</span></button>').join('') + '</div></div></header>';
   h += '<section class="band" style="--k:' + col(k.color) + '"><div class="wrap">';
   if (!moodOf(k.id) || S.moodEdit) h += moodBox(k); else h += '<button class="moodsmall" data-act="moodedit">' + moodOf(k.id)[1] + ' Aujourd’hui je me sens ' + esc(moodOf(k.id)[2].toLowerCase()) + ' · changer</button>';
   { loadMeteo(); const evs = eventsOn(dt).concat(eventsOn(addDays(dt, 1)).map(x => Object.assign({}, x, {tm: 1}))).filter(x => !(x.who || []).length || x.who.indexOf(k.id) >= 0);
@@ -1073,7 +1139,7 @@ function vKid(){
   { const kind = routineKind(), rts = kind ? routineTasks(k, kind) : [], rl = rts.filter(t => !tDone(dt, t, k.id)).length;
     if (rts.length && rl) h += '<button class="rtbtn" data-act="routine" data-v="' + kind + '">' + ic('etoile') + '<span><b>Ma routine du ' + kind + '</b><small>' + rl + ' étape' + (rl > 1 ? 's' : '') + ' · une tâche à la fois</small></span><span class="go">▶</span></button>';
     const ho = holiOf(dt); if (ho && holiMode() !== 'none') h += '<p class="holi">' + esc(ho[2]) + (holiMode() === 'school' ? ' : les devoirs sont en pause, et on mange à la maison le midi.' : ' : pas de tâches.') + '</p>'; }
-  { const hwl = hwList(k.id, false); if (hwl){ const n = hwFor(k.id).filter(x => !x.done).length; h += '<section class="sec hw"><h3>' + ic('devoirs') + ' Mes devoirs <span class="cnt">' + n + '</span></h3>' + hwl + '</section>'; } }
+  { const hwl = hwList(k.id, false); if (hwl){ const n = hwFor(k.id).filter(x => !x.done).length; h += '<!--HW--><section class="sec hw"><h3>' + ic('devoirs') + ' Mes devoirs <span class="cnt">' + n + '</span></h3>' + hwl + '</section>'; } }
   const row = t => {
     const d = tDone(dt, t, k.id), late = isLate(t) ? '<small class="who late">' + ic('warn') + ' Trop tard : demande à un parent</small>' : '';
     if (t.rep){
@@ -1110,11 +1176,13 @@ function vKid(){
   const now = slotNow(), todo = ts.filter(t => !tDone(dt, t, k.id)), later = todo.filter(t => t.slot && t.slot !== now && !isLate(t)), late = todo.filter(t => isLate(t)), first = todo.filter(t => later.indexOf(t) < 0 && late.indexOf(t) < 0);
   const done = ts.filter(t => tDone(dt, t, k.id)), reps = all.filter(t => t.rep);
   const sec = (title, list, cls, extra) => list.length ? '<section class="sec"><h3>' + title + ' <span class="cnt">' + list.length + '</span>' + (extra || '') + '</h3><div class="list' + (cls ? ' ' + cls : '') + '">' + list.map(row).join('') + '</div></section>' : '';
+  h += '<!--M-->';
   if (todo.length) h += '<p class="left">' + (todo.length === 1 ? 'Encore 1 tâche' : 'Encore ' + todo.length + ' tâches') + ' · ' + todo.reduce((a, t) => a + Math.max(1, +t.pts || 1), 0) + ' étoiles à gagner</p>';
   h += sec('À faire', first, '');
   h += sec(now === 'midi' ? 'Plus tard, ce soir' : 'Plus tard', later, 'soft');
   h += sec('Raté ce midi', late, 'soft');
   h += sec('Quand il faut', reps, 'mini');
+  h += '<!--/M-->';
   { const sel = (S.kday && S.kday <= dt) ? S.kday : dt, evs = eventsOf(sel).filter(e => e.kid === k.id), sum = evs.reduce((a, e) => a + e.p, 0);
     const hist = '<section class="sec hist" id="hist"><h3>' + (sel === dt ? 'Déjà fait aujourd’hui' : 'Fait ' + dayLabel(sel).replace(/^./, c => c.toLowerCase())) + ' <span class="cnt ok">' + evs.length + '</span><span class="sum">' + sum + ' étoile' + (sum > 1 ? 's' : '') + '</span></h3>'
       + (evs.length ? evRows(evs) : '<p class="muted">Rien pour l’instant.</p>')
@@ -1133,6 +1201,16 @@ function vKid(){
   h += '<div class="extra"><h2>En plus, j’ai fait…</h2><p class="muted" style="margin:0">Papa ou maman donnent des points en plus.</p><div class="chips">' + SUGG.map(s => '<button class="chip big" data-act="xsug" data-v="' + esc(s) + '">' + esc(s) + '</button>').join('') + '</div>'
     + '<div class="xadd"><input id="fx" maxlength="60" placeholder="Autre chose ?" autocomplete="off" value="' + esc(S.xtext) + '"><button class="btn" data-act="xadd">Ajouter</button></div>'
     + (xs.length ? '<ul class="xl">' + xs.map(x => '<li>' + ic('etoile', 'st') + '<span>' + esc(x.text) + '</span>' + (x.st === 'ok' ? '<em class="ok">+' + (+x.p || 0) + ' validé</em>' : x.st === 'no' ? '<em>pas retenu</em>' : '<em>en attente</em><button class="xdel" data-act="xdel" data-id="' + esc(x.id) + '" aria-label="Retirer">×</button>') + '</li>').join('') + '</ul>' : '') + '</div>';
+  { const bi = h.indexOf('<section class="band"'), bs = h.indexOf('<div class="wrap">', bi) + 18;
+    const pre = h.slice(0, bs); let body = h.slice(bs), hw = '';
+    const hi = body.indexOf('<!--HW-->'); if (hi >= 0){ const he = body.indexOf('</section>', hi) + 10; hw = body.slice(hi, he); body = body.slice(0, hi) + body.slice(he); }
+    const mi = body.indexOf('<!--M-->'), me = body.indexOf('<!--/M-->');
+    if (mi >= 0 && me >= 0){
+      let side = body.slice(me + 9); const xi = side.indexOf('<div class="extra">');
+      if (xi >= 0 && !S.showExtra) side = side.slice(0, xi) + '<button class="btn ghost xopen" data-act="xopen">+ En plus, j’ai fait…</button>';
+      h = pre + '<div class="ktop">' + body.slice(0, mi) + '</div><div class="kgrid"><div class="kmain">' + body.slice(mi + 8, me) + '</div><aside class="kside">' + hw + side + '</aside></div>';
+    }
+  }
   h += '</div></section>';
   return h + foot();
 }
@@ -1468,6 +1546,8 @@ function act(a, v, id){
     case 'wclose': S.warnOpen = false; break;
     case 'infox': S.info = null; break;
     case 'showdone': S.showDone = !S.showDone; break;
+    case 'showbadges': S.showBadges = !S.showBadges; break;
+    case 'xopen': S.showExtra = true; break;
     case 'go': S.goBack = S.view; S.view = v; S.mslot = null; S.mto = ''; if (!S.actor && S.kid && S.goBack === 'kid') S.actor = S.kid; window.scrollTo(0, 0); break;
     case 'actor': S.actor = v; if (S.mto === v) S.mto = ''; break;
     case 'mood': { if (!db) return; const dt = today(), key = S.kid, o = {}; o[key] = v; const dd = Object.assign({}, S.moods[dt] || {}); dd[key] = v; S.moods = Object.assign({}, S.moods); S.moods[dt] = dd; write('moods/' + dt, () => db.doc('moods/' + dt).get().then(s0 => s0.exists ? db.doc('moods/' + dt).update(o) : db.doc('moods/' + dt).set(o))); S.moodEdit = false; const kk = kids().find(x => x.id === S.kid), m = MOODS.filter(x => x[0] === v)[0]; if (kk && kk.pics && m) say(m[2]); beep(SFX.claim); break; }
@@ -1602,7 +1682,7 @@ function act(a, v, id){
     case 'xval': { if (!db) return; const b = id.indexOf('|'), dt = id.slice(0, b), eid = id.slice(b + 1);
       const val = v === 'no' ? {st: 'no', p: 0} : v === 'undo' ? {st: 'wait', p: 0} : {st: 'ok', p: Math.max(1, Math.min(3, +v || 1))};
       const x = {}; x[eid] = val; localX(dt, eid, val); dayWrite(dt, {extras: x}); break; }
-    case 'kid': { S.view = 'kid'; S.kid = id; S.actor = id; S.moodEdit = false; S.kday = null; S.showDone = false; S.badgePop = null; window.scrollTo(0, 0); const kk = kids().find(x => x.id === id);
+    case 'kid': { S.view = 'kid'; S.showExtra = false; S.showBadges = false; S.kid = id; S.actor = id; S.moodEdit = false; S.kday = null; S.showDone = false; S.badgePop = null; window.scrollTo(0, 0); const kk = kids().find(x => x.id === id);
       if (kk && kk.pics){
         const g = S.greet[kk.id] === today(); S.greet[kk.id] = today();
         const nd = req(tasksFor(kk.id, today())).filter(t => tDone(today(), t, kk.id)).length;
