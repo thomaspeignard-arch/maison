@@ -1043,7 +1043,7 @@ function vKid(){
   if (!moodOf(k.id) || S.moodEdit) h += moodBox(k); else h += '<button class="moodsmall" data-act="moodedit">' + moodOf(k.id)[1] + ' Aujourd’hui je me sens ' + esc(moodOf(k.id)[2].toLowerCase()) + ' · changer</button>';
   { loadMeteo(); const evs = eventsOn(dt).concat(eventsOn(addDays(dt, 1)).map(x => Object.assign({}, x, {tm: 1}))).filter(x => !(x.who || []).length || x.who.indexOf(k.id) >= 0);
     const mc = new Date().getHours() >= 15 ? meteoCard(addDays(dt, 1), 'Demain') : meteoCard(dt, 'Aujourd’hui');
-    if (mc || evs.length) h += '<div class="hinfo">' + mc + evs.map(x => '<div class="meteo"><span class="memo">' + esc(x.emo || '⭐') + '</span><span class="mtxt"><b>' + (x.tm ? 'Demain' : 'Aujourd’hui') + (x.time ? ' à ' + esc(x.time) : '') + '</b><small>' + esc(x.title) + '</small></span></div>').join('') + '</div>'; }
+    if (mc || evs.length) h += '<div class="hinfo">' + mc + evs.map(x => '<div class="meteo"><span class="memo">' + esc(x.emo || '⭐') + '</span><span class="mtxt"><b>' + (x.tm ? 'Demain' : 'Aujourd’hui') + (x.time ? ' ' + esc(x.time) + (x.end ? '–' + esc(x.end) : '') : '') + '</b><small>' + esc(x.title) + '</small></span></div>').join('') + '</div>'; }
   const rw = String(k.reward || '').trim() || 'une surprise';
   const G = {soon:['', 'La semaine parfaite commence lundi', 'Tout faire chaque jour, du lundi au dimanche, pour gagner : '],
     win:[' win', 'Semaine parfaite !', 'Tu as gagné : '],
@@ -1217,7 +1217,7 @@ function actorId(){ return S.actor || S.kid || ''; }
 function parentOk(act0){ if (Date.now() < S.parentUntil) return true; S.pinAction = act0; S.pinOpen = true; S.pin = ''; S.pinErr = false; return false; }
 function lunchDay(d){ const w = dowOf(d); return w === 0 || w === 3 || w === 6 || !!holiOf(d); }
 function eventsOn(d){ const w = dowOf(d); return (S.events || []).filter(e => e.date ? e.date === d : (Array.isArray(e.days) && e.days.indexOf(w) >= 0)).sort((a, b) => (a.time || '') < (b.time || '') ? -1 : 1); }
-function evLine(e){ const who = (e.who || []).map(kname).join(', '); return '<li><span class="eemo">' + esc(e.emo || '⭐') + '</span><b>' + esc(e.time || '') + '</b><span>' + esc(e.title) + (who ? ' · ' + esc(who) : '') + '</span></li>'; }
+function evLine(e){ const who = (e.who || []).map(kname).join(', '); return '<li><span class="eemo">' + esc(e.emo || '⭐') + '</span><b>' + esc((e.time || '') + (e.end ? '–' + e.end : '')) + '</b><span>' + esc(e.title) + (who ? ' · ' + esc(who) : '') + '</span></li>'; }
 const WMO = c => c === 0 ? ['☀️','Grand soleil'] : c <= 2 ? ['🌤️','Un peu nuageux'] : c === 3 ? ['☁️','Nuageux'] : c <= 48 ? ['🌫️','Brouillard'] : c <= 57 ? ['🌦️','Bruine'] : c <= 67 ? ['🌧️','Pluie'] : c <= 77 ? ['🌨️','Neige'] : c <= 82 ? ['🌧️','Averses'] : c <= 86 ? ['🌨️','Averses de neige'] : ['⛈️','Orage'];
 function loadMeteo(){
   if (S.meteo && Date.now() - S.meteo.at < 3600000) return;
@@ -1276,8 +1276,8 @@ function vPlanning(){
   h += '<div class="card"><label class="f"><span>Activité</span><input id="evt" maxlength="50" placeholder="Ex. Rugby" autocomplete="off"></label><div class="f"><span>Image</span><div class="chips">' + EVEMO.map(x => '<button class="chip' + (e.emo === x ? ' on' : '') + '" data-act="evemo" data-v="' + x + '">' + x + '</button>').join('') + '</div></div>'
     + '<div class="f"><span>Pour qui</span><div class="chips">' + kids().map(k => '<button class="chip' + (e.who.indexOf(k.id) >= 0 ? ' on' : '') + '" data-act="evwho" data-v="' + esc(k.id) + '">' + esc(k.name) + '</button>').join('') + '</div></div>'
     + '<div class="f"><span>Chaque semaine le</span><div class="chips">' + DOW.map(x => '<button class="chip' + (e.days.indexOf(x.d) >= 0 ? ' on' : '') + '" data-act="evday" data-v="' + x.d + '">' + x.n + '</button>').join('') + '</div></div>'
-    + '<div class="row"><label class="f" style="flex:1"><span>Ou une seule fois le</span><input id="evd" type="date"></label><label class="f" style="flex:1"><span>Heure</span><input id="evh" type="time" value="14:00"></label></div><button class="btn" data-act="evadd">Ajouter</button></div>';
-  h += '<ul class="plist">' + (S.events || []).slice().sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1).map(x => '<li><span class="eemo">' + esc(x.emo || '⭐') + '</span><div><b>' + esc(x.title) + '</b><small>' + esc((x.date ? dayLabel(x.date) : 'chaque ' + (x.days || []).map(d => DLONG[d]).join(', ')) + (x.time ? ' à ' + x.time : '') + ((x.who || []).length ? ' · ' + x.who.map(kname).join(', ') : '')) + '</small></div><button class="btn sm ghost" data-act="evdel" data-id="' + esc(x.id) + '">Supprimer</button></li>').join('') + '</ul>';
+    + '<div class="row"><label class="f" style="flex:1"><span>Ou une seule fois le</span><input id="evd" type="date"></label><label class="f" style="flex:1"><span>Début</span><input id="evh" type="time" value="14:00"></label><label class="f" style="flex:1"><span>Fin (facultatif)</span><input id="eve" type="time"></label></div><button class="btn" data-act="evadd">Ajouter</button></div>';
+  h += '<ul class="plist">' + (S.events || []).slice().sort((a, b) => (a.date || '9') < (b.date || '9') ? -1 : 1).map(x => '<li><span class="eemo">' + esc(x.emo || '⭐') + '</span><div><b>' + esc(x.title) + '</b><small>' + esc((x.date ? dayLabel(x.date) : 'chaque ' + (x.days || []).map(d => DLONG[d]).join(', ')) + (x.time ? ' ' + x.time + (x.end ? '–' + x.end : '') : '') + ((x.who || []).length ? ' · ' + x.who.map(kname).join(', ') : '')) + '</small></div><button class="btn sm ghost" data-act="evdel" data-id="' + esc(x.id) + '">Supprimer</button></li>').join('') + '</ul>';
   return h;
 }
 function vBonus(){
@@ -1467,9 +1467,9 @@ function act(a, v, id){
     case 'evemo': S.evEdit = Object.assign({who: [], days: [], emo: '⭐'}, S.evEdit || {}); S.evEdit.emo = v; break;
     case 'evwho': { S.evEdit = Object.assign({who: [], days: [], emo: '⭐'}, S.evEdit || {}); const i = S.evEdit.who.indexOf(v); if (i >= 0) S.evEdit.who.splice(i, 1); else S.evEdit.who.push(v); break; }
     case 'evday': { S.evEdit = Object.assign({who: [], days: [], emo: '⭐'}, S.evEdit || {}); const d = +v, i = S.evEdit.days.indexOf(d); if (i >= 0) S.evEdit.days.splice(i, 1); else S.evEdit.days.push(d); break; }
-    case 'evadd': { if (!db) return; const e0 = S.evEdit || {who: [], days: [], emo: '⭐'}, t = ((document.getElementById('evt') || {}).value || '').trim(), dte = (document.getElementById('evd') || {}).value || '', tm = (document.getElementById('evh') || {}).value || '';
+    case 'evadd': { if (!db) return; const e0 = S.evEdit || {who: [], days: [], emo: '⭐'}, t = ((document.getElementById('evt') || {}).value || '').trim(), dte = (document.getElementById('evd') || {}).value || '', tm = (document.getElementById('evh') || {}).value || '', te = (document.getElementById('eve') || {}).value || '';
       if (!t || (!dte && !e0.days.length)){ S.note = 'Donne un nom et un jour (ou une date).'; break; }
-      const eid = gid(), ev = {title: t.slice(0, 50), emo: e0.emo || '⭐', who: e0.who || [], days: dte ? [] : e0.days, date: dte, time: /^\d\d:\d\d$/.test(tm) ? tm : ''}; S.events = S.events.concat([Object.assign({id: eid}, ev)]); write('events/' + eid, () => db.doc('events/' + eid).set(ev)); S.evEdit = null; S.note = 'Activité ajoutée.'; break; }
+      const eid = gid(), ev = {title: t.slice(0, 50), emo: e0.emo || '⭐', who: e0.who || [], days: dte ? [] : e0.days, date: dte, time: /^\d\d:\d\d$/.test(tm) ? tm : '', end: /^\d\d:\d\d$/.test(te) ? te : ''}; S.events = S.events.concat([Object.assign({id: eid}, ev)]); write('events/' + eid, () => db.doc('events/' + eid).set(ev)); S.evEdit = null; S.note = 'Activité ajoutée.'; break; }
     case 'evdel': { if (!db) return; S.events = S.events.filter(x => x.id !== id); write('events/' + id, () => db.doc('events/' + id).delete()); break; }
     case 'froutine': e.routine = v || ''; break;
     case 'fschool': e.school = v === '1'; break;
