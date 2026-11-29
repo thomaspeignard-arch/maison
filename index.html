@@ -411,7 +411,14 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .infob .av{width:110px;height:110px}
 .infob .miss{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:6px 0 14px}
 .infob .miss .tps{width:22px;height:22px}
-.hnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
+.hnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}
+.wplan{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.wday{background:var(--paper);border-radius:18px;padding:12px 14px}
+.wday.now{outline:3px solid var(--coral)}
+.wday h3{font-size:20px;margin-bottom:8px}
+.wday .evl li{background:var(--bg)}
+.wtag{margin:0 0 8px;font-weight:800;color:var(--coral)}
+.wwho{margin-left:auto;display:flex;gap:2px}.wwho .av{width:30px;height:30px}
 .hn{background:var(--paper);border:0;border-radius:16px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;font-weight:800;font-size:14px;color:inherit;padding:6px}
 .hn .ic{width:24px;height:24px;color:var(--coral)}
 .hemo{font-size:24px;line-height:1}
@@ -464,7 +471,7 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .clist2 li>div{flex:1}.clist2 b{display:block;font-size:18px}.clist2 small{color:var(--muted)}
 .clist2.got li{opacity:.6}.clist2.got b{text-decoration:line-through}
 .hwcb.on{background:var(--ok);border-color:var(--ok);color:#fff}
-@media(max-width:600px){.hnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hnav{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .wx{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.22);border:0;border-radius:999px;padding:6px 14px;color:#fff;font:700 18px Fredoka,sans-serif;margin-bottom:10px;min-height:44px}
 .wx .wxi{font-size:26px;line-height:1}
 .wx small{display:block;font:800 11px Nunito,sans-serif;opacity:.9;line-height:1}
@@ -1021,7 +1028,7 @@ function vHome(){
   }).join('') + '</div>';
     loadMeteo();
     const ntodo = S.courses.filter(c => !c.done).length;
-    h += '<div class="hnav"><button class="hn" data-act="journal">' + ic('coeur') + '<span>Qui a fait quoi ?</span></button><button class="hn" data-act="go" data-v="menu"><span class="hemo">🍽️</span><span>Menu</span></button><button class="hn" data-act="go" data-v="courses"><span class="hemo">🛒</span><span>Courses' + (ntodo ? ' · ' + ntodo : '') + '</span></button><button class="hn" data-act="go" data-v="mercis"><span class="hemo">💌</span><span>Mercis</span></button></div>';
+    h += '<div class="hnav"><button class="hn" data-act="journal">' + ic('coeur') + '<span>Qui a fait quoi ?</span></button><button class="hn" data-act="go" data-v="menu"><span class="hemo">🍽️</span><span>Menu</span></button><button class="hn" data-act="go" data-v="courses"><span class="hemo">🛒</span><span>Courses' + (ntodo ? ' · ' + ntodo : '') + '</span></button><button class="hn" data-act="go" data-v="mercis"><span class="hemo">💌</span><span>Mercis</span></button><button class="hn" data-act="go" data-v="planning"><span class="hemo">📅</span><span>Planning</span></button></div>';
     { const tdy = eventsOn(dt), tmw = eventsOn(addDays(dt, 1)), wk = mondayOf(dt), pl = (S.menus[wk] && S.menus[wk].slots) || {}, now0 = new Date().getHours() < 14 && lunchDay(dt) ? 'midi' : 'soir', meal = pl[dt + '_' + now0];
       h += '<div class="hinfo">' + (meal ? '<button class="meteo" data-act="go" data-v="menu"><span class="memo">🍽️</span><span class="mtxt"><b>Ce ' + now0 + ' : ' + esc(meal.title) + '</b><small>Voir le menu de la semaine</small></span></button>' : '') + '</div>';
       if (tdy.length || tmw.length) h += '<div class="evbox">' + (tdy.length ? '<div><h4>Aujourd’hui</h4><ul class="evl">' + tdy.map(evLine).join('') + '</ul></div>' : '') + (tmw.length ? '<div><h4>Demain</h4><ul class="evl">' + tmw.map(evLine).join('') + '</ul></div>' : '') + '</div>';
@@ -1251,6 +1258,14 @@ function moodBox(k){
   const cur = moodOf(k.id);
   return '<section class="sec moodbox"><h3>Comment tu te sens aujourd’hui ?</h3><div class="moods">' + MOODS.map(m => '<button class="mood' + (cur && cur[0] === m[0] ? ' on' : '') + '" data-act="mood" data-v="' + m[0] + '"><span>' + m[1] + '</span><small>' + m[2] + '</small></button>').join('') + '</div></section>';
 }
+function vWeekPlan(){
+  const days = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(today(), i));
+  let h = top('Planning', 'Les 7 prochains jours', '<div class="toprow" style="margin-bottom:10px"><button class="back" data-act="home">‹ Retour</button></div>');
+  h += '<section class="band"><div class="wrap"><div class="wplan">' + days.map((d, i) => { const ev = eventsOn(d), ho = holiOf(d), off = offOf(d);
+    return '<div class="wday' + (i === 0 ? ' now' : '') + '"><h3>' + (i === 0 ? 'Aujourd’hui' : i === 1 ? 'Demain' : DLONG[dowOf(d)].replace(/^./, c => c.toUpperCase()) + ' ' + (+d.slice(8))) + '</h3>' + (ho ? '<p class="wtag">' + esc(ho[2]) + '</p>' : '') + (off ? '<p class="wtag">' + esc(off.label || 'Journée off') + '</p>' : '')
+      + (ev.length ? '<ul class="evl">' + ev.map(e => '<li><span class="eemo">' + esc(e.emo || '⭐') + '</span><b>' + esc((e.time || '') + (e.end ? '–' + e.end : '')) + '</b><span>' + esc(e.title) + '</span><span class="wwho">' + (e.who || []).map(id => { const kk = kids().find(x => x.id === id); return kk ? avatar(kk) : ''; }).join('') + '</span></li>').join('') + '</ul>' : '<p class="muted">Rien de prévu</p>') + '</div>'; }).join('') + '</div></div></section>';
+  return h + foot();
+}
 function vMenu(){
   const wd = [0, 1, 2, 3, 4, 5, 6].map(i => addDays(today(), i)), me = actorId(), planOf = key => { const w = mondayOf(key.slice(0, 10)); return (S.menus[w] && S.menus[w].slots && S.menus[w].slots[key]) || null; };
   let h = top('Menu de la semaine', 'Proposez vos idées et votez !', '<div class="toprow" style="margin-bottom:10px"><button class="back" data-act="home">‹ Retour</button></div>');
@@ -1390,7 +1405,7 @@ function render(fromData){
   if (fromData && a && a.tagName === 'INPUT'){ dirty = true; return; }
   dirty = false;
   let h = S.note ? '<div class="note" role="status">' + esc(S.note) + '</div>' : '';
-  h += S.view === 'kid' ? vKid() : S.view === 'parent' ? vParent() : S.view === 'bilan' ? vBilan() : S.view === 'journal' ? vJournal() : S.view === 'shop' ? vShop() : S.view === 'routine' ? vRoutine() : S.view === 'menu' ? vMenu() : S.view === 'courses' ? vCourses() : S.view === 'mercis' ? vMercis() : vHome();
+  h += S.view === 'kid' ? vKid() : S.view === 'parent' ? vParent() : S.view === 'bilan' ? vBilan() : S.view === 'journal' ? vJournal() : S.view === 'shop' ? vShop() : S.view === 'routine' ? vRoutine() : S.view === 'menu' ? vMenu() : S.view === 'planning' ? vWeekPlan() : S.view === 'courses' ? vCourses() : S.view === 'mercis' ? vMercis() : vHome();
   if (S.view === 'home' || S.view === 'kid'){
     const all = warnsOf(today()), mx = Math.max(0, ...kids().map(k => all.filter(w => w.kid === k.id).length));
     h += '<button class="pfab" data-act="parent" aria-label="Espace parents">' + ic('cle') + '<span>Parents</span></button>';
@@ -1674,7 +1689,7 @@ app.addEventListener('click', ev => {
 
 setInterval(() => {
   const idle = Date.now() - S.last;
-  if (['kid', 'journal', 'shop', 'routine', 'menu', 'courses', 'mercis'].indexOf(S.view) >= 0 && idle > 180000){ S.actor = ''; S.view = 'home'; S.xtext = ''; render(); }
+  if (['kid', 'journal', 'shop', 'routine', 'menu', 'courses', 'mercis', 'planning'].indexOf(S.view) >= 0 && idle > 180000){ S.actor = ''; S.view = 'home'; S.xtext = ''; render(); }
   else if (S.view === 'parent' && idle > 600000){ S.view = 'home'; S.edit = null; render(); }
   if (S.day !== today()){ S.day = today(); render(); }
 }, 15000);
