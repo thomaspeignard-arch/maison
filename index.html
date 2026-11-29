@@ -766,6 +766,11 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .dz.top{transform:rotate(180deg);border-top:0}
 .dz .dzn{font-size:20px;opacity:.9}
 .dz.go{background:#2fbf71}.dz.bad{background:#d93b30}.dz.ok{background:#ffd35c;color:#2a2440}
+.hlogo{position:relative;display:inline-block;width:160px;height:104px;flex:0 0 160px;margin-bottom:14px}
+.hlogo .stk{position:absolute;left:32px;top:-14px;width:96px!important;height:96px!important}
+.hfam{position:absolute;left:0;right:0;bottom:-8px;display:flex;justify-content:center;align-items:flex-end}
+.hfam .av.face{width:48px;height:48px;margin:0 -5px}
+@media(max-width:600px){.hlogo{width:136px;height:92px;flex-basis:136px}.hlogo .stk{left:28px;top:-12px;width:80px!important;height:80px!important}.hfam .av.face{width:42px;height:42px;margin:0 -5px}.top.hm h1{font-size:30px}}
 /* -- toutes les pages -- */
 .top{border-bottom:3px solid var(--ol);border-radius:0 0 28px 28px}
 .top.pg-chat{--pg:#9fd0ff}.top.pg-mercis{--pg:#ffb8cc}.top.pg-planning{--pg:#a9e7c3}.top.pg-menu{--pg:#ffd35c}.top.pg-courses{--pg:#ffc59a}.top.pg-journal{--pg:#cdbdff}.top.pg-parent,.top.pg-routine{--pg:#dfe3f0}.top.pg-bilan{--pg:#ffd35c}
@@ -816,7 +821,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea{border:2
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ol:#05060f}}
 .top.hm{background:#ffd35c;color:#2a2440;border-bottom:3px solid var(--ol);border-radius:0 0 30px 30px}
 .top.hm h1{color:#2a2440;display:flex;align-items:center;gap:10px}
-.top.hm h1 .stk{width:46px;height:46px;flex:none}
+
 .top.hm p{color:#5c4a12;font-weight:800;opacity:1}
 .top.hm .ttl{flex:0 0 auto}
 .hnav{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -1384,14 +1389,15 @@ function wxBadge(){
   return '<button class="wx" data-act="wxopen" data-v="' + esc((tm ? 'Demain' : 'Aujourd’hui') + ' : ' + w[1] + ', de ' + mn + ' à ' + mx + ' degrés.') + '"><span class="wxi">' + w[0] + '</span><span>' + (tm ? '<small>Demain</small>' : '') + mn + '° / ' + mx + '°</span></button>';
 }
 const STK = {"msg": "<path d=\"M6 10q0-6 6-6h20q6 0 6 6v12q0 6-6 6H18l-8 7 1-7q-5-1-5-6z\" fill=\"#7fc4ff\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"14\" cy=\"16\" r=\"2.4\" fill=\"#2a2440\"/><circle cx=\"22\" cy=\"16\" r=\"2.4\" fill=\"#2a2440\"/><circle cx=\"30\" cy=\"16\" r=\"2.4\" fill=\"#2a2440\"/>", "merci": "<path d=\"M22 36S5 26 5 14a8.5 8.5 0 0 1 17-3 8.5 8.5 0 0 1 17 3c0 12-17 22-17 22z\" fill=\"#ff6b7d\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M11 13q1-4 5-4.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>", "plan": "<rect x=\"5\" y=\"8\" width=\"32\" height=\"29\" rx=\"5\" fill=\"#fff\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M5 13q0-5 5-5h22q5 0 5 5v5H5z\" fill=\"#ff7a59\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 4v8M29 4v8\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"11\" y=\"23\" width=\"6\" height=\"5\" rx=\"1.5\" fill=\"#7fd6a4\"/><rect x=\"20\" y=\"23\" width=\"6\" height=\"5\" rx=\"1.5\" fill=\"#ffd35c\"/><rect x=\"11\" y=\"30\" width=\"6\" height=\"4\" rx=\"1.5\" fill=\"#7fc4ff\"/>", "menu": "<ellipse cx=\"21\" cy=\"30\" rx=\"16\" ry=\"6\" fill=\"#fff\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M7 26q0-14 14-14t14 14z\" fill=\"#ffd35c\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M15 7q2 2 0 4M21 5q2 2 0 4M27 7q2 2 0 4\" fill=\"none\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "courses": "<path d=\"M6 16h30l-4 19H10z\" fill=\"#f2b15c\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M12 16l5-10M30 16l-5-10\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M13 22v8M21 22v8M29 22v8\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"31\" cy=\"9\" r=\"4.5\" fill=\"#ff5d5d\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>", "qui": "<circle cx=\"17\" cy=\"17\" r=\"12\" fill=\"#c9b6ff\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M26 26l10 10\" stroke=\"#2a2440\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M13 14a4 4 0 1 1 5 4v2\" fill=\"none\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"18\" cy=\"24\" r=\"1.6\" fill=\"#2a2440\"/>", "house": "<path d=\"M4 20L21 6l17 14\" fill=\"none\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M9 17v18h24V17L21 8z\" fill=\"#ff7a59\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"17\" y=\"24\" width=\"8\" height=\"11\" rx=\"2\" fill=\"#ffd35c\" stroke=\"#2a2440\" stroke-width=\"2.6\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M14 17q7-5 14 0\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>"};
-function stk(n){ return '<svg class="stk" viewBox="0 0 42 42" aria-hidden="true">' + (STK[n] || '') + '</svg>'; }
+function hlogo(){ return '<span class="hlogo">' + stk('house') + '<span class="hfam">' + kids().map(k => avatar(k)).join('') + '</span></span>'; }
+function stk(n){ return '<svg class="stk" width="32" height="32" viewBox="0 0 42 42" aria-hidden="true">' + (STK[n] || '') + '</svg>'; }
 function tint(hex){ const m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) return ''; const n = parseInt(m[1], 16), f = v => Math.round(v + (255 - v) * .78); return 'rgb(' + f(n >> 16 & 255) + ',' + f(n >> 8 & 255) + ',' + f(n & 255) + ')'; }
 function top(title, sub, extra, k){
   return '<header class="top' + (k ? ' tk' : ' pg-' + esc(S.view || 'home')) + '"' + (k ? ' style="--k:' + col(k.color) + '"' : '') + '><div class="wrap">' + (extra || '') + '<h1>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div></header>';
 }
 function foot(){
   const st = {loading:'Connexion…', ok:'Synchronisé en direct', slow:'Connexion lente : les données peuvent ne pas être à jour', off:'Code famille manquant : ouvre le lien famille', err:'Connexion perdue, recharge la page'}[S.status];
-  return '<div class="foot"><span>' + esc(st) + ' · v47</span><button class="lnk" data-act="parent">Espace parents</button></div>';
+  return '<div class="foot"><span>' + esc(st) + ' · v48</span><button class="lnk" data-act="parent">Espace parents</button></div>';
 }
 
 function vHome(){
@@ -1404,7 +1410,7 @@ function vHome(){
   }).join('') + '</div>';
     loadMeteo();
     const ntodo = S.courses.filter(c => !c.done).length;
-    { const nav = '<div class="hnav"><button class="hn" data-act="chat">' + stk('msg') + '<span>Messages</span></button><button class="hn" data-act="go" data-v="mercis">' + stk('merci') + '<span>Mercis</span></button><button class="hn" data-act="go" data-v="planning">' + stk('plan') + '<span>Planning</span></button><button class="hn" data-act="go" data-v="menu">' + stk('menu') + '<span>Menu</span></button><button class="hn" data-act="go" data-v="courses">' + stk('courses') + '<span>Courses</span>' + (ntodo ? '<span class="hbdg" style="background:#ffd35c;color:#2a2440">' + ntodo + '</span>' : '') + '</button><button class="hn" data-act="journal">' + stk('qui') + '<span>Qui a fait ?</span></button></div>'; const hi = h.indexOf('</div></header>'); if (hi >= 0) h = h.slice(0, hi).replace('<header class="top', '<header class="top hm').replace('<h1>', '<div class="ttl"><h1>' + stk('house')) + '</div>' + nav + h.slice(hi); else h += nav; }
+    { const nav = '<div class="hnav"><button class="hn" data-act="chat">' + stk('msg') + '<span>Messages</span></button><button class="hn" data-act="go" data-v="mercis">' + stk('merci') + '<span>Mercis</span></button><button class="hn" data-act="go" data-v="planning">' + stk('plan') + '<span>Planning</span></button><button class="hn" data-act="go" data-v="menu">' + stk('menu') + '<span>Menu</span></button><button class="hn" data-act="go" data-v="courses">' + stk('courses') + '<span>Courses</span>' + (ntodo ? '<span class="hbdg" style="background:#ffd35c;color:#2a2440">' + ntodo + '</span>' : '') + '</button><button class="hn" data-act="journal">' + stk('qui') + '<span>Qui a fait ?</span></button></div>'; const hi = h.indexOf('</div></header>'); if (hi >= 0) h = h.slice(0, hi).replace('<header class="top', '<header class="top hm').replace('<h1>', '<div class="ttl"><h1>' + hlogo()) + '</div>' + nav + h.slice(hi); else h += nav; }
     h += specialBox();
     { const tdy = eventsOn(dt), tmw = eventsOn(addDays(dt, 1)), wk = mondayOf(dt), pl = (S.menus[wk] && S.menus[wk].slots) || {}, now0 = new Date().getHours() < 14 && lunchDay(dt) ? 'midi' : 'soir', meal = pl[dt + '_' + now0];
       h += '<div class="hinfo">' + (meal ? '<button class="meteo" data-act="go" data-v="menu"><span class="memo">🍽️</span><span class="mtxt"><b>Ce ' + now0 + ' : ' + esc(meal.title) + '</b><small>Voir le menu de la semaine</small></span></button>' : '') + '</div>';
