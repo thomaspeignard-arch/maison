@@ -514,7 +514,25 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .kside .row .btn{font-size:14px}
 .sec h3 .lnk{margin-left:auto;min-height:32px;font-size:14px}
 .xopen{margin-top:14px;width:100%}
-.kmain .task.shr{grid-column:1/-1}
+
+.sec.cat{--c:#2f7bff;--t:#eef4ff;background:var(--t);border-radius:20px;padding:10px 12px 12px;border:2px solid var(--b,#cfe0ff)}
+.sec.cat>h3{color:var(--c);font-size:18px;margin:0 0 8px;gap:8px}
+.sec.cat>h3 .cnt{background:var(--c);color:#fff}
+.sec.cat .task,.sec.cat .ev li,.sec.cat .hwi,.sec.cat .goal,.sec.cat .bdgc{background:#fff}
+.sec.cat .list{gap:8px}
+.sec.c-todo{--b:#c9dcff;--c:#2f7bff;--t:#eaf2ff}
+.sec.c-later{--b:#ddd3ff;--c:#7c5cf0;--t:#f2eeff}
+.sec.c-late{--b:#ffd3b3;--c:#f06a12;--t:#fff0e4}
+.sec.c-reps{--b:#b8e6e3;--c:#0e9f98;--t:#e4f6f5}
+.sec.c-hw{--b:#f3dd96;--c:#c98a00;--t:#fff6d8}
+.sec.c-done{--b:#bfe8cb;--c:#16a34a;--t:#e7f7ec}
+.sec.c-bdg{--b:#f6c3de;--c:#d9388c;--t:#fdecf5}
+.kgrid .sec.cat{margin-top:12px}
+.kmain>.sec.cat:first-of-type{margin-top:6px}
+.task.shr .claim{font-size:13px;padding:5px 12px;min-height:0;margin:0 0 8px 56px;align-self:flex-start}
+.left{margin:4px 0 0}
+.reprow{display:flex!important;flex-wrap:wrap;gap:6px;flex-direction:row!important}
+.reprow .claim{margin:0!important;font-size:13px;padding:5px 12px;min-height:0}
 .ev .evt:empty{display:none}
 @media(max-width:900px){.kgrid{grid-template-columns:1fr}}
 .top{padding-top:14px;padding-bottom:16px}
@@ -875,7 +893,7 @@ function badgeSection(k){
     else { const nw = got.filter(x => seen.indexOf(x.b.id) < 0); if (nw.length){ localStorage.setItem(key, JSON.stringify(ids)); S.badgePop = nw.map(x => x.b.name); setTimeout(() => { confetti(true); beep(SFX.all); }, 250); } } } catch(e){}
   const sorted = got.concat(L.filter(x => !x.ok).sort((a, b) => b.v / b.b.goal - a.v / a.b.goal));
   const shown = S.showBadges ? sorted : sorted.slice(0, Math.max(4, got.length));
-  return '<section class="sec"><h3>' + ic('coeur') + ' Mes badges <span class="cnt ok">' + got.length + ' / ' + L.length + '</span><button class="lnk" data-act="showbadges">' + (S.showBadges ? 'Moins' : 'Tout voir') + '</button></h3>' + (S.badgePop ? '<div class="bravo">' + ic('etoile') + 'Nouveau badge : ' + esc(S.badgePop.join(', ')) + ' !</div>' : '') + '<div class="bgrid">' + shown.map(x => '<button class="bcard2' + (x.ok ? ' ok' : '') + '" data-act="say" data-v="' + esc(x.b.name + '. ' + x.b.desc + (x.ok ? '. Gagné !' : '. ' + x.v + ' sur ' + x.b.goal)) + '">' + badgeSvg(x.b, x.ok) + '<b>' + esc(x.b.name) + '</b><small>' + (x.ok ? 'Gagné !' : x.v + ' / ' + x.b.goal) + '</small>' + (x.ok ? '' : '<span class="rbar"><i style="width:' + Math.round(x.v / x.b.goal * 100) + '%"></i></span>') + '</button>').join('') + '</div></section>';
+  return '<section class="sec cat c-bdg"><h3>🏅 Mes badges <span class="cnt ok">' + got.length + ' / ' + L.length + '</span><button class="lnk" data-act="showbadges">' + (S.showBadges ? 'Moins' : 'Tout voir') + '</button></h3>' + (S.badgePop ? '<div class="bravo">' + ic('etoile') + 'Nouveau badge : ' + esc(S.badgePop.join(', ')) + ' !</div>' : '') + '<div class="bgrid">' + shown.map(x => '<button class="bcard2' + (x.ok ? ' ok' : '') + '" data-act="say" data-v="' + esc(x.b.name + '. ' + x.b.desc + (x.ok ? '. Gagné !' : '. ' + x.v + ' sur ' + x.b.goal)) + '">' + badgeSvg(x.b, x.ok) + '<b>' + esc(x.b.name) + '</b><small>' + (x.ok ? 'Gagné !' : x.v + ' / ' + x.b.goal) + '</small>' + (x.ok ? '' : '<span class="rbar"><i style="width:' + Math.round(x.v / x.b.goal * 100) + '%"></i></span>') + '</button>').join('') + '</div></section>';
 }
 function routineKind(){ const hr = new Date().getHours(); return hr < 12 ? 'matin' : hr >= 16 ? 'soir' : ''; }
 function routineTasks(k, kind){ const dt = today(); return req(tasksFor(k.id, dt)).filter(t => t.routine === kind && !t.shared); }
@@ -1140,7 +1158,7 @@ function vKid(){
   { const kind = routineKind(), rts = kind ? routineTasks(k, kind) : [], rl = rts.filter(t => !tDone(dt, t, k.id)).length;
     if (rts.length && rl) h += '<button class="rtbtn" data-act="routine" data-v="' + kind + '">' + ic('etoile') + '<span><b>Ma routine du ' + kind + '</b><small>' + rl + ' étape' + (rl > 1 ? 's' : '') + ' · une tâche à la fois</small></span><span class="go">▶</span></button>';
     const ho = holiOf(dt); if (ho && holiMode() !== 'none') h += '<p class="holi">' + esc(ho[2]) + (holiMode() === 'school' ? ' : les devoirs sont en pause, et on mange à la maison le midi.' : ' : pas de tâches.') + '</p>'; }
-  { const hwl = hwList(k.id, false); if (hwl){ const n = hwFor(k.id).filter(x => !x.done).length; h += '<!--HW--><section class="sec hw"><h3>' + ic('devoirs') + ' Mes devoirs <span class="cnt">' + n + '</span></h3>' + hwl + '</section>'; } }
+  { const hwl = hwList(k.id, false); if (hwl){ const n = hwFor(k.id).filter(x => !x.done).length; h += '<!--HW--><section class="sec hw cat c-hw"><h3>📚 Mes devoirs <span class="cnt">' + n + '</span></h3>' + hwl + '</section>'; } }
   const row = t => {
     const d = tDone(dt, t, k.id), late = isLate(t) ? '<small class="who late">' + ic('warn') + ' Trop tard : demande à un parent</small>' : '';
     if (t.rep){
@@ -1176,7 +1194,7 @@ function vKid(){
   };
   const now = slotNow(), todo = ts.filter(t => !tDone(dt, t, k.id)), later = todo.filter(t => t.slot && t.slot !== now && !isLate(t)), late = todo.filter(t => isLate(t)), first = todo.filter(t => later.indexOf(t) < 0 && late.indexOf(t) < 0);
   const done = ts.filter(t => tDone(dt, t, k.id)), reps = all.filter(t => t.rep);
-  const sec = (title, list, cls, extra) => list.length ? '<section class="sec"><h3>' + title + ' <span class="cnt">' + list.length + '</span>' + (extra || '') + '</h3><div class="list' + (cls ? ' ' + cls : '') + '">' + list.map(row).join('') + '</div></section>' : '';
+  const sec = (title, list, cls, extra) => list.length ? '<section class="sec cat ' + (title === 'À faire' ? 'c-todo' : /^Plus tard/.test(title) ? 'c-later' : /^Raté/.test(title) ? 'c-late' : 'c-reps') + '"><h3>' + ({'À faire': '✅ ', 'Raté ce midi': '⏰ ', 'Quand il faut': '🔁 '}[title] || '🌙 ') + title + ' <span class="cnt">' + list.length + '</span>' + (extra || '') + '</h3><div class="list' + (cls ? ' ' + cls : '') + '">' + list.map(row).join('') + '</div></section>' : '';
   h += '<!--M-->';
   if (todo.length) h += '<p class="left">' + (todo.length === 1 ? 'Encore 1 tâche' : 'Encore ' + todo.length + ' tâches') + ' · ' + todo.reduce((a, t) => a + Math.max(1, +t.pts || 1), 0) + ' étoiles à gagner</p>';
   h += sec('À faire', first, '');
@@ -1185,7 +1203,7 @@ function vKid(){
   h += sec('Quand il faut', reps, 'mini');
   h += '<!--/M-->';
   { const sel = (S.kday && S.kday <= dt) ? S.kday : dt, evs = eventsOf(sel).filter(e => e.kid === k.id), sum = evs.reduce((a, e) => a + e.p, 0);
-    const hist = '<section class="sec hist" id="hist"><h3>' + (sel === dt ? 'Déjà fait aujourd’hui' : 'Fait ' + dayLabel(sel).replace(/^./, c => c.toLowerCase())) + ' <span class="cnt ok">' + evs.length + '</span><span class="sum">' + sum + ' étoile' + (sum > 1 ? 's' : '') + '</span></h3>'
+    const hist = '<section class="sec hist cat c-done" id="hist"><h3>⭐ ' + (sel === dt ? 'Déjà fait aujourd’hui' : 'Fait ' + dayLabel(sel).replace(/^./, c => c.toLowerCase())) + ' <span class="cnt ok">' + evs.length + '</span><span class="sum">' + sum + ' étoile' + (sum > 1 ? 's' : '') + '</span></h3>'
       + (evs.length ? evRows(evs) : '<p class="muted">Rien pour l’instant.</p>')
       + '<div class="row" style="margin-top:10px">' + (sel !== dt ? '<button class="btn sm" data-act="kday" data-v="' + dt + '">Revenir à aujourd’hui</button>' : (done.length ? '<button class="btn sm ghost" data-act="showdone">' + (S.showDone ? 'Fermer' : 'Modifier une tâche faite') + '</button>' : '')) + '<button class="btn sm ghost" data-act="journal">' + ic('coeur') + ' Ce que les autres ont fait</button><button class="btn sm ghost" data-act="go" data-v="mercis">💌 Dire merci</button></div>'
       + (sel === dt && S.showDone && done.length ? '<div class="list mini" style="margin-top:10px">' + done.map(row).join('') + '</div>' : '') + '</section>';
