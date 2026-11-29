@@ -1794,10 +1794,13 @@ function act(a, v, id){
       if (!db) return; const dt = today(), t = S.tasks.find(x => x.id === id); if (!t) return;
       if (t.max1 && repsOf(dt, id).length){ S.note = 'Déjà fait aujourd’hui par ' + kname(repsOf(dt, id)[0].kid) + '.'; break; }
       if (t.needParent && !isPar(S.kid) && !S.unlock){ S.pinAction = {a: 'rep', id: id, msg: 'À faire avec un parent : un parent confirme avec son code.'}; S.pinOpen = true; S.pin = ''; S.pinErr = false; const k0 = kids().find(x => x.id === S.kid); if (k0 && k0.pics) say('Cette tâche se fait avec papa ou maman. Demande-leur de taper le code.'); break; }
-      const rid = gid(), val = {task: id, kid: S.kid, at: Date.now(), p: Math.max(1, +t.pts || 1)};
-      const d = cloneDay(dt); d.reps = d.reps || {}; d.reps[rid] = val; S.days[dt] = d; S.pop = id;
-      if (claimers(dt, id).indexOf(S.kid) >= 0) setClaim(id, S.kid, false);
-      const r = {}; r[rid] = val; dayWrite(dt, {reps: r}); sfx('coin'); confetti(false);
+      const now = Date.now(), cl = claimers(dt, id), team = [S.kid].concat(t.shared ? cl.filter(x => x !== S.kid) : []);
+      const d = cloneDay(dt); d.reps = d.reps || {}; const r = {}; let val = null;
+      team.forEach(kid => { const rid = gid(), v = {task: id, kid: kid, at: now, p: Math.max(1, +t.pts || 1)}; d.reps[rid] = v; r[rid] = v; if (kid === S.kid) val = v; });
+      S.days[dt] = d; S.pop = id;
+      cl.forEach(kid => { if (team.indexOf(kid) >= 0) setClaim(id, kid, false); });
+      dayWrite(dt, {reps: r}); sfx('coin'); confetti(false);
+      if (team.length > 1) S.note = 'Bravo ! Étoiles pour ' + team.map(kname).join(', ') + '.';
       const kk = kids().find(x => x.id === S.kid); if (kk && kk.pics) say('Bravo ! ' + t.title + ', c’est noté à ' + hm(val.at).replace('h', ' heures ') + '.');
       break; }
     case 'repdel': {
