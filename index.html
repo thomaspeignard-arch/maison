@@ -527,6 +527,7 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .kn{font-size:clamp(14px,2.6vw,22px)}
 .hn{min-height:52px;font-size:13px}
 .hemo{font-size:20px}
+.hq{font-weight:800;color:var(--k,#ff5a4e);line-height:1}
 .spec{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 14px;margin:14px 0 0}
 .spec .rsay{flex:1 1 260px}
 .spec h3{font-size:14px;margin:0}
@@ -1014,11 +1015,11 @@ function avBase(lk, c){
     default: return {ink: '#fff', cheek: '#fff', round: true, svg: '<circle cx="24" cy="24" r="22.5" fill="' + c + '" stroke="#fff" stroke-width="1.5"/>'};
   }
 }
-function avatar(k, look){
+function avatar(k, look, live){
   const lk = look || lookOf(k.id), over = sl => lk[sl] && accOf(lk[sl]) ? accOf(lk[sl]).svg : '';
   const c = col(k.color), B = avBase(lk, c), ink = B.ink, eink = B.eyeInk || ink, w = 'stroke="' + ink + '" stroke-width="3" stroke-linecap="round" fill="none"', we = 'stroke="' + eink + '" stroke-width="3" stroke-linecap="round" fill="none"';
-  const r = mood(k), m = (r * 2 - 1) * 10, my = lk.style === 'animal' ? 35 : 32;
-  const nb = ptsDay(today(), k.id), sleepy = !nb && new Date().getHours() < 12, label = sleepy ? 'encore endormi' : nb + ' étoile' + (nb > 1 ? 's' : '') + ' aujourd’hui';
+  const r = live ? mood(k) : 0.8, m = (r * 2 - 1) * 10, my = lk.style === 'animal' ? 35 : 32;
+  const nb = ptsDay(today(), k.id), sleepy = live && !nb && new Date().getHours() < 12, label = !live ? 'avatar' : sleepy ? 'encore endormi' : nb + ' étoile' + (nb > 1 ? 's' : '') + ' aujourd’hui';
   let f;
   if (sleepy) f = '<path d="M14 21q4 3 8 0M26 21q4 3 8 0" ' + we + '/><ellipse cx="24" cy="' + (my + 1) + '" rx="3" ry="2.4" fill="' + ink + '"/><text x="38" y="2" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#7a80a8">z</text><text x="45" y="-6" font-family="Fredoka,sans-serif" font-weight="700" font-size="9" fill="#7a80a8">z</text>';
   else {
@@ -1089,11 +1090,11 @@ function vHome(){
   if (!ks.length) h += '<section class="band"><div class="wrap empty"><p>' + (S.status === 'loading' ? 'Chargement…' : 'Personne pour l’instant.') + '</p>' + (S.status === 'loading' ? '' : '<button class="btn" data-act="parent">Configurer dans l’espace parents</button>') + '</div></section>';
   else h += '<section class="band"><div class="wrap">' + ((new Date().getDay() === 0 && new Date().getHours() >= 17) ? '<button class="goal win" data-act="bilan" style="margin-bottom:18px">' + ic('etoile') + '<div><b>Dimanche soir : c’est l’heure du bilan !</b><small>Touchez ici pour voir la semaine de chacun.</small></div></button>' : '') + (offOf(dt) ? '<div class="goal win" style="margin-bottom:18px">' + ic('etoile') + '<div><b>' + esc(offOf(dt).label || 'Journée off') + '</b><small>Pas de tâches aujourd’hui. Profitez bien !</small></div></div>' : '') + (holiOf(dt) && holiMode() !== 'none' ? '<p class="holi">' + esc(holiOf(dt)[2]) + ' (zone B)</p>' : '') + '<h2 class="ask">Qui es-tu ?</h2><div class="kids" style="grid-template-columns:repeat(' + Math.min(4, ks.length) + ',minmax(0,1fr))">' + ks.filter(k => k.role !== 'parent').concat(ks.filter(k => k.role === 'parent')).map(k => {
     const ts = req(tasksFor(k.id, dt)), n = ptsDay(dt, k.id), tot = Math.max(n, ts.reduce((a, t) => a + Math.max(1, +t.pts || 1), 0));
-    return '<button class="kid" style="--k:' + col(k.color) + '" data-act="kid" data-id="' + esc(k.id) + '">' + avatar(k) + '<span class="kn">' + esc(k.name) + (moodOf(k.id) ? ' <span class="kmood">' + moodOf(k.id)[1] + '</span>' : '') + '</span>' + (function(){ const n = warnsOf(dt).filter(w => w.kid === k.id).length; return n ? '<span class="wb ' + LEVEL[Math.min(3, n)].c + '">' + ic('warn') + n + '</span>' : ''; })() + '' + '<span class="bar"><i style="width:' + (tot ? Math.round(n / tot * 100) : 0) + '%"></i></span><span class="km">' + n + ' / ' + tot + '</span>' + starsRow(ptsDay(dt, k.id)) + '</button>';
+    return '<button class="kid" style="--k:' + col(k.color) + '" data-act="kid" data-id="' + esc(k.id) + '">' + avatar(k, null, 1) + '<span class="kn">' + esc(k.name) + (moodOf(k.id) ? ' <span class="kmood">' + moodOf(k.id)[1] + '</span>' : '') + '</span>' + (function(){ const n = warnsOf(dt).filter(w => w.kid === k.id).length; return n ? '<span class="wb ' + LEVEL[Math.min(3, n)].c + '">' + ic('warn') + n + '</span>' : ''; })() + '' + '<span class="bar"><i style="width:' + (tot ? Math.round(n / tot * 100) : 0) + '%"></i></span><span class="km">' + n + ' / ' + tot + '</span>' + starsRow(ptsDay(dt, k.id)) + '</button>';
   }).join('') + '</div>';
     loadMeteo();
     const ntodo = S.courses.filter(c => !c.done).length;
-    h += '<div class="hnav"><button class="hn" data-act="journal">' + ic('coeur') + '<span>Qui a fait quoi ?</span></button><button class="hn" data-act="go" data-v="menu"><span class="hemo">🍽️</span><span>Menu</span></button><button class="hn" data-act="go" data-v="courses"><span class="hemo">🛒</span><span>Courses' + (ntodo ? ' · ' + ntodo : '') + '</span></button><button class="hn" data-act="go" data-v="mercis"><span class="hemo">💌</span><span>Mercis</span></button><button class="hn" data-act="go" data-v="planning"><span class="hemo">📅</span><span>Planning</span></button></div>';
+    h += '<div class="hnav"><button class="hn" data-act="journal"><span class="hemo hq">?</span><span>Qui a fait quoi ?</span></button><button class="hn" data-act="go" data-v="menu"><span class="hemo">🍽️</span><span>Menu</span></button><button class="hn" data-act="go" data-v="courses"><span class="hemo">🛒</span><span>Courses' + (ntodo ? ' · ' + ntodo : '') + '</span></button><button class="hn" data-act="go" data-v="mercis"><span class="hemo">💌</span><span>Mercis</span></button><button class="hn" data-act="go" data-v="planning"><span class="hemo">📅</span><span>Planning</span></button></div>';
     h += specialBox();
     { const tdy = eventsOn(dt), tmw = eventsOn(addDays(dt, 1)), wk = mondayOf(dt), pl = (S.menus[wk] && S.menus[wk].slots) || {}, now0 = new Date().getHours() < 14 && lunchDay(dt) ? 'midi' : 'soir', meal = pl[dt + '_' + now0];
       h += '<div class="hinfo">' + (meal ? '<button class="meteo" data-act="go" data-v="menu"><span class="memo">🍽️</span><span class="mtxt"><b>Ce ' + now0 + ' : ' + esc(meal.title) + '</b><small>Voir le menu de la semaine</small></span></button>' : '') + '</div>';
@@ -1119,7 +1120,7 @@ function vKid(){
   const k = kids().find(x => x.id === S.kid);
   if (!k){ S.view = 'home'; return vHome(); }
   const dt = today(), all = tasksFor(k.id, dt), ts = req(all), n = ts.filter(t => tDone(dt, t, k.id)).length, wd = weekDates(), ws = weekState(k);
-  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb" data-act="shop">' + ic('etoile') + ' Boutique · ' + Math.max(0, balance(k.id)) + '</button></div>'
+  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb" data-act="shop"><span class="hemo" style="font-size:18px">🛍️</span> Boutique · ' + Math.max(0, balance(k.id)) + '</button></div>'
     + '<div class="score">' + starsRow(weekPts(k.id), 'hdr') + '<span>' + weekPts(k.id) + ' points cette semaine · ' + totalPts(k.id) + ' en tout</span></div>'
     + (k.pics ? '<div class="stars" aria-label="' + n + ' sur ' + ts.length + '">' + ts.map(t => ic('etoile', tDone(dt, t, k.id) ? 'on' : '')).join('') + '</div>' : '')
     + '<div class="week">' + wd.map((d, i) => '<button class="day' + (d === dt ? ' now' : '') + (d > dt ? ' fut' : '') + (ws.marks[i] ? ' ' + ws.marks[i] : '') + (d === (S.kday || dt) ? ' sel' : '') + '"' + (d > dt ? ' disabled' : '') + ' data-act="kday" data-v="' + d + '" aria-label="' + esc(dayLabel(d)) + '"><b>' + DOW[i].l + '</b><span>' + (d > dt ? '' : ptsDay(d, k.id)) + '</span></button>').join('') + '</div></div></header>';
