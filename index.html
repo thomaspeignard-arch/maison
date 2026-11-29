@@ -627,6 +627,52 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .csubg{display:flex;flex-wrap:wrap;gap:8px}
 .csubg .chip.on{background:#d9f7e3;border-color:#16a34a;color:#0b6b30}
 .tile.gt.on{outline:3px solid var(--k,#2d7ff9)}
+.kid{position:relative}
+.kmsg{position:absolute;top:8px;right:8px;background:#ef4444;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 8px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.shopb.hot{background:#ef4444!important;color:#fff!important}
+.chat{display:grid;grid-template-columns:260px 1fr;gap:14px;align-items:start;margin-top:8px}
+.clist{display:flex;flex-direction:column;gap:6px}
+.cconv{display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid transparent;border-radius:16px;padding:8px 10px;font:inherit;color:inherit;text-align:left;position:relative}
+.cconv.on{border-color:var(--k,#2d7ff9);background:#fff}
+.cconv .av{width:40px;height:40px;flex:0 0 40px}
+.cfam{font-size:28px;width:40px;text-align:center}
+.cct{display:flex;flex-direction:column;min-width:0}
+.cct small{color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.cun{margin-left:auto;background:#ef4444;color:#fff;font-weight:800;border-radius:999px;padding:2px 8px;font-size:13px}
+.cthread{background:var(--paper);border-radius:20px;display:flex;flex-direction:column;min-height:420px}
+.cth{padding:10px 14px;border-bottom:1px solid rgba(0,0,0,.06);font-size:17px}
+.cmsgs{flex:1;overflow-y:auto;max-height:46vh;padding:10px 12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.cday{align-self:center;font-size:12px;font-weight:800;color:var(--muted);background:#fff;border-radius:999px;padding:2px 10px}
+.cmsg{display:flex;align-items:flex-end;gap:6px;max-width:80%}
+.cmsg .av{width:30px;height:30px;flex:0 0 30px}
+.cmsg.me{align-self:flex-end;flex-direction:row-reverse}
+.cbub{background:#fff;border:0;border-radius:18px 18px 18px 4px;padding:8px 12px;font:inherit;color:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.cmsg.me .cbub{background:var(--k,#2d7ff9);color:#fff;border-radius:18px 18px 4px 18px}
+.cbub span{font-size:17px;font-weight:700;white-space:pre-wrap;word-break:break-word}
+.cbub.big span{font-size:40px;line-height:1.1}
+.cfrom{font-weight:800;color:var(--k);font-size:12px}
+.ctime{font-size:11px;opacity:.7;font-weight:700}
+.ccomp{border-top:1px solid rgba(0,0,0,.06);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.cstk{display:flex;flex-wrap:wrap;gap:4px}
+.cst{font-size:26px;background:#fff;border:0;border-radius:12px;width:44px;height:44px;line-height:1}
+.cphr{display:flex;flex-wrap:wrap;gap:6px}
+.cphr .chip{font-size:13px;padding:6px 10px}
+@media(max-width:720px){.chat{grid-template-columns:1fr}.clist{flex-direction:row;overflow-x:auto}.cconv{flex:0 0 auto}.cct small{display:none}}
+.sinfo{font-size:22px;font-weight:800;margin-bottom:14px}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(80vw,56vh,460px)}
+.spad{aspect-ratio:1/1;min-height:100px;border:0;border-radius:28px;opacity:.55;box-shadow:0 6px 0 rgba(0,0,0,.2);transition:opacity .1s,transform .1s}
+.spad.lit{opacity:1;transform:scale(1.04);box-shadow:0 0 30px rgba(255,255,255,.9),0 6px 0 rgba(0,0,0,.2)}
+.bask{position:absolute;bottom:20px;font-size:64px;width:80px;text-align:center;transition:transform .15s}
+.bask.hit{transform:rotate(-15deg) scale(.9)}
+.fall{position:absolute;font-size:40px;pointer-events:none}
+.cbox{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(94vw,560px)}
+.cdots{display:flex;align-items:center;gap:12px;font-size:34px;flex-wrap:wrap;justify-content:center}
+.cdots b{font-size:40px}
+.cq{font-size:clamp(40px,9vw,72px);font-weight:900}
+.copts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.copt{font-size:34px;font-weight:900;padding:18px 0;border:0;border-radius:20px;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.12);color:#22264a}
+.copt.good{background:#16a34a;color:#fff}
+.copt.bad{background:#ef4444;color:#fff}
 .hq{font-weight:800;color:var(--k,#ff5a4e);line-height:1}
 .spec{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 14px;margin:14px 0 0}
 .spec .rsay{flex:1 1 260px}
@@ -1192,11 +1238,11 @@ function vHome(){
   if (!ks.length) h += '<section class="band"><div class="wrap empty"><p>' + (S.status === 'loading' ? 'Chargement…' : 'Personne pour l’instant.') + '</p>' + (S.status === 'loading' ? '' : '<button class="btn" data-act="parent">Configurer dans l’espace parents</button>') + '</div></section>';
   else h += '<section class="band"><div class="wrap">' + ((new Date().getDay() === 0 && new Date().getHours() >= 17) ? '<button class="goal win" data-act="bilan" style="margin-bottom:18px">' + ic('etoile') + '<div><b>Dimanche soir : c’est l’heure du bilan !</b><small>Touchez ici pour voir la semaine de chacun.</small></div></button>' : '') + (offOf(dt) ? '<div class="goal win" style="margin-bottom:18px">' + ic('etoile') + '<div><b>' + esc(offOf(dt).label || 'Journée off') + '</b><small>Pas de tâches aujourd’hui. Profitez bien !</small></div></div>' : '') + (holiOf(dt) && holiMode() !== 'none' ? '<p class="holi">' + esc(holiOf(dt)[2]) + ' (zone B)</p>' : '') + '<h2 class="ask">Qui es-tu ?</h2><div class="kids" style="grid-template-columns:repeat(' + Math.min(4, ks.length) + ',minmax(0,1fr))">' + ks.filter(k => k.role !== 'parent').concat(ks.filter(k => k.role === 'parent')).map(k => {
     const ts = req(tasksFor(k.id, dt)), n = ptsDay(dt, k.id), tot = Math.max(n, ts.reduce((a, t) => a + Math.max(1, +t.pts || 1), 0));
-    return '<button class="kid" style="--k:' + col(k.color) + '" data-act="kid" data-id="' + esc(k.id) + '">' + avatar(k, null, 1) + '<span class="kn">' + esc(k.name) + (moodOf(k.id) ? ' <span class="kmood">' + moodOf(k.id)[1] + '</span>' : '') + '</span>' + (function(){ const n = warnsOf(dt).filter(w => w.kid === k.id).length; return n ? '<span class="wb ' + LEVEL[Math.min(3, n)].c + '">' + ic('warn') + n + '</span>' : ''; })() + '' + '<span class="bar"><i style="width:' + (tot ? Math.round(n / tot * 100) : 0) + '%"></i></span><span class="km">' + n + ' / ' + tot + '</span>' + starsRow(ptsDay(dt, k.id)) + '</button>';
+    return '<button class="kid" style="--k:' + col(k.color) + '" data-act="kid" data-id="' + esc(k.id) + '">' + avatar(k, null, 1) + (msgUnread(k.id) ? '<span class="kmsg">💬 ' + msgUnread(k.id) + '</span>' : '') + '<span class="kn">' + esc(k.name) + (moodOf(k.id) ? ' <span class="kmood">' + moodOf(k.id)[1] + '</span>' : '') + '</span>' + (function(){ const n = warnsOf(dt).filter(w => w.kid === k.id).length; return n ? '<span class="wb ' + LEVEL[Math.min(3, n)].c + '">' + ic('warn') + n + '</span>' : ''; })() + '' + '<span class="bar"><i style="width:' + (tot ? Math.round(n / tot * 100) : 0) + '%"></i></span><span class="km">' + n + ' / ' + tot + '</span>' + starsRow(ptsDay(dt, k.id)) + '</button>';
   }).join('') + '</div>';
     loadMeteo();
     const ntodo = S.courses.filter(c => !c.done).length;
-    { const nav = '<div class="hnav"><button class="hn" data-act="journal"><span class="hemo hq">?</span><span>Qui a fait quoi ?</span></button><button class="hn" data-act="go" data-v="menu"><span class="hemo">🍽️</span><span>Menu</span></button><button class="hn" data-act="go" data-v="courses"><span class="hemo">🛒</span><span>Courses' + (ntodo ? ' · ' + ntodo : '') + '</span></button><button class="hn" data-act="go" data-v="mercis"><span class="hemo">💌</span><span>Mercis</span></button><button class="hn" data-act="go" data-v="planning"><span class="hemo">📅</span><span>Planning</span></button></div>'; const hi = h.indexOf('</div></header>'); if (hi >= 0) h = h.slice(0, hi).replace('<header class="top"', '<header class="top hm"').replace('<h1>', '<div class="ttl"><h1>') + '</div>' + nav + h.slice(hi); else h += nav; }
+    { const nav = '<div class="hnav"><button class="hn" data-act="journal"><span class="hemo hq">?</span><span>Qui a fait quoi ?</span></button><button class="hn" data-act="go" data-v="menu"><span class="hemo">🍽️</span><span>Menu</span></button><button class="hn" data-act="go" data-v="courses"><span class="hemo">🛒</span><span>Courses' + (ntodo ? ' · ' + ntodo : '') + '</span></button><button class="hn" data-act="chat" data-v="all"><span class="hemo">💬</span><span>Messages</span></button><button class="hn" data-act="go" data-v="mercis"><span class="hemo">💌</span><span>Mercis</span></button><button class="hn" data-act="go" data-v="planning"><span class="hemo">📅</span><span>Planning</span></button></div>'; const hi = h.indexOf('</div></header>'); if (hi >= 0) h = h.slice(0, hi).replace('<header class="top"', '<header class="top hm"').replace('<h1>', '<div class="ttl"><h1>') + '</div>' + nav + h.slice(hi); else h += nav; }
     h += specialBox();
     { const tdy = eventsOn(dt), tmw = eventsOn(addDays(dt, 1)), wk = mondayOf(dt), pl = (S.menus[wk] && S.menus[wk].slots) || {}, now0 = new Date().getHours() < 14 && lunchDay(dt) ? 'midi' : 'soir', meal = pl[dt + '_' + now0];
       h += '<div class="hinfo">' + (meal ? '<button class="meteo" data-act="go" data-v="menu"><span class="memo">🍽️</span><span class="mtxt"><b>Ce ' + now0 + ' : ' + esc(meal.title) + '</b><small>Voir le menu de la semaine</small></span></button>' : '') + '</div>';
@@ -1222,7 +1268,7 @@ function vKid(){
   const k = kids().find(x => x.id === S.kid);
   if (!k){ S.view = 'home'; return vHome(); }
   const dt = today(), all = tasksFor(k.id, dt), ts = req(all), n = ts.filter(t => tDone(dt, t, k.id)).length, wd = weekDates(), ws = weekState(k);
-  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + (allCredits(k.id) ? '<button class="back shopb" data-act="shop">🎮 Jouer · ' + allCredits(k.id) + '</button>' : '') + '<button class="back shopb" data-act="shop"><span class="hemo" style="font-size:18px">🛍️</span> Boutique · ' + Math.max(0, balance(k.id)) + '</button></div>'
+  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb' + (msgUnread(k.id) ? ' hot' : '') + '" data-act="chat">💬' + (msgUnread(k.id) ? ' ' + msgUnread(k.id) : ' Messages') + '</button>' + (allCredits(k.id) ? '<button class="back shopb" data-act="shop">🎮 Jouer · ' + allCredits(k.id) + '</button>' : '') + '<button class="back shopb" data-act="shop"><span class="hemo" style="font-size:18px">🛍️</span> Boutique · ' + Math.max(0, balance(k.id)) + '</button></div>'
     + '<div class="score">' + starsRow(weekPts(k.id), 'hdr') + '<span>' + weekPts(k.id) + ' points cette semaine · ' + totalPts(k.id) + ' en tout</span></div>'
     + (k.pics ? '<div class="stars" aria-label="' + n + ' sur ' + ts.length + '">' + ts.map(t => ic('etoile', tDone(dt, t, k.id) ? 'on' : '')).join('') + '</div>' : '')
     + '<div class="week">' + wd.map((d, i) => '<button class="day' + (d === dt ? ' now' : '') + (d > dt ? ' fut' : '') + (ws.marks[i] ? ' ' + ws.marks[i] : '') + (d === (S.kday || dt) ? ' sel' : '') + '"' + (d > dt ? ' disabled' : '') + ' data-act="kday" data-v="' + d + '" aria-label="' + esc(dayLabel(d)) + '"><b>' + DOW[i].l + '</b><span>' + (d > dt ? '' : ptsDay(d, k.id)) + '</span></button>').join('') + '</div></div></header>';
@@ -1366,7 +1412,10 @@ const GAMES = [
   {id:'memory', name:'Memory', emo:'🃏', cost:2, desc:'Retrouve toutes les paires'},
   {id:'taupe', name:'Tape-taupe', emo:'🐹', cost:2, desc:'30 secondes pour taper les taupes'},
   {id:'ballons', name:'Éclate-ballons', emo:'🎈', cost:2, desc:'Éclate un maximum de ballons'},
-  {id:'blocs', name:'Les blocs', emo:'🧱', cost:3, desc:'Empile les blocs et fais des lignes'}];
+  {id:'blocs', name:'Les blocs', emo:'🧱', cost:3, desc:'Empile les blocs et fais des lignes'},
+  {id:'simon', name:'Simon', emo:'🎵', cost:2, desc:'Répète la suite de couleurs'},
+  {id:'etoiles', name:'Attrape-étoiles', emo:'🧺', cost:2, desc:'Attrape les étoiles, évite les bombes'},
+  {id:'calcul', name:'Calcul éclair', emo:'🧮', cost:2, desc:'Un maximum de bonnes réponses en 60 s'}];
 const gameOf = id => GAMES.filter(g => g.id === id)[0];
 function gameCredits(kid, gid0){
   const b = (S.buys || []).filter(x => x.kid === kid && x.item === 'game:' + gid0).reduce((a, x) => a + (+x.n || 1), 0);
@@ -1413,7 +1462,7 @@ function gameStart(kid, id){
   G = {kid: kid, id: id, root: root, body: root.querySelector('.gbody'), timers: [], raf: 0, pics: !!kk.pics, score: 0, over: false};
   gTap(root.querySelector('.gx'), () => gameClose());
   if (G.pics) say(g.name + ' ! C’est parti !');
-  ({memory: gMemory, taupe: gTaupe, ballons: gBallons, blocs: gBlocs})[id]();
+  ({memory: gMemory, taupe: gTaupe, ballons: gBallons, blocs: gBlocs, simon: gSimon, etoiles: gEtoiles, calcul: gCalcul})[id]();
 }
 function gameEnd(title, line){
   if (!G || G.over) return; G.over = true; gameClear();
@@ -1536,6 +1585,141 @@ function gBlocs(){
   cur = newPiece(); draw();
   const step = () => { if (!G || G.over) return; down(); gAfter(tick, step); };
   gAfter(tick, step);
+}
+
+
+function gSimon(){
+  const COLS = [['#ef4444', 60], ['#2d7ff9', 64], ['#16a34a', 67], ['#f5b400', 72]];
+  const grid = gEl('div', 'sgrid'); G.body.appendChild(grid);
+  const info = gEl('div', 'sinfo', 'Regarde bien…'); G.body.insertBefore(info, grid);
+  const pads = COLS.map((c, i) => { const b = gEl('button', 'spad'); b.style.background = c[0]; grid.appendChild(b); return b; });
+  let seq = [], pos = 0, listen = false; gScore(0); gSet('gtm', '');
+  const flash = (i, ms) => { pads[i].classList.add('lit'); try { beep([[COLS[i][1], ms / 1000 * 0.9]]); } catch(e){} gAfter(ms, () => pads[i].classList.remove('lit')); };
+  const play = () => {
+    listen = false; info.textContent = 'Regarde bien…'; const sp = Math.max(320, 650 - seq.length * 25);
+    seq.forEach((v, k) => gAfter(500 + k * (sp + 120), () => flash(v, sp)));
+    gAfter(500 + seq.length * (sp + 120), () => { listen = true; pos = 0; info.textContent = 'À toi ! (' + seq.length + ')'; });
+  };
+  const next = () => { seq.push(Math.floor(Math.random() * 4)); play(); };
+  pads.forEach((p, i) => gTap(p, () => {
+    if (!listen || G.over) return; flash(i, 220);
+    if (seq[pos] !== i){ listen = false; gAfter(300, () => gameEnd(seq.length > 1 ? 'Bien joué !' : 'Oups !', 'Tu as retenu ' + (seq.length - 1) + ' couleur' + (seq.length - 1 > 1 ? 's' : '') + ' de suite.')); return; }
+    pos++; if (pos === seq.length){ listen = false; gScore(seq.length); info.textContent = 'Bravo !'; gAfter(700, next); }
+  }));
+  gAfter(400, next);
+}
+
+function gEtoiles(){
+  const area = gEl('div', 'barea'); G.body.appendChild(area); gScore(0);
+  const bask = gEl('div', 'bask', '🧺'); area.appendChild(bask);
+  let bx = area.clientWidth / 2, lives = 3, last = 0, every = 900, t0 = 0, prev = 0; const list = [];
+  const H = () => area.clientHeight, W = () => area.clientWidth;
+  const lifeTxt = () => gSet('gtm', '❤️'.repeat(lives) || '💔');
+  lifeTxt();
+  const place = () => { bx = Math.max(40, Math.min(W() - 40, bx)); bask.style.left = (bx - 40) + 'px'; };
+  place();
+  const mv = e => { const r = area.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; bx = p.clientX - r.left; place(); };
+  area.addEventListener('touchstart', e => { e.preventDefault(); mv(e); }, {passive: false});
+  area.addEventListener('touchmove', e => { e.preventDefault(); mv(e); }, {passive: false});
+  area.addEventListener('mousemove', mv);
+  G.key = e => { if (e.key === 'ArrowLeft'){ bx -= 40; place(); } if (e.key === 'ArrowRight'){ bx += 40; place(); } };
+  document.addEventListener('keydown', G.key);
+  const loop = ts => {
+    if (!G || G.over) return;
+    if (!t0){ t0 = ts; prev = ts; }
+    const dt = Math.min(0.05, (ts - prev) / 1000); prev = ts;
+    if (ts - last > every){ last = ts; every = Math.max(420, every - 12);
+      const bad = Math.random() < 0.18, e = gEl('div', 'fall', bad ? '💣' : Math.random() < 0.12 ? '🌟' : '⭐'); area.appendChild(e);
+      list.push({el: e, x: 20 + Math.random() * (W() - 60), y: -50, v: 120 + (ts - t0) / 180 + Math.random() * 60, bad: bad, big: e.textContent === '🌟'}); }
+    for (let i = list.length - 1; i >= 0; i--){
+      const o = list[i]; o.y += o.v * dt; o.el.style.left = o.x + 'px'; o.el.style.top = o.y + 'px';
+      const by = H() - 70;
+      if (o.y > by - 30 && o.y < by + 30 && Math.abs(o.x + 20 - bx) < 55){
+        area.removeChild(o.el); list.splice(i, 1);
+        if (o.bad){ lives--; lifeTxt(); try { beep(SFX.undo); } catch(e){} bask.classList.add('hit'); gAfter(300, () => bask.classList.remove('hit')); if (lives <= 0){ gameEnd('Partie terminée !', G.score + ' étoile' + (G.score > 1 ? 's' : '') + ' attrapée' + (G.score > 1 ? 's' : '') + ' !'); return; } }
+        else { gScore(G.score + (o.big ? 3 : 1)); try { beep(SFX.coin); } catch(e){} }
+        continue;
+      }
+      if (o.y > H() + 20){ area.removeChild(o.el); list.splice(i, 1); }
+    }
+    G.raf = requestAnimationFrame(loop);
+  };
+  G.raf = requestAnimationFrame(loop);
+}
+
+function gCalcul(){
+  const kk = kids().find(x => x.id === G.kid) || {}, small = !!kk.pics || (+kk.age || 9) < 7;
+  const box = gEl('div', 'cbox'); G.body.appendChild(box); gScore(0);
+  let ok = 0, tot = 0;
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const ask = () => {
+    if (!G || G.over) return;
+    let q, ans, show;
+    if (small){
+      const a = rnd(1, 5), b = rnd(0, Math.min(4, 9 - a)); ans = a + b; q = a + ' + ' + b;
+      show = '<div class="cdots"><span>' + '🍎'.repeat(a) + '</span><b>+</b><span>' + ('🍎'.repeat(b) || '∅') + '</span></div>';
+      if (G.pics) say(a + ' plus ' + b + ' ?');
+    } else {
+      const t = rnd(0, 3);
+      if (t === 0){ const a = rnd(5, 50), b = rnd(2, 49); ans = a + b; q = a + ' + ' + b; }
+      else if (t === 1){ const a = rnd(10, 60), b = rnd(1, a); ans = a - b; q = a + ' − ' + b; }
+      else { const a = rnd(2, 10), b = rnd(2, 10); ans = a * b; q = a + ' × ' + b; }
+      show = '';
+    }
+    const opts = [ans]; while (opts.length < 4){ const d = ans + rnd(-5, 5); if (d >= 0 && opts.indexOf(d) < 0) opts.push(d); }
+    opts.sort(() => Math.random() - 0.5);
+    box.innerHTML = show + '<div class="cq">' + q + ' = ?</div><div class="copts">' + opts.map(o => '<button class="copt">' + o + '</button>').join('') + '</div>';
+    Array.prototype.forEach.call(box.querySelectorAll('.copt'), b => gTap(b, () => {
+      if (G.over || box.dataset.lock === '1') return; box.dataset.lock = '1'; tot++;
+      const good = +b.textContent === ans;
+      if (good){ ok++; gScore(ok); b.classList.add('good'); try { beep(SFX.coin); } catch(e){} }
+      else { b.classList.add('bad'); Array.prototype.forEach.call(box.querySelectorAll('.copt'), x => { if (+x.textContent === ans) x.classList.add('good'); }); try { beep(SFX.undo); } catch(e){} if (G.pics) say('C’était ' + ans); }
+      gAfter(good ? 450 : 1100, () => { box.dataset.lock = '0'; ask(); });
+    }));
+  };
+  ask();
+  gTimer(small ? 60 : 60, () => gameEnd('Temps écoulé !', ok + ' bonne' + (ok > 1 ? 's' : '') + ' réponse' + (ok > 1 ? 's' : '') + ' sur ' + tot + '.'));
+}
+
+const STICK = ['❤️','😘','🤗','👍','👏','😂','🎉','😢','🌙','🍽️','⚽','🏉','🐶','🌈','⭐','💪'];
+const PHRASES = ['Je t’aime','Bonne nuit','À table !','Bravo !','Merci !','J’arrive !','Tu viens jouer ?','Tu me manques','Bisous','On fait un câlin ?'];
+function msgThread(me, w){ return (S.msgs || []).filter(m => w === 'all' ? m.to === 'all' : (m.to === w && m.from === me) || (m.to === me && m.from === w)).sort((a, b) => (a.at || 0) - (b.at || 0)); }
+function msgUnread(me, w){ return (S.msgs || []).filter(m => m.from !== me && !(m.seen && m.seen[me]) && (w ? (w === 'all' ? m.to === 'all' : m.to === me && m.from === w) : (m.to === me || m.to === 'all'))).length; }
+function msgSeen(me, w){
+  if (!db || !me) return;
+  msgThread(me, w).forEach(m => { if (m.from !== me && !(m.seen && m.seen[me])){ m.seen = Object.assign({}, m.seen || {}); m.seen[me] = true; const u = {seen: {}}; u.seen[me] = true; write('msgs/' + m.id, () => db.doc('msgs/' + m.id).update(u)); } });
+}
+function hmd(ms){ const d = new Date(ms || 0), t = today(), ds = d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); return (ds === t ? '' : ds === addDays(t, -1) ? 'Hier ' : d.getDate() + '/' + (d.getMonth() + 1) + ' ') + hm(ms); }
+function vChat(){
+  const me = actorId(), kk = kids().find(x => x.id === me), w = S.chatWith || 'all';
+  let h = top('Messages', 'Écris à toute la famille ou à quelqu’un', '<div class="toprow" style="margin-bottom:10px"><button class="back" data-act="home">‹ Retour</button></div>');
+  h += '<section class="band"><div class="wrap">' + pickActor();
+  if (!me){ h += '<p class="muted">Touche ton visage pour lire et écrire tes messages.</p></div></section>' + foot(); return h; }
+  msgSeen(me, w);
+  const conv = [['all', '👨‍👩‍👧‍👦', 'Toute la famille', null]].concat(kids().filter(k => k.id !== me).map(k => [k.id, '', k.name, k]));
+  h += '<div class="chat"><aside class="clist">' + conv.map(c => { const n = msgUnread(me, c[0]), th = msgThread(me, c[0]), last = th[th.length - 1];
+    return '<button class="cconv' + (w === c[0] ? ' on' : '') + '" data-act="chatw" data-v="' + c[0] + '"' + (c[3] ? ' style="--k:' + col(c[3].color) + '"' : '') + '>' + (c[3] ? avatar(c[3]) : '<span class="cfam">' + c[1] + '</span>') + '<span class="cct"><b>' + esc(c[2]) + '</b><small>' + (last ? esc((last.from === me ? 'Toi : ' : '') + last.text).slice(0, 34) : 'Pas encore de message') + '</small></span>' + (n ? '<span class="cun">' + n + '</span>' : '') + '</button>'; }).join('') + '</aside>';
+  const th = msgThread(me, w).slice(-60), wk = kids().find(x => x.id === w);
+  h += '<div class="cthread"><div class="cth"><b>' + (w === 'all' ? '👨‍👩‍👧‍👦 Toute la famille' : esc(wk ? wk.name : '')) + '</b></div><div class="cmsgs" id="cmsgs">';
+  if (!th.length) h += '<p class="muted" style="text-align:center;margin:30px 0">Aucun message. Envoie le premier !</p>';
+  let lastDay = '';
+  th.forEach(m => {
+    const fk = kids().find(x => x.id === m.from), mine = m.from === me, big = m.text.length <= 4 && !/[a-zA-Z0-9À-ÿ]/.test(m.text);
+    const day = new Date(m.at || 0).toDateString(); if (day !== lastDay){ lastDay = day; h += '<div class="cday">' + esc(hmd(m.at).replace(/\s?\d+h\d+$/, '') || 'Aujourd’hui') + '</div>'; }
+    h += '<div class="cmsg' + (mine ? ' me' : '') + '"' + (fk ? ' style="--k:' + col(fk.color) + '"' : '') + '>' + (!mine && fk ? avatar(fk) : '') + '<button class="cbub' + (big ? ' big' : '') + '" data-act="say" data-v="' + esc((fk ? fk.name + ' : ' : '') + m.text) + '">' + (!mine && w === 'all' && fk ? '<small class="cfrom">' + esc(fk.name) + '</small>' : '') + '<span>' + esc(m.text) + '</span><small class="ctime">' + hm(m.at) + (mine && w !== 'all' && m.seen && m.seen[w] ? ' · lu ✓' : '') + '</small></button></div>';
+  });
+  h += '</div><div class="ccomp"><div class="cstk">' + STICK.map(s => '<button class="cst" data-act="msend" data-v="' + s + '">' + s + '</button>').join('') + '</div><div class="cphr">' + PHRASES.map(p => '<button class="chip" data-act="msend" data-v="' + esc(p) + '">' + esc(p) + '</button>').join('') + '</div>'
+    + '<div class="xadd"><input id="chatin" maxlength="300" placeholder="Écrire un message…" autocomplete="off"><button class="btn" data-act="msend">Envoyer</button></div></div></div></div>';
+  return h + '</div></section>' + foot();
+}
+function msgSend(text){
+  const me = actorId(), w = S.chatWith || 'all', kk = kids().find(x => x.id === me);
+  if (!db || !me || !text) return;
+  const mid = gid(), seen = {}; seen[me] = true;
+  const val = {from: me, to: w, text: String(text).slice(0, 300), at: Date.now(), seen: seen};
+  S.msgs = (S.msgs || []).concat([Object.assign({id: mid}, val)]); write('msgs/' + mid, () => db.doc('msgs/' + mid).set(val));
+  beep(SFX.claim); if (kk && kk.pics) say('Message envoyé !');
+  S.scrollChat = true;
 }
 
 function vShop(){
@@ -1782,7 +1966,7 @@ function render(fromData){
   if (fromData && a && a.tagName === 'INPUT'){ dirty = true; return; }
   dirty = false;
   let h = S.note ? '<div class="note" role="status">' + esc(S.note) + '</div>' : '';
-  h += S.view === 'kid' ? vKid() : S.view === 'parent' ? vParent() : S.view === 'bilan' ? vBilan() : S.view === 'journal' ? vJournal() : S.view === 'shop' ? vShop() : S.view === 'routine' ? vRoutine() : S.view === 'menu' ? vMenu() : S.view === 'planning' ? vWeekPlan() : S.view === 'courses' ? vCourses() : S.view === 'mercis' ? vMercis() : vHome();
+  h += S.view === 'kid' ? vKid() : S.view === 'parent' ? vParent() : S.view === 'bilan' ? vBilan() : S.view === 'journal' ? vJournal() : S.view === 'shop' ? vShop() : S.view === 'routine' ? vRoutine() : S.view === 'menu' ? vMenu() : S.view === 'planning' ? vWeekPlan() : S.view === 'courses' ? vCourses() : S.view === 'mercis' ? vMercis() : S.view === 'chat' ? vChat() : vHome();
   if (S.view === 'home' || S.view === 'kid'){
     const all = warnsOf(today()), mx = Math.max(0, ...kids().map(k => all.filter(w => w.kid === k.id).length));
     h += '<button class="pfab" data-act="parent" aria-label="Espace parents">' + ic('cle') + '<span>Parents</span></button>';
@@ -1795,6 +1979,7 @@ function render(fromData){
   if (S.ask) h += '<div class="pin" role="dialog" aria-label="Confirmation"><div class="pinbox"><h2>' + esc(S.ask.title || 'Sûr de modifier ?') + '</h2><p>' + esc(S.ask.text) + '</p><div class="row" style="justify-content:center"><button class="btn' + (S.ask.title ? '' : ' danger') + '" data-act="askyes">' + esc(S.ask.yes || 'Oui, modifier') + '</button>' + (S.ask.a === 'askno' ? '' : '<button class="btn" data-act="askno">Non</button>') + '</div></div></div>';
   if (S.pinOpen) h += vPin();
   app.innerHTML = h;
+  if (S.view === 'chat'){ const cm = document.getElementById('cmsgs'); if (cm) cm.scrollTop = cm.scrollHeight; }
   S.pop = null;
 }
 app.addEventListener('focusout', () => setTimeout(() => { if (dirty) render(); }, 0));
@@ -1854,7 +2039,10 @@ function act(a, v, id){
     case 'showbadges': S.showBadges = !S.showBadges; break;
     case 'xopen': S.showExtra = true; break;
     case 'go': S.goBack = S.view; S.view = v; S.mslot = null; S.mto = ''; if (!S.actor && S.kid && S.goBack === 'kid') S.actor = S.kid; window.scrollTo(0, 0); break;
-    case 'actor': S.actor = v; if (S.mto === v) S.mto = ''; break;
+    case 'actor': S.actor = v; if (S.mto === v) S.mto = ''; if (S.chatWith === v) S.chatWith = 'all'; break;
+    case 'chat': S.goBack = S.view; if (S.view === 'kid' && S.kid) S.actor = S.kid; S.view = 'chat'; S.chatWith = v || S.chatWith || 'all'; if (S.chatWith === actorId()) S.chatWith = 'all'; window.scrollTo(0, 0); break;
+    case 'chatw': S.chatWith = v || 'all'; { const kk = kids().find(x => x.id === actorId()), wk = kids().find(x => x.id === v); if (kk && kk.pics) say(v === 'all' ? 'Toute la famille' : (wk ? wk.name : '')); } break;
+    case 'msend': { const inp = document.getElementById('chatin'); const t = v || (inp ? inp.value.trim() : ''); if (!t){ if (inp) inp.focus(); return; } if (!actorId()){ S.note = 'Touche d’abord ton visage.'; break; } msgSend(t); if (!v && inp) inp.value = ''; break; }
     case 'mood': { if (!db) return; const dt = today(), key = S.kid, o = {}; o[key] = v; const dd = Object.assign({}, S.moods[dt] || {}); dd[key] = v; S.moods = Object.assign({}, S.moods); S.moods[dt] = dd; write('moods/' + dt, () => db.doc('moods/' + dt).get().then(s0 => s0.exists ? db.doc('moods/' + dt).update(o) : db.doc('moods/' + dt).set(o))); S.moodEdit = false; const kk = kids().find(x => x.id === S.kid), m = MOODS.filter(x => x[0] === v)[0]; if (kk && kk.pics && m) say(m[2]); beep(SFX.claim); break; }
     case 'moodedit': S.moodEdit = true; break;
     case 'madd': { if (!db) return; const t = ((document.getElementById('mpt') || {}).value || '').trim(), ing = ((document.getElementById('mpi') || {}).value || '').trim(); if (!t){ S.note = 'Écris une idée de plat.'; break; } const id0 = gid(), me = actorId(), votes = {}; if (me) votes[me] = true; const val = {title: t.slice(0, 50), ing: ing.slice(0, 200), by: me, votes: votes, at: Date.now()}; S.plats = S.plats.concat([Object.assign({id: id0}, val)]); write('plats/' + id0, () => db.doc('plats/' + id0).set(val)); confetti(false); break; }
@@ -2076,6 +2264,7 @@ function act(a, v, id){
   }
   render();
 }
+app.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target && ev.target.id === 'chatin'){ ev.preventDefault(); act('msend'); } });
 app.addEventListener('click', ev => {
   lastXY = [ev.clientX || window.innerWidth / 2, ev.clientY || window.innerHeight / 2];
   const b = ev.target.closest('[data-act]'); if (!b) return;
@@ -2084,7 +2273,7 @@ app.addEventListener('click', ev => {
 
 setInterval(() => {
   const idle = Date.now() - S.last;
-  if (['kid', 'journal', 'shop', 'routine', 'menu', 'courses', 'mercis', 'planning'].indexOf(S.view) >= 0 && idle > 180000){ S.actor = ''; S.view = 'home'; S.xtext = ''; render(); }
+  if (['kid', 'journal', 'shop', 'routine', 'menu', 'courses', 'mercis', 'planning', 'chat'].indexOf(S.view) >= 0 && idle > 180000){ S.actor = ''; S.view = 'home'; S.xtext = ''; render(); }
   else if (S.view === 'parent' && idle > 600000){ S.view = 'home'; S.edit = null; render(); }
   if (S.day !== today()){ S.day = today(); render(); }
 }, 15000);
@@ -2119,6 +2308,9 @@ if (window.claude && window.claude.use) window.claude.use('tts').then(t => { tts
   db.collection('plats').onSnapshot(s => { S.plats = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.title); render(true); }, () => {});
   db.collection('menus').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); S.menus = o; render(true); }, () => {});
   db.collection('courses').onSnapshot(s => { S.courses = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.text); render(true); }, () => {});
+  db.collection('msgs').onSnapshot(s => { const before = S.msgsIds; const L = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.text && x.from && x.to); S.msgs = L; S.msgsIds = {}; L.forEach(m => S.msgsIds[m.id] = 1);
+    if (before){ const who = actorId() || S.kid; const fresh = L.filter(m => !before[m.id] && m.from !== who && who && (m.to === who || m.to === 'all')); if (fresh.length){ try { beep(SFX.claim); } catch(e){} const kk = kids().find(x => x.id === who); if (kk && kk.pics && S.view !== 'chat') say('Tu as un nouveau message !'); } }
+    render(true); }, () => {});
   db.collection('mercis').onSnapshot(s => { S.mercis = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.text && x.to); render(true); }, () => {});
   db.collection('events').onSnapshot(s => { S.events = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.title); render(true); }, () => {});
   db.collection('moods').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); S.moods = o; render(true); }, () => {});
