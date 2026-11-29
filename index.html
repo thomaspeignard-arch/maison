@@ -1387,7 +1387,7 @@ function top(title, sub, extra, k){
 }
 function foot(){
   const st = {loading:'Connexion…', ok:'Synchronisé en direct', slow:'Connexion lente : les données peuvent ne pas être à jour', off:'Code famille manquant : ouvre le lien famille', err:'Connexion perdue, recharge la page'}[S.status];
-  return '<div class="foot"><span>' + esc(st) + ' · v45</span><button class="lnk" data-act="parent">Espace parents</button></div>';
+  return '<div class="foot"><span>' + esc(st) + ' · v46</span><button class="lnk" data-act="parent">Espace parents</button></div>';
 }
 
 function vHome(){
@@ -1422,7 +1422,7 @@ function vHome(){
   return h + foot();
 }
 
-function etaOf(kid){ const e = (S.etas[today()] || {})[kid]; if (!e || !e.t) return null; const p = e.t.split(':'), d = new Date(); d.setHours(+p[0], +p[1], 0, 0); if (Date.now() > d.getTime() + 20 * 60000) return null; return {t: e.t, ms: d.getTime(), home: e.home}; }
+function etaOf(kid){ const kk = kids().find(x => x.id === kid); if (!kk || kk.role !== 'parent') return null; const e = (S.etas[today()] || {})[kid]; if (!e || !e.t) return null; const p = e.t.split(':'), d = new Date(); d.setHours(+p[0], +p[1], 0, 0); if (Date.now() > d.getTime() + 20 * 60000) return null; return {t: e.t, ms: d.getTime(), home: e.home}; }
 function etaTxt(e){ const m = Math.round((e.ms - Date.now()) / 60000); return e.t.replace(':', 'h') + (m > 0 ? ' · dans ' + (m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60 ? pad2(m % 60) : '') : m + ' min') : ' · bientôt là'); }
 function etaBanner(){ const L = kids().map(k => [k, etaOf(k.id)]).filter(x => x[1]); return L.length ? '<div class="etabar">' + L.map(x => '<div class="eta" style="--k:' + col(x[0].color) + '">' + avatar(x[0]) + '<span><b>' + esc(x[0].name) + ' rentre à ' + esc(etaTxt(x[1])) + '</b></span></div>').join('') + '</div>' : ''; }
 function etaBox(k){
@@ -1455,12 +1455,12 @@ function vKid(){
   const k = kids().find(x => x.id === S.kid);
   if (!k){ S.view = 'home'; return vHome(); }
   const dt = today(), all = tasksFor(k.id, dt), ts = req(all), n = ts.filter(t => tDone(dt, t, k.id)).length, wd = weekDates(), ws = weekState(k);
-  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb' + (msgUnread(k.id) ? ' hot' : '') + '" data-act="chat">💬' + (msgUnread(k.id) ? ' ' + msgUnread(k.id) : ' Messages') + '</button>' + (allCredits(k.id) ? '<button class="back shopb" data-act="shop">🎮 Jouer · ' + allCredits(k.id) + '</button>' : '') + '<button class="back shopb" data-act="shop"><span class="hemo" style="font-size:18px">🛍️</span> Boutique · ' + Math.max(0, balance(k.id)) + '</button><button class="back shopb" data-act="etaopen">🏠 ' + (etaOf(k.id) ? etaOf(k.id).t.replace(':', 'h') : 'Je rentre à…') + '</button><button class="back shopb" data-act="histo">📈 Historique</button></div>'
+  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb' + (msgUnread(k.id) ? ' hot' : '') + '" data-act="chat">💬' + (msgUnread(k.id) ? ' ' + msgUnread(k.id) : ' Messages') + '</button>' + (allCredits(k.id) ? '<button class="back shopb" data-act="shop">🎮 Jouer · ' + allCredits(k.id) + '</button>' : '') + '<button class="back shopb" data-act="shop"><span class="hemo" style="font-size:18px">🛍️</span> Boutique · ' + Math.max(0, balance(k.id)) + '</button>' + (k.role === 'parent' ? '<button class="back shopb" data-act="etaopen">🏠 ' + (etaOf(k.id) ? etaOf(k.id).t.replace(':', 'h') : 'Je rentre à…') + '</button>' : '') + '<button class="back shopb" data-act="histo">📈 Historique</button></div>'
     + '<div class="score">' + starsRow(weekPts(k.id), 'hdr') + '<span>' + weekPts(k.id) + ' points cette semaine · ' + totalPts(k.id) + ' en tout</span></div>'
     + (k.pics ? '<div class="stars" aria-label="' + n + ' sur ' + ts.length + '">' + ts.map(t => ic('etoile', tDone(dt, t, k.id) ? 'on' : '')).join('') + '</div>' : '')
     + '<div class="week">' + wd.map((d, i) => '<button class="day' + (d === dt ? ' now' : '') + (d > dt ? ' fut' : '') + (ws.marks[i] ? ' ' + ws.marks[i] : '') + (d === (S.kday || dt) ? ' sel' : '') + '"' + (d > dt ? ' disabled' : '') + ' data-act="kday" data-v="' + d + '" aria-label="' + esc(dayLabel(d)) + '"><b>' + DOW[i].l + '</b><span>' + (d > dt ? '' : ptsDay(d, k.id)) + '</span></button>').join('') + '</div></div></header>';
   h += '<section class="band" style="--k:' + col(k.color) + '"><div class="wrap">';
-  if (S.etaOpen) h += etaBox(k);
+  if (S.etaOpen && k.role === 'parent') h += etaBox(k);
   if (!moodOf(k.id) || S.moodEdit) h += moodBox(k); else h += '<button class="moodsmall" data-act="moodedit">' + moodOf(k.id)[1] + ' Aujourd’hui je me sens ' + esc(moodOf(k.id)[2].toLowerCase()) + ' · changer</button>';
   { loadMeteo(); const evs = eventsOn(dt).concat(eventsOn(addDays(dt, 1)).map(x => Object.assign({}, x, {tm: 1}))).filter(x => !(x.who || []).length || x.who.indexOf(k.id) >= 0);
     const mc = '';
