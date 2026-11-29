@@ -465,6 +465,10 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .clist2.got li{opacity:.6}.clist2.got b{text-decoration:line-through}
 .hwcb.on{background:var(--ok);border-color:var(--ok);color:#fff}
 @media(max-width:600px){.hnav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wx{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.22);border:0;border-radius:999px;padding:6px 14px;color:#fff;font:700 18px Fredoka,sans-serif;margin-bottom:10px;min-height:44px}
+.wx .wxi{font-size:26px;line-height:1}
+.wx small{display:block;font:800 11px Nunito,sans-serif;opacity:.9;line-height:1}
+.toprow .wx{margin-bottom:0}
 @media(max-width:600px){.task{gap:12px;padding:14px}.task .ti{width:38px;height:38px}.cb{width:46px;height:46px}.kid .st{width:15px;height:15px}}
 </style>
 </head>
@@ -992,6 +996,13 @@ function shrinkImg(file){
 }
 function setCfg(patch){ const body = Object.assign({}, S.cfg || {}, {kids: kids(), pin: pinNow()}, patch); S.cfg = body; write('family/config', () => db.doc('family/config').set(body)); }
 
+function wxIcon(c){ return c <= 1 ? ['☀️','soleil'] : (c >= 71 && c <= 77) || c === 85 || c === 86 ? ['❄️','neige'] : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95 ? ['🌧️','pluie'] : ['☁️','nuages']; }
+function wxBadge(){
+  loadMeteo(); const m = S.meteo && S.meteo.d; if (!m || !m.time) return '';
+  const tm = new Date().getHours() >= 15, d = tm ? addDays(today(), 1) : today(), i = m.time.indexOf(d); if (i < 0) return '';
+  const w = wxIcon(m.weathercode[i]), mn = Math.round(m.temperature_2m_min[i]), mx = Math.round(m.temperature_2m_max[i]);
+  return '<button class="wx" data-act="say" data-v="' + esc((tm ? 'Demain' : 'Aujourd’hui') + ' : ' + w[1] + ', de ' + mn + ' à ' + mx + ' degrés.') + '"><span class="wxi">' + w[0] + '</span><span>' + (tm ? '<small>Demain</small>' : '') + mn + '° / ' + mx + '°</span></button>';
+}
 function top(title, sub, extra, k){
   return '<header class="top"' + (k ? ' style="--k:' + col(k.color) + '"' : '') + '><div class="wrap">' + (extra || '') + '<h1>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div></header>';
 }
@@ -1002,7 +1013,7 @@ function foot(){
 
 function vHome(){
   const ks = kids(), dt = today();
-  let h = top('La maison', niceDate());
+  let h = top('La maison', niceDate(), wxBadge());
   if (!ks.length) h += '<section class="band"><div class="wrap empty"><p>' + (S.status === 'loading' ? 'Chargement…' : 'Personne pour l’instant.') + '</p>' + (S.status === 'loading' ? '' : '<button class="btn" data-act="parent">Configurer dans l’espace parents</button>') + '</div></section>';
   else h += '<section class="band"><div class="wrap">' + ((new Date().getDay() === 0 && new Date().getHours() >= 17) ? '<button class="goal win" data-act="bilan" style="margin-bottom:18px">' + ic('etoile') + '<div><b>Dimanche soir : c’est l’heure du bilan !</b><small>Touchez ici pour voir la semaine de chacun.</small></div></button>' : '') + (offOf(dt) ? '<div class="goal win" style="margin-bottom:18px">' + ic('etoile') + '<div><b>' + esc(offOf(dt).label || 'Journée off') + '</b><small>Pas de tâches aujourd’hui. Profitez bien !</small></div></div>' : '') + (holiOf(dt) && holiMode() !== 'none' ? '<p class="holi">' + esc(holiOf(dt)[2]) + ' (zone B)</p>' : '') + specialBox() + '<h2 class="ask">Qui es-tu ?</h2><div class="kids" style="grid-template-columns:repeat(' + Math.min(4, ks.length) + ',minmax(0,1fr))">' + ks.filter(k => k.role !== 'parent').concat(ks.filter(k => k.role === 'parent')).map(k => {
     const ts = req(tasksFor(k.id, dt)), n = ptsDay(dt, k.id), tot = Math.max(n, ts.reduce((a, t) => a + Math.max(1, +t.pts || 1), 0));
@@ -1012,7 +1023,7 @@ function vHome(){
     const ntodo = S.courses.filter(c => !c.done).length;
     h += '<div class="hnav"><button class="hn" data-act="journal">' + ic('coeur') + '<span>Qui a fait quoi ?</span></button><button class="hn" data-act="go" data-v="menu"><span class="hemo">🍽️</span><span>Menu</span></button><button class="hn" data-act="go" data-v="courses"><span class="hemo">🛒</span><span>Courses' + (ntodo ? ' · ' + ntodo : '') + '</span></button><button class="hn" data-act="go" data-v="mercis"><span class="hemo">💌</span><span>Mercis</span></button></div>';
     { const tdy = eventsOn(dt), tmw = eventsOn(addDays(dt, 1)), wk = mondayOf(dt), pl = (S.menus[wk] && S.menus[wk].slots) || {}, now0 = new Date().getHours() < 14 && lunchDay(dt) ? 'midi' : 'soir', meal = pl[dt + '_' + now0];
-      h += '<div class="hinfo">' + (new Date().getHours() >= 15 ? meteoCard(addDays(dt, 1), 'Demain') : meteoCard(dt, 'Aujourd’hui')) + (meal ? '<button class="meteo" data-act="go" data-v="menu"><span class="memo">🍽️</span><span class="mtxt"><b>Ce ' + now0 + ' : ' + esc(meal.title) + '</b><small>Voir le menu de la semaine</small></span></button>' : '') + '</div>';
+      h += '<div class="hinfo">' + (meal ? '<button class="meteo" data-act="go" data-v="menu"><span class="memo">🍽️</span><span class="mtxt"><b>Ce ' + now0 + ' : ' + esc(meal.title) + '</b><small>Voir le menu de la semaine</small></span></button>' : '') + '</div>';
       if (tdy.length || tmw.length) h += '<div class="evbox">' + (tdy.length ? '<div><h4>Aujourd’hui</h4><ul class="evl">' + tdy.map(evLine).join('') + '</ul></div>' : '') + (tmw.length ? '<div><h4>Demain</h4><ul class="evl">' + tmw.map(evLine).join('') + '</ul></div>' : '') + '</div>';
       const ml = mercisList(2); if (ml) h += '<div class="mlist small">' + ml + '</div>'; }
     const sh = sharedToday();
@@ -1035,14 +1046,14 @@ function vKid(){
   const k = kids().find(x => x.id === S.kid);
   if (!k){ S.view = 'home'; return vHome(); }
   const dt = today(), all = tasksFor(k.id, dt), ts = req(all), n = ts.filter(t => tDone(dt, t, k.id)).length, wd = weekDates(), ws = weekState(k);
-  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k) + '<h1>' + esc(k.name) + '</h1><button class="back shopb" data-act="shop">' + ic('etoile') + ' Boutique · ' + Math.max(0, balance(k.id)) + '</button></div>'
+  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb" data-act="shop">' + ic('etoile') + ' Boutique · ' + Math.max(0, balance(k.id)) + '</button></div>'
     + '<div class="score">' + starsRow(weekPts(k.id), 'hdr') + '<span>' + weekPts(k.id) + ' points cette semaine · ' + totalPts(k.id) + ' en tout</span></div>'
     + (k.pics ? '<div class="stars" aria-label="' + n + ' sur ' + ts.length + '">' + ts.map(t => ic('etoile', tDone(dt, t, k.id) ? 'on' : '')).join('') + '</div>' : '')
     + '<div class="week">' + wd.map((d, i) => '<button class="day' + (d === dt ? ' now' : '') + (d > dt ? ' fut' : '') + (ws.marks[i] ? ' ' + ws.marks[i] : '') + (d === (S.kday || dt) ? ' sel' : '') + '"' + (d > dt ? ' disabled' : '') + ' data-act="kday" data-v="' + d + '" aria-label="' + esc(dayLabel(d)) + '"><b>' + DOW[i].l + '</b><span>' + (d > dt ? '' : ptsDay(d, k.id)) + '</span></button>').join('') + '</div><p class="weekhint">Touche un jour pour voir ce que tu as fait.</p></div></header>';
   h += '<section class="band" style="--k:' + col(k.color) + '"><div class="wrap">';
   if (!moodOf(k.id) || S.moodEdit) h += moodBox(k); else h += '<button class="moodsmall" data-act="moodedit">' + moodOf(k.id)[1] + ' Aujourd’hui je me sens ' + esc(moodOf(k.id)[2].toLowerCase()) + ' · changer</button>';
   { loadMeteo(); const evs = eventsOn(dt).concat(eventsOn(addDays(dt, 1)).map(x => Object.assign({}, x, {tm: 1}))).filter(x => !(x.who || []).length || x.who.indexOf(k.id) >= 0);
-    const mc = new Date().getHours() >= 15 ? meteoCard(addDays(dt, 1), 'Demain') : meteoCard(dt, 'Aujourd’hui');
+    const mc = '';
     if (mc || evs.length) h += '<div class="hinfo">' + mc + evs.map(x => '<div class="meteo"><span class="memo">' + esc(x.emo || '⭐') + '</span><span class="mtxt"><b>' + (x.tm ? 'Demain' : 'Aujourd’hui') + (x.time ? ' ' + esc(x.time) + (x.end ? '–' + esc(x.end) : '') : '') + '</b><small>' + esc(x.title) + '</small></span></div>').join('') + '</div>'; }
   const rw = String(k.reward || '').trim() || 'une surprise';
   const G = {soon:['', 'La semaine parfaite commence lundi', 'Tout faire chaque jour, du lundi au dimanche, pour gagner : '],
