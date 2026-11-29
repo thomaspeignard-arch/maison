@@ -628,6 +628,11 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .csubg .chip.on{background:#d9f7e3;border-color:#16a34a;color:#0b6b30}
 .tile.gt.on{outline:3px solid var(--k,#2d7ff9)}
 .kid{position:relative}
+.camb{font-size:22px;padding:8px 12px;cursor:pointer;display:inline-flex;align-items:center}
+.cimg{max-width:220px;max-height:260px;border-radius:12px;display:block}
+.cph{padding:6px!important}
+.pbg{flex-direction:column;gap:12px;background:rgba(10,12,30,.9)!important}
+.pbig{max-width:94vw;max-height:72vh;border-radius:14px}
 .micb{font-size:22px;padding:8px 14px;background:#ef4444!important;color:#fff!important}
 .crec{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:10px 12px;border:2px solid #ef4444}
 .rdot{width:14px;height:14px;border-radius:50%;background:#ef4444;animation:rp 1s infinite}
@@ -659,7 +664,7 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .cfrom{font-weight:800;color:var(--k);font-size:12px}
 .ctime{font-size:11px;opacity:.7;font-weight:700}
 .ccomp{border-top:1px solid rgba(0,0,0,.06);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
-.cstk{display:flex;flex-wrap:wrap;gap:4px}
+.cstk{display:flex;flex-wrap:wrap;gap:4px;max-height:100px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .cst{font-size:26px;background:#fff;border:0;border-radius:12px;width:44px;height:44px;line-height:1}
 .cphr{display:flex;flex-wrap:wrap;gap:6px}
 .cphr .chip{font-size:13px;padding:6px 10px}
@@ -1687,8 +1692,8 @@ function gCalcul(){
   gTimer(small ? 60 : 60, () => gameEnd('Temps écoulé !', ok + ' bonne' + (ok > 1 ? 's' : '') + ' réponse' + (ok > 1 ? 's' : '') + ' sur ' + tot + '.'));
 }
 
-const STICK = ['❤️','😘','🤗','👍','👏','😂','🎉','😢','🌙','🍽️','⚽','🏉','🐶','🌈','⭐','💪'];
-const PHRASES = ['Je t’aime','Bonne nuit','À table !','Bravo !','Merci !','J’arrive !','Tu viens jouer ?','Tu me manques','Bisous','On fait un câlin ?'];
+const STICK = ['❤️','😘','🤗','😍','👍','👏','😂','🤪','😎','🥳','😋','🤔','😴','🥱','😢','🥺','😒','😤','😠','😱','🙈','🤢','💩','👋','🙏','🎉','🌙','🍽️','⚽','🏉','🐶','🌈','⭐','💪'];
+const PHRASES = ['Je t’aime','Bonne nuit','À table !','Bravo !','Merci !','J’arrive !','Tu viens jouer ?','Tu me manques','Bisous','On fait un câlin ?','Je boude 😒','Pardon 🥺','J’ai faim !','Je suis fatigué 😴'];
 function msgThread(me, w){ return (S.msgs || []).filter(m => w === 'all' ? m.to === 'all' : (m.to === w && m.from === me) || (m.to === me && m.from === w)).sort((a, b) => (a.at || 0) - (b.at || 0)); }
 function msgUnread(me, w){ return (S.msgs || []).filter(m => m.from !== me && !(m.seen && m.seen[me]) && (w ? (w === 'all' ? m.to === 'all' : m.to === me && m.from === w) : (m.to === me || m.to === 'all'))).length; }
 function msgBest(me){
@@ -1713,18 +1718,18 @@ function vChat(){
   h += '<div class="chat"><aside class="clist">' + conv.map(c => { const n = msgUnread(me, c[0]), th = msgThread(me, c[0]), last = th[th.length - 1];
     return '<button class="cconv' + (w === c[0] ? ' on' : '') + '" data-act="chatw" data-v="' + c[0] + '"' + (c[3] ? ' style="--k:' + col(c[3].color) + '"' : '') + '>' + (c[3] ? avatar(c[3]) : '<span class="cfam">' + c[1] + '</span>') + '<span class="cct"><b>' + esc(c[2]) + '</b><small>' + (last ? esc((last.from === me ? 'Toi : ' : '') + last.text).slice(0, 34) : 'Pas encore de message') + '</small></span>' + (n ? '<span class="cun">' + n + '</span>' : '') + '</button>'; }).join('') + '</aside>';
   const th = msgThread(me, w).slice(-60), wk = kids().find(x => x.id === w);
-  th.forEach(m => { if (m.audio) audLoad(m.audio); });
+  th.forEach(m => { if (m.audio) audLoad(m.audio); if (m.photo) medLoad(m.photo); });
   h += '<div class="cthread"><div class="cth"><b>' + (w === 'all' ? '👨‍👩‍👧‍👦 Toute la famille' : esc(wk ? wk.name : '')) + '</b></div><div class="cmsgs" id="cmsgs">';
   if (!th.length) h += '<p class="muted" style="text-align:center;margin:30px 0">Aucun message. Envoie le premier !</p>';
   let lastDay = '';
   th.forEach(m => {
     const fk = kids().find(x => x.id === m.from), mine = m.from === me, big = m.text.length <= 4 && !/[a-zA-Z0-9À-ÿ]/.test(m.text);
     const day = new Date(m.at || 0).toDateString(); if (day !== lastDay){ lastDay = day; h += '<div class="cday">' + esc(hmd(m.at).replace(/\s?\d+h\d+$/, '') || 'Aujourd’hui') + '</div>'; }
-    h += '<div class="cmsg' + (mine ? ' me' : '') + '"' + (fk ? ' style="--k:' + col(fk.color) + '"' : '') + '>' + (!mine && fk ? avatar(fk) : '') + (m.audio ? '<button class="cbub" data-act="aplay" data-id="' + esc(m.audio) + '">' : '<button class="cbub' + (big ? ' big' : '') + '" data-act="say" data-v="' + esc((fk ? fk.name + ' : ' : '') + m.text) + '">') + (!mine && w === 'all' && fk ? '<small class="cfrom">' + esc(fk.name) + '</small>' : '') + (m.audio ? '<span class="caud">▶️ <b>' + (+m.dur || 0) + ' s</b> <i>🎤</i></span>' : '<span>' + esc(m.text) + '</span>') + '<small class="ctime">' + hm(m.at) + (mine && w !== 'all' && m.seen && m.seen[w] ? ' · lu ✓' : '') + '</small></button></div>';
+    h += '<div class="cmsg' + (mine ? ' me' : '') + '"' + (fk ? ' style="--k:' + col(fk.color) + '"' : '') + '>' + (!mine && fk ? avatar(fk) : '') + (m.photo ? '<button class="cbub cph" data-act="pview" data-id="' + esc(m.photo) + '">' : m.audio ? '<button class="cbub" data-act="aplay" data-id="' + esc(m.audio) + '">' : '<button class="cbub' + (big ? ' big' : '') + '" data-act="say" data-v="' + esc((fk ? fk.name + ' : ' : '') + m.text) + '">') + (!mine && w === 'all' && fk ? '<small class="cfrom">' + esc(fk.name) + '</small>' : '') + (m.photo ? (MED[m.photo] && MED[m.photo] !== 'gone' ? '<img class="cimg" src="' + MED[m.photo] + '" alt="Photo">' : '<span class="caud">📷 <b>' + (MED[m.photo] === 'gone' ? 'Photo expirée' : 'Chargement…') + '</b></span>') : '') + (m.photo ? '' : m.audio ? '<span class="caud">▶️ <b>' + (+m.dur || 0) + ' s</b> <i>🎤</i></span>' : '<span>' + esc(m.text) + '</span>') + '<small class="ctime">' + hm(m.at) + (mine && w !== 'all' && m.seen && m.seen[w] ? ' · lu ✓' : '') + '</small></button></div>';
   });
   h += '</div><div class="ccomp"><div class="cstk">' + STICK.map(s => '<button class="cst" data-act="msend" data-v="' + s + '">' + s + '</button>').join('') + '</div><div class="cphr">' + PHRASES.map(p => '<button class="chip" data-act="msend" data-v="' + esc(p) + '">' + esc(p) + '</button>').join('') + '</div>'
     + (REC ? '<div class="crec"><span class="rdot"></span><b>Enregistrement… <span id="recsec">0 s</span></b><button class="btn" data-act="recstop">⏹ Envoyer</button><button class="btn ghost" data-act="reccancel">Annuler</button></div>'
-      : '<div class="xadd">' + (recOk() ? '<button class="btn micb" data-act="recstart" aria-label="Message vocal">🎤</button>' : '') + '<input id="chatin" maxlength="300" placeholder="Écrire un message…" autocomplete="off"><button class="btn" data-act="msend">Envoyer</button></div>') + '</div></div></div>';
+      : '<div class="xadd">' + (recOk() ? '<button class="btn micb" data-act="recstart" aria-label="Message vocal">🎤</button>' : '') + '<label class="btn camb" aria-label="Selfie">🤳<input type="file" accept="image/*" capture="user" class="camin" style="display:none"></label><label class="btn camb ghost" aria-label="Photo de la galerie">🖼️<input type="file" accept="image/*" class="camin" style="display:none"></label>' + '<input id="chatin" maxlength="300" placeholder="Écrire un message…" autocomplete="off"><button class="btn" data-act="msend">Envoyer</button></div>') + '</div></div></div>';
   return h + '</div></section>' + foot();
 }
 let REC = null;
@@ -1766,6 +1771,29 @@ function audLoad(aid){
   const pr = db.fetchDoc ? db.fetchDoc('audios/' + aid) : db.doc('audios/' + aid).get().then(sn => sn && sn.exists ? sn.data() : null);
   AUDP[aid] = pr.then(d => { AUD[aid] = (d && d.d) ? d.d : 'gone'; delete AUDP[aid]; return AUD[aid]; }, () => { delete AUDP[aid]; return null; });
   return AUDP[aid];
+}
+const MED = {}, MEDP = {};
+function medLoad(pid){
+  if (MED[pid] || MEDP[pid] || !db) return;
+  const pr = db.fetchDoc ? db.fetchDoc('media/' + pid) : db.doc('media/' + pid).get().then(sn => sn && sn.exists ? sn.data() : null);
+  MEDP[pid] = 1; pr.then(d => { MED[pid] = (d && d.d) ? d.d : 'gone'; delete MEDP[pid]; if (S.view === 'chat') render(true); }, () => { delete MEDP[pid]; });
+}
+function photoSend(file){
+  const me = actorId(), w = S.chatWith || 'all', kk = kids().find(x => x.id === me);
+  if (!file || !db || !me){ if (!me){ S.note = 'Touche d’abord ton visage.'; render(); } return; }
+  S.note = 'Envoi de la photo…'; render();
+  const fr = new FileReader();
+  fr.onload = () => { const img = new Image(); img.onload = () => {
+    const M = 1000, sc = Math.min(1, M / Math.max(img.width, img.height)), c = document.createElement('canvas');
+    c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    let q = 0.75, data = c.toDataURL('image/jpeg', q); while (data.length > 700000 && q > 0.3){ q -= 0.15; data = c.toDataURL('image/jpeg', q); }
+    const pid = gid(), mid = gid(), seen = {}; seen[me] = true; MED[pid] = data;
+    write('media/' + pid, () => db.doc('media/' + pid).set({d: data, at: Date.now()}));
+    const val = {from: me, to: w, text: '📷 Photo', photo: pid, at: Date.now(), seen: seen};
+    S.msgs = (S.msgs || []).concat([Object.assign({id: mid}, val)]); write('msgs/' + mid, () => db.doc('msgs/' + mid).set(val));
+    S.note = ''; beep(SFX.claim); if (kk && kk.pics) say('Photo envoyée !'); render();
+  }; img.onerror = () => { S.note = 'Cette photo ne peut pas être lue.'; render(); }; img.src = fr.result; };
+  fr.readAsDataURL(file);
 }
 function playAudio(aid){
   try { if (PLAY){ PLAY.pause(); PLAY = null; } } catch(e){}
@@ -2049,6 +2077,7 @@ function render(fromData){
   }
   if (S.warnOpen) h += vWarnPop();
   if (S.wxOpen) h += vWxPop();
+  if (S.pview && S.view === 'chat' && MED[S.pview] && MED[S.pview] !== 'gone') h += '<div class="pin pbg" data-act="pclose"><img class="pbig" src="' + MED[S.pview] + '" alt="Photo"><button class="btn" data-act="pclose">Fermer</button></div>';
   if (S.info){ const kk = kids().find(x => x.id === S.shopKid), it = accOf(S.info.acc); h += '<div class="pin" role="dialog" aria-label="Information"><div class="pinbox infob">' + (kk && it ? avatar(kk, Object.assign({}, lookOf(kk.id), (function(){ const o = {}; o[it.slot] = it.id; return o; })())) : '') + '<h2>' + esc(S.info.title) + '</h2><p>' + esc(S.info.text) + '</p><div class="miss">' + tpStarsN(Math.min(S.info.miss || 0, 40)).replace(/tps on/g, 'tps') + '</div><button class="btn" data-act="infox">D’accord</button></div></div>'; }
   if (S.zoom && S.hwpics[S.zoom] && /^data:image\/(jpeg|png|webp);base64,/.test(S.hwpics[S.zoom].img || '')) h += '<div class="pin" data-act="hwzoomx"><img class="zoomimg" src="' + S.hwpics[S.zoom].img + '" alt="Capture des devoirs"></div>';
   if (S.ask) h += '<div class="pin" role="dialog" aria-label="Confirmation"><div class="pinbox"><h2>' + esc(S.ask.title || 'Sûr de modifier ?') + '</h2><p>' + esc(S.ask.text) + '</p><div class="row" style="justify-content:center"><button class="btn' + (S.ask.title ? '' : ' danger') + '" data-act="askyes">' + esc(S.ask.yes || 'Oui, modifier') + '</button>' + (S.ask.a === 'askno' ? '' : '<button class="btn" data-act="askno">Non</button>') + '</div></div></div>';
@@ -2121,6 +2150,8 @@ function act(a, v, id){
     case 'recstop': recStop(false); return;
     case 'reccancel': recStop(true); return;
     case 'aplay': playAudio(id); return;
+    case 'pview': S.pview = id; break;
+    case 'pclose': S.pview = ''; break;
     case 'msend': { const inp = document.getElementById('chatin'); const t = v || (inp ? inp.value.trim() : ''); if (!t){ if (inp) inp.focus(); return; } if (!actorId()){ S.note = 'Touche d’abord ton visage.'; break; } msgSend(t); if (!v && inp) inp.value = ''; break; }
     case 'mood': { if (!db) return; const dt = today(), key = S.kid, o = {}; o[key] = v; const dd = Object.assign({}, S.moods[dt] || {}); dd[key] = v; S.moods = Object.assign({}, S.moods); S.moods[dt] = dd; write('moods/' + dt, () => db.doc('moods/' + dt).get().then(s0 => s0.exists ? db.doc('moods/' + dt).update(o) : db.doc('moods/' + dt).set(o))); S.moodEdit = false; const kk = kids().find(x => x.id === S.kid), m = MOODS.filter(x => x[0] === v)[0]; if (kk && kk.pics && m) say(m[2]); beep(SFX.claim); break; }
     case 'moodedit': S.moodEdit = true; break;
@@ -2343,6 +2374,7 @@ function act(a, v, id){
   }
   render();
 }
+app.addEventListener('change', ev => { const t = ev.target; if (t && t.classList && t.classList.contains('camin') && t.files && t.files[0]){ photoSend(t.files[0]); t.value = ''; } });
 app.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target && ev.target.id === 'chatin'){ ev.preventDefault(); act('msend'); } });
 app.addEventListener('click', ev => {
   lastXY = [ev.clientX || window.innerWidth / 2, ev.clientY || window.innerHeight / 2];
