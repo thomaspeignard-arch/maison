@@ -628,6 +628,12 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .csubg .chip.on{background:#d9f7e3;border-color:#16a34a;color:#0b6b30}
 .tile.gt.on{outline:3px solid var(--k,#2d7ff9)}
 .kid{position:relative}
+.micb{font-size:22px;padding:8px 14px;background:#ef4444!important;color:#fff!important}
+.crec{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:10px 12px;border:2px solid #ef4444}
+.rdot{width:14px;height:14px;border-radius:50%;background:#ef4444;animation:rp 1s infinite}
+@keyframes rp{50%{opacity:.25}}
+.caud{display:flex;align-items:center;gap:6px;font-size:20px}
+.caud b{font-size:16px}
 .kmsg{position:absolute;top:8px;right:8px;background:#ef4444;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 8px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
 .shopb.hot{background:#ef4444!important;color:#fff!important}
 .chat{display:grid;grid-template-columns:260px 1fr;gap:14px;align-items:start;margin-top:8px}
@@ -1695,7 +1701,7 @@ function vChat(){
   let h = top('Messages', 'Écris à toute la famille ou à quelqu’un', '<div class="toprow" style="margin-bottom:10px"><button class="back" data-act="home">‹ Retour</button></div>');
   h += '<section class="band"><div class="wrap">' + pickActor();
   if (!me){ h += '<p class="muted">Touche ton visage pour lire et écrire tes messages.</p></div></section>' + foot(); return h; }
-  msgSeen(me, w);
+  msgSeen(me, w); cleanAudios();
   const conv = [['all', '👨‍👩‍👧‍👦', 'Toute la famille', null]].concat(kids().filter(k => k.id !== me).map(k => [k.id, '', k.name, k]));
   h += '<div class="chat"><aside class="clist">' + conv.map(c => { const n = msgUnread(me, c[0]), th = msgThread(me, c[0]), last = th[th.length - 1];
     return '<button class="cconv' + (w === c[0] ? ' on' : '') + '" data-act="chatw" data-v="' + c[0] + '"' + (c[3] ? ' style="--k:' + col(c[3].color) + '"' : '') + '>' + (c[3] ? avatar(c[3]) : '<span class="cfam">' + c[1] + '</span>') + '<span class="cct"><b>' + esc(c[2]) + '</b><small>' + (last ? esc((last.from === me ? 'Toi : ' : '') + last.text).slice(0, 34) : 'Pas encore de message') + '</small></span>' + (n ? '<span class="cun">' + n + '</span>' : '') + '</button>'; }).join('') + '</aside>';
@@ -1706,11 +1712,59 @@ function vChat(){
   th.forEach(m => {
     const fk = kids().find(x => x.id === m.from), mine = m.from === me, big = m.text.length <= 4 && !/[a-zA-Z0-9À-ÿ]/.test(m.text);
     const day = new Date(m.at || 0).toDateString(); if (day !== lastDay){ lastDay = day; h += '<div class="cday">' + esc(hmd(m.at).replace(/\s?\d+h\d+$/, '') || 'Aujourd’hui') + '</div>'; }
-    h += '<div class="cmsg' + (mine ? ' me' : '') + '"' + (fk ? ' style="--k:' + col(fk.color) + '"' : '') + '>' + (!mine && fk ? avatar(fk) : '') + '<button class="cbub' + (big ? ' big' : '') + '" data-act="say" data-v="' + esc((fk ? fk.name + ' : ' : '') + m.text) + '">' + (!mine && w === 'all' && fk ? '<small class="cfrom">' + esc(fk.name) + '</small>' : '') + '<span>' + esc(m.text) + '</span><small class="ctime">' + hm(m.at) + (mine && w !== 'all' && m.seen && m.seen[w] ? ' · lu ✓' : '') + '</small></button></div>';
+    h += '<div class="cmsg' + (mine ? ' me' : '') + '"' + (fk ? ' style="--k:' + col(fk.color) + '"' : '') + '>' + (!mine && fk ? avatar(fk) : '') + (m.audio ? '<button class="cbub" data-act="aplay" data-id="' + esc(m.audio) + '">' : '<button class="cbub' + (big ? ' big' : '') + '" data-act="say" data-v="' + esc((fk ? fk.name + ' : ' : '') + m.text) + '">') + (!mine && w === 'all' && fk ? '<small class="cfrom">' + esc(fk.name) + '</small>' : '') + (m.audio ? '<span class="caud">▶️ <b>' + (+m.dur || 0) + ' s</b> <i>🎤</i></span>' : '<span>' + esc(m.text) + '</span>') + '<small class="ctime">' + hm(m.at) + (mine && w !== 'all' && m.seen && m.seen[w] ? ' · lu ✓' : '') + '</small></button></div>';
   });
   h += '</div><div class="ccomp"><div class="cstk">' + STICK.map(s => '<button class="cst" data-act="msend" data-v="' + s + '">' + s + '</button>').join('') + '</div><div class="cphr">' + PHRASES.map(p => '<button class="chip" data-act="msend" data-v="' + esc(p) + '">' + esc(p) + '</button>').join('') + '</div>'
-    + '<div class="xadd"><input id="chatin" maxlength="300" placeholder="Écrire un message…" autocomplete="off"><button class="btn" data-act="msend">Envoyer</button></div></div></div></div>';
+    + (REC ? '<div class="crec"><span class="rdot"></span><b>Enregistrement… <span id="recsec">0 s</span></b><button class="btn" data-act="recstop">⏹ Envoyer</button><button class="btn ghost" data-act="reccancel">Annuler</button></div>'
+      : '<div class="xadd">' + (recOk() ? '<button class="btn micb" data-act="recstart" aria-label="Message vocal">🎤</button>' : '') + '<input id="chatin" maxlength="300" placeholder="Écrire un message…" autocomplete="off"><button class="btn" data-act="msend">Envoyer</button></div>') + '</div></div></div>';
   return h + '</div></section>' + foot();
+}
+let REC = null;
+function recOk(){ return !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
+function recMime(){ const L = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio/aac', 'audio/webm;codecs=opus', 'audio/webm']; for (let i = 0; i < L.length; i++){ try { if (MediaRecorder.isTypeSupported(L[i])) return L[i]; } catch(e){} } return ''; }
+function recStart(){
+  if (REC || !recOk()) return;
+  navigator.mediaDevices.getUserMedia({audio: true}).then(stream => {
+    const mt = recMime(), opt = {audioBitsPerSecond: 32000}; if (mt) opt.mimeType = mt;
+    let mr; try { mr = new MediaRecorder(stream, opt); } catch(e){ mr = new MediaRecorder(stream); }
+    const chunks = [];
+    REC = {mr: mr, stream: stream, chunks: chunks, t0: Date.now(), cancel: false, to: S.chatWith || 'all', from: actorId()};
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = () => {
+      const r = REC; REC = null; try { stream.getTracks().forEach(t => t.stop()); } catch(e){}
+      clearInterval(r.tick); render();
+      if (r.cancel || !chunks.length) return;
+      const dur = Math.max(1, Math.round((Date.now() - r.t0) / 1000));
+      if (dur < 1) return;
+      const blob = new Blob(chunks, {type: mr.mimeType || mt || 'audio/mp4'}), fr = new FileReader();
+      fr.onload = () => {
+        const aid = gid(), mid = gid(), seen = {}; seen[r.from] = true;
+        write('audios/' + aid, () => db.doc('audios/' + aid).set({d: fr.result, at: Date.now(), dur: dur}));
+        const val = {from: r.from, to: r.to, text: '🎤 Message vocal', audio: aid, dur: dur, at: Date.now(), seen: seen};
+        S.msgs = (S.msgs || []).concat([Object.assign({id: mid}, val)]); write('msgs/' + mid, () => db.doc('msgs/' + mid).set(val));
+        beep(SFX.claim); const kk = kids().find(x => x.id === r.from); if (kk && kk.pics) say('Message envoyé !'); render();
+      };
+      fr.readAsDataURL(blob);
+    };
+    mr.start();
+    REC.tick = setInterval(() => { const e = document.getElementById('recsec'); const n = Math.round((Date.now() - (REC ? REC.t0 : Date.now())) / 1000); if (e) e.textContent = n + ' s'; if (n >= 30) recStop(false); }, 250);
+    render();
+  }).catch(() => { S.note = 'Micro refusé : autorise le micro dans les réglages du navigateur.'; render(); });
+}
+function recStop(cancel){ if (!REC) return; REC.cancel = !!cancel; try { REC.mr.stop(); } catch(e){ REC = null; render(); } }
+let PLAY = null;
+function playAudio(aid){
+  try { if (PLAY){ PLAY.pause(); PLAY = null; } } catch(e){}
+  db.doc('audios/' + aid).get().then(sn => {
+    const d = sn && sn.exists ? sn.data() : null;
+    if (!d || !d.d){ S.note = 'Ce message vocal a expiré.'; render(); return; }
+    try { PLAY = new Audio(d.d); const p = PLAY.play(); if (p && p.catch) p.catch(() => { S.note = 'Impossible de lire ce message sur cet appareil.'; render(); }); } catch(e){ S.note = 'Impossible de lire ce message sur cet appareil.'; render(); }
+  });
+}
+let audClean = false;
+function cleanAudios(){
+  if (audClean || !db) return; audClean = true;
+  try { db.collection('audios').get().then(sn => { const lim = Date.now() - 7 * 86400000; sn.docs.forEach(d => { const x = d.data(); if (!x || (+x.at || 0) < lim) write('audios/' + d.id, () => db.doc('audios/' + d.id).delete()); }); }).catch(() => {}); } catch(e){}
 }
 function msgSend(text){
   const me = actorId(), w = S.chatWith || 'all', kk = kids().find(x => x.id === me);
@@ -1999,7 +2053,7 @@ function act(a, v, id){
   if (a !== 'tog') S.note = '';
   const e = S.edit;
   switch (a){
-    case 'home': S.view = 'home'; S.edit = null; S.xtext = ''; S.actor = ''; S.kid = null; break;
+    case 'home': if (REC) recStop(true); S.view = 'home'; S.edit = null; S.xtext = ''; S.actor = ''; S.kid = null; break;
     case 'xsug': { addExtra(v); sfx('claim'); confetti(false); const kk = kids().find(x => x.id === S.kid); if (kk && kk.pics) say('C’est noté : ' + v + '. Papa ou maman vont regarder.'); break; }
     case 'say': say(v || ''); return;
     case 'hclaim': {
@@ -2038,10 +2092,14 @@ function act(a, v, id){
     case 'showdone': S.showDone = !S.showDone; break;
     case 'showbadges': S.showBadges = !S.showBadges; break;
     case 'xopen': S.showExtra = true; break;
-    case 'go': S.goBack = S.view; S.view = v; S.mslot = null; S.mto = ''; if (!S.actor && S.kid && S.goBack === 'kid') S.actor = S.kid; window.scrollTo(0, 0); break;
+    case 'go': if (REC) recStop(true); S.goBack = S.view; S.view = v; S.mslot = null; S.mto = ''; if (!S.actor && S.kid && S.goBack === 'kid') S.actor = S.kid; window.scrollTo(0, 0); break;
     case 'actor': S.actor = v; if (S.mto === v) S.mto = ''; if (S.chatWith === v) S.chatWith = 'all'; break;
     case 'chat': S.goBack = S.view; if (S.view === 'kid' && S.kid) S.actor = S.kid; S.view = 'chat'; S.chatWith = v || S.chatWith || 'all'; if (S.chatWith === actorId()) S.chatWith = 'all'; window.scrollTo(0, 0); break;
     case 'chatw': S.chatWith = v || 'all'; { const kk = kids().find(x => x.id === actorId()), wk = kids().find(x => x.id === v); if (kk && kk.pics) say(v === 'all' ? 'Toute la famille' : (wk ? wk.name : '')); } break;
+    case 'recstart': if (!actorId()){ S.note = 'Touche d’abord ton visage.'; break; } recStart(); return;
+    case 'recstop': recStop(false); return;
+    case 'reccancel': recStop(true); return;
+    case 'aplay': playAudio(id); return;
     case 'msend': { const inp = document.getElementById('chatin'); const t = v || (inp ? inp.value.trim() : ''); if (!t){ if (inp) inp.focus(); return; } if (!actorId()){ S.note = 'Touche d’abord ton visage.'; break; } msgSend(t); if (!v && inp) inp.value = ''; break; }
     case 'mood': { if (!db) return; const dt = today(), key = S.kid, o = {}; o[key] = v; const dd = Object.assign({}, S.moods[dt] || {}); dd[key] = v; S.moods = Object.assign({}, S.moods); S.moods[dt] = dd; write('moods/' + dt, () => db.doc('moods/' + dt).get().then(s0 => s0.exists ? db.doc('moods/' + dt).update(o) : db.doc('moods/' + dt).set(o))); S.moodEdit = false; const kk = kids().find(x => x.id === S.kid), m = MOODS.filter(x => x[0] === v)[0]; if (kk && kk.pics && m) say(m[2]); beep(SFX.claim); break; }
     case 'moodedit': S.moodEdit = true; break;
