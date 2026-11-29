@@ -818,7 +818,7 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
       get: function(){ return ready().then(function(){ return csnap(c); }); }
     };
   }
-  var db = {doc: docRef, collection: colRef};
+  var db = {doc: docRef, collection: colRef, fetchDoc: function(path){ return rpc('maison_get_one', {p_path: path}); }};
 
   if (!fam) setTimeout(function(){ askKey('Pour ouvrir l’appli de la maison, tape le code famille donné par les parents.'); }, 50);
   else { poll(); setInterval(function(){ if (!document.hidden) poll(); }, 3000); document.addEventListener('visibilitychange', function(){ if (!document.hidden) poll(); }); }
@@ -1708,11 +1708,12 @@ function vChat(){
   let h = top('Messages', 'Écris à toute la famille ou à quelqu’un', '<div class="toprow" style="margin-bottom:10px"><button class="back" data-act="home">‹ Retour</button></div>');
   h += '<section class="band"><div class="wrap">' + pickActor();
   if (!me){ h += '<p class="muted">Touche ton visage pour lire et écrire tes messages.</p></div></section>' + foot(); return h; }
-  msgSeen(me, w); cleanAudios();
+  msgSeen(me, w);
   const conv = [['all', '👨‍👩‍👧‍👦', 'Toute la famille', null]].concat(kids().filter(k => k.id !== me).map(k => [k.id, '', k.name, k]));
   h += '<div class="chat"><aside class="clist">' + conv.map(c => { const n = msgUnread(me, c[0]), th = msgThread(me, c[0]), last = th[th.length - 1];
     return '<button class="cconv' + (w === c[0] ? ' on' : '') + '" data-act="chatw" data-v="' + c[0] + '"' + (c[3] ? ' style="--k:' + col(c[3].color) + '"' : '') + '>' + (c[3] ? avatar(c[3]) : '<span class="cfam">' + c[1] + '</span>') + '<span class="cct"><b>' + esc(c[2]) + '</b><small>' + (last ? esc((last.from === me ? 'Toi : ' : '') + last.text).slice(0, 34) : 'Pas encore de message') + '</small></span>' + (n ? '<span class="cun">' + n + '</span>' : '') + '</button>'; }).join('') + '</aside>';
   const th = msgThread(me, w).slice(-60), wk = kids().find(x => x.id === w);
+  th.forEach(m => { if (m.audio) audLoad(m.audio); });
   h += '<div class="cthread"><div class="cth"><b>' + (w === 'all' ? '👨‍👩‍👧‍👦 Toute la famille' : esc(wk ? wk.name : '')) + '</b></div><div class="cmsgs" id="cmsgs">';
   if (!th.length) h += '<p class="muted" style="text-align:center;margin:30px 0">Aucun message. Envoie le premier !</p>';
   let lastDay = '';
@@ -1732,7 +1733,7 @@ function recMime(){ const L = ['audio/mp4;codecs=mp4a.40.2', 'audio/mp4', 'audio
 function recStart(){
   if (REC || !recOk()) return;
   navigator.mediaDevices.getUserMedia({audio: true}).then(stream => {
-    const mt = recMime(), opt = {audioBitsPerSecond: 32000}; if (mt) opt.mimeType = mt;
+    const mt = recMime(), opt = {audioBitsPerSecond: 24000}; if (mt) opt.mimeType = mt;
     let mr; try { mr = new MediaRecorder(stream, opt); } catch(e){ mr = new MediaRecorder(stream); }
     const chunks = [];
     REC = {mr: mr, stream: stream, chunks: chunks, t0: Date.now(), cancel: false, to: S.chatWith || 'all', from: actorId()};
@@ -1759,11 +1760,24 @@ function recStart(){
   }).catch(() => { S.note = 'Micro refusé : autorise le micro dans les réglages du navigateur.'; render(); });
 }
 function recStop(cancel){ if (!REC) return; REC.cancel = !!cancel; try { REC.mr.stop(); } catch(e){ REC = null; render(); } }
-let PLAY = null;
+let PLAY = null; const AUD = {}, AUDP = {};
+function audLoad(aid){
+  if (AUD[aid] || AUDP[aid] || !db) return AUDP[aid];
+  const pr = db.fetchDoc ? db.fetchDoc('audios/' + aid) : db.doc('audios/' + aid).get().then(sn => sn && sn.exists ? sn.data() : null);
+  AUDP[aid] = pr.then(d => { AUD[aid] = (d && d.d) ? d.d : 'gone'; delete AUDP[aid]; return AUD[aid]; }, () => { delete AUDP[aid]; return null; });
+  return AUDP[aid];
+}
 function playAudio(aid){
   try { if (PLAY){ PLAY.pause(); PLAY = null; } } catch(e){}
-  db.doc('audios/' + aid).get().then(sn => {
-    const d = sn && sn.exists ? sn.data() : null;
+  const go = src => { if (!src || src === 'gone'){ S.note = 'Ce message vocal a expiré.'; render(); return; }
+    try { PLAY = new Audio(src); const p = PLAY.play(); if (p && p.catch) p.catch(() => { S.note = 'Touche encore la bulle pour écouter.'; render(); }); } catch(e){ S.note = 'Impossible de lire ce message sur cet appareil.'; render(); } };
+  if (AUD[aid]) return go(AUD[aid]);
+  const pr = audLoad(aid); if (pr) pr.then(go);
+}
+function playAudioOld(aid){
+  try { if (PLAY){ PLAY.pause(); PLAY = null; } } catch(e){}
+  const pr = db.fetchDoc ? db.fetchDoc('audios/' + aid) : db.doc('audios/' + aid).get().then(sn => sn && sn.exists ? sn.data() : null);
+  pr.then(d => {
     if (!d || !d.d){ S.note = 'Ce message vocal a expiré.'; render(); return; }
     try { PLAY = new Audio(d.d); const p = PLAY.play(); if (p && p.catch) p.catch(() => { S.note = 'Impossible de lire ce message sur cet appareil.'; render(); }); } catch(e){ S.note = 'Impossible de lire ce message sur cet appareil.'; render(); }
   });
