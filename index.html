@@ -711,6 +711,10 @@ function avatar(k, look){
   const mouth = r < 0.2 ? '<path d="M15 34q2.25-3 4.5 0t4.5 0 4.5 0 4.5 0" ' + w + '/>' : '<path d="M15 32Q24 ' + (32 + m).toFixed(1) + ' 33 32" ' + w + '/>';
   const cheeks = r >= 1 ? '<circle cx="11" cy="29" r="3.5" fill="#fff" opacity=".35"/><circle cx="37" cy="29" r="3.5" fill="#fff" opacity=".35"/>' : '';
   const nb = ptsDay(today(), k.id), label = nb + ' étoile' + (nb > 1 ? 's' : '') + ' aujourd’hui';
+  if (!nb && new Date().getHours() < 12){
+    const z = '<path d="M14 21q4 3 8 0M26 21q4 3 8 0" ' + w + '/><ellipse cx="24" cy="33" rx="3" ry="2.4" fill="#fff"/><text x="36" y="4" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#7a80a8">z</text><text x="43" y="-4" font-family="Fredoka,sans-serif" font-weight="700" font-size="9" fill="#7a80a8">z</text>';
+    return '<svg class="av face" viewBox="-7 -13 62 74" role="img" aria-label="' + esc(k.name) + ', encore endormi"><circle cx="24" cy="24" r="22.5" fill="' + c + '" stroke="#fff" stroke-width="1.5"/>' + z + over('neck') + over('eyes') + over('head') + '</svg>';
+  }
   return '<svg class="av face" viewBox="-7 -13 62 74" role="img" aria-label="' + esc(k.name) + ', ' + label + '"><circle cx="24" cy="24" r="22.5" fill="' + c + '" stroke="#fff" stroke-width="1.5"/>' + brows + eyes + cheeks + mouth + over('neck') + over('eyes') + over('head') + '</svg>';
 }
 
