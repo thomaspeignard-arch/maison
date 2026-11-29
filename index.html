@@ -1801,12 +1801,31 @@ function photoSend(file){
   }; img.onerror = () => { S.note = 'Cette photo ne peut pas être lue.'; render(); }; img.src = fr.result; };
   fr.readAsDataURL(file);
 }
+let AEL = null; const AURL = {};
+function aEl(){ if (!AEL){ AEL = document.createElement('audio'); AEL.setAttribute('playsinline', ''); AEL.setAttribute('webkit-playsinline', ''); AEL.preload = 'auto'; AEL.style.display = 'none'; document.body.appendChild(AEL); } return AEL; }
+function silentUrl(){
+  if (AURL._s) return AURL._s;
+  const n = 800, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  AURL._s = URL.createObjectURL(new Blob([b], {type: 'audio/wav'})); return AURL._s;
+}
+function audUrl(aid){
+  if (AURL[aid]) return AURL[aid];
+  const d = AUD[aid]; if (!d || d === 'gone') return null;
+  try { const c = d.indexOf(','), head = d.slice(5, c), mime = head.split(';')[0].trim() || 'audio/mp4', bin = atob(d.slice(c + 1)), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    AURL[aid] = URL.createObjectURL(new Blob([u], {type: mime})); } catch(e){ AURL[aid] = d; }
+  return AURL[aid];
+}
 function playAudio(aid){
-  try { if (PLAY){ PLAY.pause(); PLAY = null; } } catch(e){}
-  const go = src => { if (!src || src === 'gone'){ S.note = 'Ce message vocal a expiré.'; render(); return; }
-    try { PLAY = new Audio(src); const p = PLAY.play(); if (p && p.catch) p.catch(() => { S.note = 'Touche encore la bulle pour écouter.'; render(); }); } catch(e){ S.note = 'Impossible de lire ce message sur cet appareil.'; render(); } };
-  if (AUD[aid]) return go(AUD[aid]);
-  const pr = audLoad(aid); if (pr) pr.then(go);
+  const el = aEl();
+  const go = () => { const u = audUrl(aid); if (!u){ S.note = 'Ce message vocal a expiré.'; render(); return; }
+    try { el.src = u; el.load(); const p = el.play(); if (p && p.catch) p.catch(err => { S.note = 'Touche encore la bulle pour écouter' + (err && err.name ? ' (' + err.name + ')' : '') + '.'; render(); }); } catch(e){ S.note = 'Impossible de lire ce message sur cet appareil.'; render(); } };
+  try { el.pause(); } catch(e){}
+  if (AUD[aid]) return go();
+  try { el.src = silentUrl(); const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch(e){}
+  S.note = 'Chargement du message vocal…'; render();
+  const pr = audLoad(aid); if (pr) pr.then(() => { S.note = ''; go(); render(); }); else if (AUD[aid]) go();
 }
 function playAudioOld(aid){
   try { if (PLAY){ PLAY.pause(); PLAY = null; } } catch(e){}
@@ -2427,6 +2446,7 @@ if (window.claude && window.claude.use) window.claude.use('tts').then(t => { tts
   db.collection('menus').onSnapshot(s => { const o = {}; s.docs.forEach(d => { o[d.id] = d.data(); }); S.menus = o; render(true); }, () => {});
   db.collection('courses').onSnapshot(s => { S.courses = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.text); render(true); }, () => {});
   db.collection('msgs').onSnapshot(s => { const before = S.msgsIds; const L = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.text && x.from && x.to); S.msgs = L; S.msgsIds = {}; L.forEach(m => S.msgsIds[m.id] = 1);
+    { const me2 = actorId() || S.kid; if (me2) L.forEach(m => { if (m.audio && (m.to === me2 || m.to === 'all' || m.from === me2)) audLoad(m.audio); }); }
     if (before){ const who = actorId() || S.kid; const fresh = L.filter(m => !before[m.id] && m.from !== who && who && (m.to === who || m.to === 'all')); if (fresh.length){ try { beep(SFX.claim); } catch(e){} const kk = kids().find(x => x.id === who); if (kk && kk.pics && S.view !== 'chat') say('Tu as un nouveau message !'); } }
     render(true); }, () => {});
   db.collection('mercis').onSnapshot(s => { S.mercis = s.docs.map(d => Object.assign({id: d.id}, d.data())).filter(x => x.text && x.to); render(true); }, () => {});
