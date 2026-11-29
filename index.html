@@ -178,7 +178,8 @@ button.goal{width:100%;text-align:left;color:inherit;font:inherit}
 .claim.mine{background:var(--bg);color:var(--muted);border:2px solid var(--line)}
 .task.big .claim{margin-left:0;width:100%;justify-content:center;min-height:56px;font-size:18px}
 @media(max-width:600px){.claim{margin-left:0}}
-.clist{display:flex;flex-direction:column;gap:10px}
+.famlist{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;overflow:visible!important;gap:10px;width:100%}
+.famlist>.ctask{width:100%;box-sizing:border-box;-webkit-box-sizing:border-box}
 .ctask{display:flex;align-items:center;gap:14px;background:var(--paper);border-radius:20px;padding:12px 14px;flex-wrap:wrap;border:3px solid transparent}
 .ctask.open{border-color:var(--sun)}
 .ctask .ti{width:42px;height:42px;color:var(--ink)}
@@ -1259,7 +1260,7 @@ function top(title, sub, extra, k){
 }
 function foot(){
   const st = {loading:'Connexion…', ok:'Synchronisé en direct', slow:'Connexion lente : les données peuvent ne pas être à jour', off:'Code famille manquant : ouvre le lien famille', err:'Connexion perdue, recharge la page'}[S.status];
-  return '<div class="foot"><span>' + esc(st) + '</span><button class="lnk" data-act="parent">Espace parents</button></div>';
+  return '<div class="foot"><span>' + esc(st) + ' · v41</span><button class="lnk" data-act="parent">Espace parents</button></div>';
 }
 
 function vHome(){
@@ -1281,7 +1282,7 @@ function vHome(){
     const sh = sharedToday();
     if (sh.length){
       const open = sh.filter(t => !tDone(dt, t) && !claimers(dt, t.id).length).length;
-      h += '<h2 class="ask" style="margin-top:30px">Tâches de la famille · ' + (slotNow() === 'midi' ? 'ce midi' : 'ce soir') + (open ? ' <span class="badge">' + open + ' à prendre</span>' : '') + '</h2><p class="muted" style="margin:-8px 0 12px">Touche les visages de ceux qui s’en occupent (on peut être plusieurs).</p><div class="clist">' + sh.map(t => {
+      h += '<h2 class="ask" style="margin-top:30px">Tâches de la famille · ' + (slotNow() === 'midi' ? 'ce midi' : 'ce soir') + (open ? ' <span class="badge">' + open + ' à prendre</span>' : '') + '</h2><p class="muted" style="margin:-8px 0 12px">Touche les visages de ceux qui s’en occupent (on peut être plusieurs).</p><div class="famlist">' + sh.map(t => {
         const rs = t.rep ? repsOf(dt, t.id) : [], by = t.rep ? (t.max1 && rs.length ? doers(dt, t) : []) : doers(dt, t), cl = claimers(dt, t.id);
         const ppl = whoOf(t).map(id => kids().find(k => k.id === id)).filter(Boolean);
         const stat = by.length ? 'Fait par ' + names(by) + (t.max1 && rs.length ? ' à ' + hm(rs[0].at) : '') : (rs.length ? rs.map(r => hm(r.at) + ' ' + kname(r.kid)).join(' · ') + (cl.length ? ' · ensuite : ' + names(cl) : '') : cl.length ? names(cl) + (cl.length > 1 ? ' s’en occupent' : ' s’en occupe') : (t.rep ? 'Pas encore fait aujourd’hui' : 'Personne pour l’instant'));
