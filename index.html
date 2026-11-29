@@ -545,6 +545,14 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .kn{font-size:clamp(14px,2.6vw,22px)}
 .hn{min-height:52px;font-size:13px}
 .hemo{font-size:20px}
+.top.hm .wrap{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
+.top .ttl{flex:0 0 auto}
+.top .hnav{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;justify-content:flex-start;-webkit-overflow-scrolling:touch}
+.top .hn{flex-direction:row;min-height:38px;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.92);font-size:13px;gap:6px;box-shadow:0 2px 0 rgba(0,0,0,.08);color:#22264a;flex:0 0 auto;white-space:nowrap}
+.top .hn .hemo{font-size:17px}
+.top.hm{padding-top:12px}
+.top.hm{padding-bottom:12px}
+@media(max-width:820px){.top.hm .wrap{padding-right:16px}.top .hn{padding:4px 9px;font-size:12px;gap:4px}.top .hn .hemo{font-size:15px}}
 .hq{font-weight:800;color:var(--k,#ff5a4e);line-height:1}
 .spec{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 14px;margin:14px 0 0}
 .spec .rsay{flex:1 1 260px}
@@ -1112,7 +1120,7 @@ function vHome(){
   }).join('') + '</div>';
     loadMeteo();
     const ntodo = S.courses.filter(c => !c.done).length;
-    h += '<div class="hnav"><button class="hn" data-act="journal"><span class="hemo hq">?</span><span>Qui a fait quoi ?</span></button><button class="hn" data-act="go" data-v="menu"><span class="hemo">🍽️</span><span>Menu</span></button><button class="hn" data-act="go" data-v="courses"><span class="hemo">🛒</span><span>Courses' + (ntodo ? ' · ' + ntodo : '') + '</span></button><button class="hn" data-act="go" data-v="mercis"><span class="hemo">💌</span><span>Mercis</span></button><button class="hn" data-act="go" data-v="planning"><span class="hemo">📅</span><span>Planning</span></button></div>';
+    { const nav = '<div class="hnav"><button class="hn" data-act="journal"><span class="hemo hq">?</span><span>Qui a fait quoi ?</span></button><button class="hn" data-act="go" data-v="menu"><span class="hemo">🍽️</span><span>Menu</span></button><button class="hn" data-act="go" data-v="courses"><span class="hemo">🛒</span><span>Courses' + (ntodo ? ' · ' + ntodo : '') + '</span></button><button class="hn" data-act="go" data-v="mercis"><span class="hemo">💌</span><span>Mercis</span></button><button class="hn" data-act="go" data-v="planning"><span class="hemo">📅</span><span>Planning</span></button></div>'; const hi = h.indexOf('</div></header>'); if (hi >= 0) h = h.slice(0, hi).replace('<header class="top"', '<header class="top hm"').replace('<h1>', '<div class="ttl"><h1>') + '</div>' + nav + h.slice(hi); else h += nav; }
     h += specialBox();
     { const tdy = eventsOn(dt), tmw = eventsOn(addDays(dt, 1)), wk = mondayOf(dt), pl = (S.menus[wk] && S.menus[wk].slots) || {}, now0 = new Date().getHours() < 14 && lunchDay(dt) ? 'midi' : 'soir', meal = pl[dt + '_' + now0];
       h += '<div class="hinfo">' + (meal ? '<button class="meteo" data-act="go" data-v="menu"><span class="memo">🍽️</span><span class="mtxt"><b>Ce ' + now0 + ' : ' + esc(meal.title) + '</b><small>Voir le menu de la semaine</small></span></button>' : '') + '</div>';
