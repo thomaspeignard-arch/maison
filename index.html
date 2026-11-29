@@ -408,6 +408,9 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .scard.on{border-color:var(--k)}
 .scard .av{width:80px;height:80px}
 .scard b{font:600 16px Fredoka,sans-serif}
+.infob .av{width:110px;height:110px}
+.infob .miss{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:6px 0 14px}
+.infob .miss .tps{width:22px;height:22px}
 @media(max-width:600px){.task{gap:12px;padding:14px}.task .ti{width:38px;height:38px}.cb{width:46px;height:46px}.kid .st{width:15px;height:15px}}
 </style>
 </head>
@@ -1246,6 +1249,7 @@ function render(fromData){
     h += '<button class="wfab' + (mx >= 3 ? ' w3' : mx ? ' w1' : '') + '" data-act="wopen" aria-label="Avertissements">' + ic('warn') + (all.length ? '<span>' + all.length + '</span>' : '') + '</button>';
   }
   if (S.warnOpen) h += vWarnPop();
+  if (S.info){ const kk = kids().find(x => x.id === S.shopKid), it = accOf(S.info.acc); h += '<div class="pin" role="dialog" aria-label="Information"><div class="pinbox infob">' + (kk && it ? avatar(kk, Object.assign({}, lookOf(kk.id), (function(){ const o = {}; o[it.slot] = it.id; return o; })())) : '') + '<h2>' + esc(S.info.title) + '</h2><p>' + esc(S.info.text) + '</p><div class="miss">' + tpStarsN(Math.min(S.info.miss || 0, 40)).replace(/tps on/g, 'tps') + '</div><button class="btn" data-act="infox">D’accord</button></div></div>'; }
   if (S.zoom && S.hwpics[S.zoom] && /^data:image\/(jpeg|png|webp);base64,/.test(S.hwpics[S.zoom].img || '')) h += '<div class="pin" data-act="hwzoomx"><img class="zoomimg" src="' + S.hwpics[S.zoom].img + '" alt="Capture des devoirs"></div>';
   if (S.ask) h += '<div class="pin" role="dialog" aria-label="Confirmation"><div class="pinbox"><h2>' + esc(S.ask.title || 'Sûr de modifier ?') + '</h2><p>' + esc(S.ask.text) + '</p><div class="row" style="justify-content:center"><button class="btn' + (S.ask.title ? '' : ' danger') + '" data-act="askyes">' + esc(S.ask.yes || 'Oui, modifier') + '</button><button class="btn" data-act="askno">Non</button></div></div></div>';
   if (S.pinOpen) h += vPin();
@@ -1299,6 +1303,7 @@ function act(a, v, id){
     case 'wsel': S.wsel = v; break;
     case 'wopen': S.warnOpen = true; { const kk = kids().find(x => x.id === S.kid); if (S.view === 'kid' && kk && kk.pics){ const n = warnsOf(today()).filter(w => w.kid === kk.id).length; say(n ? n + ' avertissement' + (n > 1 ? 's' : '') + ' aujourd’hui.' + (n >= 3 ? ' C’est la sanction.' : ' Attention, à 3 c’est la sanction.') : 'Aucun avertissement aujourd’hui. Bravo !'); } } break;
     case 'wclose': S.warnOpen = false; break;
+    case 'infox': S.info = null; break;
     case 'showdone': S.showDone = !S.showDone; break;
     case 'froutine': e.routine = v || ''; break;
     case 'fschool': e.school = v === '1'; break;
@@ -1313,7 +1318,7 @@ function act(a, v, id){
     case 'buy': {
       if (!db) return; const a = accOf(id), kid = S.shopKid, kk = kids().find(x => x.id === kid); if (!a || !kk || owns(kid, a.id)) break;
       const bal = balance(kid);
-      if (bal < a.cost){ S.note = 'Il te manque ' + (a.cost - bal) + ' étoile' + (a.cost - bal > 1 ? 's' : '') + ' pour ' + a.name + '.'; if (kk.pics) say(S.note); break; }
+      if (bal < a.cost){ const miss = a.cost - Math.max(0, bal); S.info = {acc: a.id, title: 'Pas encore assez d’étoiles', text: 'Il te manque ' + miss + ' étoile' + (miss > 1 ? 's' : '') + ' pour ' + a.name + '. ' + (miss <= 5 ? 'Tu y es presque !' : 'Continue tes tâches pour la gagner !'), miss: miss}; if (kk.pics) say('Il te manque ' + miss + ' étoiles pour ' + a.name + '. ' + (miss <= 5 ? 'Tu y es presque !' : 'Continue tes tâches !')); break; }
       if (!S.sure){ S.ask = {a: 'buy', id: id, title: 'Acheter ?', yes: 'Oui, j’achète', text: a.name + ' pour ' + a.cost + ' étoiles. Il te restera ' + (bal - a.cost) + ' étoiles.'}; if (kk.pics) say('Acheter ' + a.name + ' pour ' + a.cost + ' étoiles ?'); break; }
       const bid = gid(), val = {kid: kid, item: a.id, cost: a.cost, at: Date.now()}; S.buys = (S.buys || []).concat([Object.assign({id: bid}, val)]);
       write('buys/' + bid, () => db.doc('buys/' + bid).set(val));
