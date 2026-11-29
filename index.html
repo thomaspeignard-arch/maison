@@ -608,6 +608,18 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .gendemo{font-size:56px}
 .gendbox h2{margin:4px 0}
 .gendbox p{font-size:18px;font-weight:700;margin:6px 0 14px}
+.wxpop{max-width:760px;width:100%}
+.wxrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+.wxd{display:flex;flex-direction:column;align-items:center;gap:3px;background:var(--paper);border:2px solid transparent;border-radius:18px;padding:10px 4px;font:inherit;color:inherit;text-align:center}
+.wxd.now{border-color:var(--k,#2d7ff9)}
+.wxd>b{font-size:14px}
+.wxde{font-size:38px;line-height:1.1}
+.wxdt b{font-size:20px}
+.wxdt small{color:var(--muted);font-weight:700}
+.wxdx{font-size:11.5px;color:var(--muted);font-weight:700;min-height:28px;line-height:1.2}
+.wxdp{font-size:12px;font-weight:800;color:#2d7ff9;min-height:15px}
+.wxdw{font-size:18px;letter-spacing:2px}
+@media(max-width:560px){.wxrow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .hq{font-weight:800;color:var(--k,#ff5a4e);line-height:1}
 .spec{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 14px;margin:14px 0 0}
 .spec .rsay{flex:1 1 260px}
@@ -1157,7 +1169,7 @@ function wxBadge(){
   loadMeteo(); const m = S.meteo && S.meteo.d; if (!m || !m.time) return '';
   const tm = new Date().getHours() >= 15, d = tm ? addDays(today(), 1) : today(), i = m.time.indexOf(d); if (i < 0) return '';
   const w = wxIcon(m.weathercode[i]), mn = Math.round(m.temperature_2m_min[i]), mx = Math.round(m.temperature_2m_max[i]);
-  return '<button class="wx" data-act="say" data-v="' + esc((tm ? 'Demain' : 'Aujourd’hui') + ' : ' + w[1] + ', de ' + mn + ' à ' + mx + ' degrés.') + '"><span class="wxi">' + w[0] + '</span><span>' + (tm ? '<small>Demain</small>' : '') + mn + '° / ' + mx + '°</span></button>';
+  return '<button class="wx" data-act="wxopen" data-v="' + esc((tm ? 'Demain' : 'Aujourd’hui') + ' : ' + w[1] + ', de ' + mn + ' à ' + mx + ' degrés.') + '"><span class="wxi">' + w[0] + '</span><span>' + (tm ? '<small>Demain</small>' : '') + mn + '° / ' + mx + '°</span></button>';
 }
 function top(title, sub, extra, k){
   return '<header class="top"' + (k ? ' style="--k:' + col(k.color) + '"' : '') + '><div class="wrap">' + (extra || '') + '<h1>' + esc(title) + '</h1>' + (sub ? '<p>' + esc(sub) + '</p>' : '') + '</div></header>';
@@ -1580,7 +1592,7 @@ const WMO = c => c === 0 ? ['☀️','Grand soleil'] : c <= 2 ? ['🌤️','Un p
 function loadMeteo(){
   if (S.meteo && Date.now() - S.meteo.at < 3600000) return;
   S.meteo = S.meteo || {at: Date.now()}; S.meteo.at = Date.now();
-  try { fetch('https://api.open-meteo.com/v1/forecast?latitude=48.69&longitude=6.18&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FParis&forecast_days=3').then(r => r.json()).then(j => { if (j && j.daily){ S.meteo = {at: Date.now(), d: j.daily}; render(true); } }).catch(() => {}); } catch(e){}
+  try { fetch('https://api.open-meteo.com/v1/forecast?latitude=48.69&longitude=6.18&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FParis&forecast_days=6').then(r => r.json()).then(j => { if (j && j.daily){ S.meteo = {at: Date.now(), d: j.daily}; render(true); } }).catch(() => {}); } catch(e){}
 }
 function meteoFor(d){
   const m = S.meteo && S.meteo.d; if (!m || !m.time) return null; const i = m.time.indexOf(d); if (i < 0) return null;
@@ -1588,6 +1600,17 @@ function meteoFor(d){
   const wear = []; if (mx < 8) wear.push(['🧥','manteau'], ['🧣','écharpe'], ['🧤','gants']); else if (mx < 14) wear.push(['🧥','manteau']); else if (mx < 20) wear.push(['👕','pull']); else wear.push(['👕','t-shirt']);
   if (mx < 4) wear.push(['🧢','bonnet']); if (pr >= 50 || /Pluie|Averses|Bruine|Orage/.test(w[1])) wear.push(['☂️','parapluie'], ['🥾','bottes']); if (/Neige/.test(w[1])) wear.push(['🥾','bottes de neige']);
   return {mx: mx, mn: mn, pr: pr, emo: w[0], txt: w[1], wear: wear};
+}
+function vWxPop(){
+  const JR = ['Dim.','Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.'], JL = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  let cells = '';
+  for (let i = 0; i < 5; i++){
+    const d = addDays(today(), i), m = meteoFor(d); if (!m) continue;
+    const dj = new Date(d + 'T12:00:00').getDay(), name = i === 0 ? 'Aujourd’hui' : i === 1 ? 'Demain' : JR[dj] + ' ' + (+d.slice(8));
+    const sayTxt = (i === 0 ? 'Aujourd’hui' : i === 1 ? 'Demain' : JL[dj]) + ' : ' + m.txt + ', entre ' + m.mn + ' et ' + m.mx + ' degrés.' + (m.pr >= 30 ? ' Pluie ' + m.pr + ' pour cent.' : '');
+    cells += '<button class="wxd' + (i === 0 ? ' now' : '') + '" data-act="say" data-v="' + esc(sayTxt) + '"><b>' + esc(name) + '</b><span class="wxde">' + m.emo + '</span><span class="wxdt"><b>' + m.mx + '°</b> <small>' + m.mn + '°</small></span><small class="wxdx">' + esc(m.txt) + '</small>' + (m.pr >= 30 ? '<small class="wxdp">💧 ' + m.pr + ' %</small>' : '<small class="wxdp"> </small>') + '<span class="wxdw">' + m.wear.slice().sort((p, q) => (q[0] === '☂️') - (p[0] === '☂️')).slice(0, 3).map(x => x[0]).join('') + '</span></button>';
+  }
+  return '<div class="pin" role="dialog" aria-label="Météo"><div class="pinbox wxpop"><h2>🌤️ Météo à Nancy</h2><div class="wxrow">' + (cells || '<p class="muted">Météo indisponible pour l’instant.</p>') + '</div><button class="btn" data-act="wxclose">Fermer</button></div></div>';
 }
 function meteoCard(d, title){
   const m = meteoFor(d); if (!m) return '';
@@ -1753,6 +1776,7 @@ function render(fromData){
     h += '<button class="wfab' + (mx >= 3 ? ' w3' : mx ? ' w1' : '') + '" data-act="wopen" aria-label="Avertissements">' + ic('warn') + (all.length ? '<span>' + all.length + '</span>' : '') + '</button>';
   }
   if (S.warnOpen) h += vWarnPop();
+  if (S.wxOpen) h += vWxPop();
   if (S.info){ const kk = kids().find(x => x.id === S.shopKid), it = accOf(S.info.acc); h += '<div class="pin" role="dialog" aria-label="Information"><div class="pinbox infob">' + (kk && it ? avatar(kk, Object.assign({}, lookOf(kk.id), (function(){ const o = {}; o[it.slot] = it.id; return o; })())) : '') + '<h2>' + esc(S.info.title) + '</h2><p>' + esc(S.info.text) + '</p><div class="miss">' + tpStarsN(Math.min(S.info.miss || 0, 40)).replace(/tps on/g, 'tps') + '</div><button class="btn" data-act="infox">D’accord</button></div></div>'; }
   if (S.zoom && S.hwpics[S.zoom] && /^data:image\/(jpeg|png|webp);base64,/.test(S.hwpics[S.zoom].img || '')) h += '<div class="pin" data-act="hwzoomx"><img class="zoomimg" src="' + S.hwpics[S.zoom].img + '" alt="Capture des devoirs"></div>';
   if (S.ask) h += '<div class="pin" role="dialog" aria-label="Confirmation"><div class="pinbox"><h2>' + esc(S.ask.title || 'Sûr de modifier ?') + '</h2><p>' + esc(S.ask.text) + '</p><div class="row" style="justify-content:center"><button class="btn' + (S.ask.title ? '' : ' danger') + '" data-act="askyes">' + esc(S.ask.yes || 'Oui, modifier') + '</button>' + (S.ask.a === 'askno' ? '' : '<button class="btn" data-act="askno">Non</button>') + '</div></div></div>';
@@ -1810,6 +1834,8 @@ function act(a, v, id){
     case 'wsel': S.wsel = v; break;
     case 'wopen': S.warnOpen = true; { const kk = kids().find(x => x.id === S.kid); if (S.view === 'kid' && kk && kk.pics){ const n = warnsOf(today()).filter(w => w.kid === kk.id).length; say(n ? n + ' avertissement' + (n > 1 ? 's' : '') + ' aujourd’hui.' + (n >= 3 ? ' C’est la sanction.' : ' Attention, à 3 c’est la sanction.') : 'Aucun avertissement aujourd’hui. Bravo !'); } } break;
     case 'wclose': S.warnOpen = false; break;
+    case 'wxopen': S.wxOpen = true; { const kk = kids().find(x => x.id === S.kid); if (S.view === 'kid' && kk && kk.pics && v) say(v); } break;
+    case 'wxclose': S.wxOpen = false; break;
     case 'infox': S.info = null; break;
     case 'showdone': S.showDone = !S.showDone; break;
     case 'showbadges': S.showBadges = !S.showBadges; break;
