@@ -658,7 +658,7 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
   .week .day{min-width:0}
 }
 .chat{display:grid;grid-template-columns:260px 1fr;gap:14px;align-items:start;margin-top:8px}
-.clist{display:flex;flex-direction:column;gap:6px}
+.cconvs{display:flex;flex-direction:column;gap:6px}
 .cconv{display:flex;align-items:center;gap:10px;background:var(--paper);border:2px solid transparent;border-radius:16px;padding:8px 10px;font:inherit;color:inherit;text-align:left;position:relative}
 .cconv.on{border-color:var(--k,#2d7ff9);background:#fff}
 .cconv .av{width:40px;height:40px;flex:0 0 40px}
@@ -686,7 +686,7 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .cst{font-size:26px;background:#fff;border:0;border-radius:12px;width:44px;height:44px;line-height:1}
 .cphr{display:flex;flex-wrap:wrap;gap:6px}
 .cphr .chip{font-size:13px;padding:6px 10px}
-@media(max-width:720px){.chat{grid-template-columns:1fr}.clist{flex-direction:row;overflow-x:auto}.cconv{flex:0 0 auto}.cct small{display:none}}
+@media(max-width:720px){.chat{grid-template-columns:1fr}.cconvs{flex-direction:row;overflow-x:auto}.cconv{flex:0 0 auto}.cct small{display:none}}
 .sinfo{font-size:22px;font-weight:800;margin-bottom:14px}
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(80vw,56vh,460px)}
 .spad{aspect-ratio:1/1;min-height:100px;border:0;border-radius:28px;opacity:.55;box-shadow:0 6px 0 rgba(0,0,0,.2);transition:opacity .1s,transform .1s}
@@ -1738,7 +1738,7 @@ function vChat(){
   if (!me){ h += '<p class="muted">Touche ton visage pour lire et écrire tes messages.</p></div></section>' + foot(); return h; }
   msgSeen(me, w);
   const conv = [['all', '👨‍👩‍👧‍👦', 'Toute la famille', null]].concat(kids().filter(k => k.id !== me).map(k => [k.id, '', k.name, k]));
-  h += '<div class="chat"><aside class="clist">' + conv.map(c => { const n = msgUnread(me, c[0]), th = msgThread(me, c[0]), last = th[th.length - 1];
+  h += '<div class="chat"><aside class="cconvs">' + conv.map(c => { const n = msgUnread(me, c[0]), th = msgThread(me, c[0]), last = th[th.length - 1];
     return '<button class="cconv' + (w === c[0] ? ' on' : '') + '" data-act="chatw" data-v="' + c[0] + '"' + (c[3] ? ' style="--k:' + col(c[3].color) + '"' : '') + '>' + (c[3] ? avatar(c[3]) : '<span class="cfam">' + c[1] + '</span>') + '<span class="cct"><b>' + esc(c[2]) + '</b><small>' + (last ? esc((last.from === me ? 'Toi : ' : '') + last.text).slice(0, 34) : 'Pas encore de message') + '</small></span>' + (n ? '<span class="cun">' + n + '</span>' : '') + '</button>'; }).join('') + '</aside>';
   const th = msgThread(me, w).slice(-60), wk = kids().find(x => x.id === w);
   th.forEach(m => { if (m.audio) audLoad(m.audio); if (m.photo) medLoad(m.photo); });
