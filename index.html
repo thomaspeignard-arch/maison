@@ -571,6 +571,43 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .top.hm{padding-top:12px}
 .top.hm{padding-bottom:12px}
 @media(max-width:820px){.top.hm .wrap{padding-right:16px}.top .hn{padding:4px 9px;font-size:12px;gap:4px}.top .hn .hemo{font-size:15px}}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:18px}
+.gcard{background:var(--paper);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:8px;border:3px solid transparent}
+.gcard.on{border-color:var(--k)}
+.gcard .rsay{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;background:none;border:0;font:inherit;color:inherit;padding:0}
+.gemo{font-size:42px;line-height:1.1}
+.gcard small{color:var(--muted);font-weight:700;font-size:13px}
+.gbuy{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.gbuy .btn{font-size:13px;padding:6px 10px}
+.gplay{width:100%}
+.game{position:fixed;top:0;left:0;right:0;bottom:0;z-index:9999;background:linear-gradient(160deg,#fff6e0,#e6f0ff);display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ghead{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--k,#2d7ff9);color:#fff;font-weight:800}
+.gtitle{font-size:20px;flex:1}
+.gstat{display:flex;gap:12px;font-size:18px}
+.gx{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:20px;font-weight:800;color:#22264a}
+.gbody{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(96vw,560px)}
+.mcard{aspect-ratio:1/1;min-height:70px;border:0;border-radius:18px;background:var(--k,#2d7ff9);font-size:44px;box-shadow:0 4px 0 rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s}
+.mcard span{opacity:0;transition:opacity .15s}
+.mcard.up{background:#fff;transform:rotateY(180deg) scaleX(-1)}
+.mcard.up span{opacity:1}
+.mcard.ok{background:#d9f7e3}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(92vw,62vh,520px)}
+.hole{aspect-ratio:1/1;min-height:80px;border:0;border-radius:50%;background:radial-gradient(ellipse at 50% 70%,#5b3a1e 0 45%,#8b5a2b 46% 100%);position:relative;overflow:hidden;font-size:min(13vw,8vh,64px)}
+.hole span{position:absolute;left:0;right:0;bottom:-80%;transition:bottom .12s}
+.hole.up span{bottom:12%}
+.barea{position:absolute;top:0;left:0;right:0;bottom:0}
+.balloon{position:absolute;border:0;background:none;padding:0;line-height:1}
+.bwrap{display:flex;justify-content:center}
+.bcv{border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.bpad{display:flex;gap:10px;margin-top:10px}
+.bpad button{width:72px;height:72px;border-radius:20px;border:0;background:var(--k,#2d7ff9);color:#fff;font-size:30px;font-weight:800;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.bpad button:active{transform:translateY(3px);box-shadow:none}
+.gend{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(20,24,60,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.gendbox{background:#fff;border-radius:26px;padding:22px;text-align:center;max-width:420px;width:100%}
+.gendemo{font-size:56px}
+.gendbox h2{margin:4px 0}
+.gendbox p{font-size:18px;font-weight:700;margin:6px 0 14px}
 .hq{font-weight:800;color:var(--k,#ff5a4e);line-height:1}
 .spec{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 14px;margin:14px 0 0}
 .spec .rsay{flex:1 1 260px}
@@ -1164,7 +1201,7 @@ function vKid(){
   const k = kids().find(x => x.id === S.kid);
   if (!k){ S.view = 'home'; return vHome(); }
   const dt = today(), all = tasksFor(k.id, dt), ts = req(all), n = ts.filter(t => tDone(dt, t, k.id)).length, wd = weekDates(), ws = weekState(k);
-  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb" data-act="shop"><span class="hemo" style="font-size:18px">🛍️</span> Boutique · ' + Math.max(0, balance(k.id)) + '</button></div>'
+  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + (allCredits(k.id) ? '<button class="back shopb" data-act="shop">🎮 Jouer · ' + allCredits(k.id) + '</button>' : '') + '<button class="back shopb" data-act="shop"><span class="hemo" style="font-size:18px">🛍️</span> Boutique · ' + Math.max(0, balance(k.id)) + '</button></div>'
     + '<div class="score">' + starsRow(weekPts(k.id), 'hdr') + '<span>' + weekPts(k.id) + ' points cette semaine · ' + totalPts(k.id) + ' en tout</span></div>'
     + (k.pics ? '<div class="stars" aria-label="' + n + ' sur ' + ts.length + '">' + ts.map(t => ic('etoile', tDone(dt, t, k.id) ? 'on' : '')).join('') + '</div>' : '')
     + '<div class="week">' + wd.map((d, i) => '<button class="day' + (d === dt ? ' now' : '') + (d > dt ? ' fut' : '') + (ws.marks[i] ? ' ' + ws.marks[i] : '') + (d === (S.kday || dt) ? ' sel' : '') + '"' + (d > dt ? ' disabled' : '') + ' data-act="kday" data-v="' + d + '" aria-label="' + esc(dayLabel(d)) + '"><b>' + DOW[i].l + '</b><span>' + (d > dt ? '' : ptsDay(d, k.id)) + '</span></button>').join('') + '</div></div></header>';
@@ -1303,6 +1340,179 @@ function specialBox(){
   return '<div class="spec' + (ok ? ' win' : '') + '"><button class="rsay" data-act="say" data-v="' + esc('Récompense de la famille : ' + sp.title + '. ' + (ok ? 'Débloquée, bravo à tous !' : 'Chacun doit gagner ' + need + ' étoiles cette semaine.')) + '"><h3>' + ic('coeur') + ' Récompense de la famille</h3><b>' + esc(sp.title) + '</b><p>' + (ok ? 'Débloquée ! Tout le monde a participé.' : 'Il faut que chacun gagne au moins ' + need + ' étoiles cette semaine.') + '</p></button><div class="specppl">'
     + ppl.map(p => { const w = weekPts(p.id); return '<div class="sp' + (w >= need ? ' ok' : '') + '">' + avatar(p) + '<small>' + esc(p.name) + '</small><b>' + Math.min(w, need) + ' / ' + need + '</b></div>'; }).join('') + '</div></div>';
 }
+
+const GAMES = [
+  {id:'memory', name:'Memory', emo:'🃏', cost:2, desc:'Retrouve toutes les paires'},
+  {id:'taupe', name:'Tape-taupe', emo:'🐹', cost:2, desc:'30 secondes pour taper les taupes'},
+  {id:'ballons', name:'Éclate-ballons', emo:'🎈', cost:2, desc:'Éclate un maximum de ballons'},
+  {id:'blocs', name:'Les blocs', emo:'🧱', cost:3, desc:'Empile les blocs et fais des lignes'}];
+const gameOf = id => GAMES.filter(g => g.id === id)[0];
+function gameCredits(kid, gid0){
+  const b = (S.buys || []).filter(x => x.kid === kid && x.item === 'game:' + gid0).reduce((a, x) => a + (+x.n || 1), 0);
+  const u = (S.uses || []).filter(x => x.kid === kid && x.game === gid0).length;
+  return Math.max(0, b - u);
+}
+function allCredits(kid){ return GAMES.reduce((a, g) => a + gameCredits(kid, g.id), 0); }
+function gamesBox(k){
+  const bal = balance(k.id);
+  return '<h2 class="shoph" id="jeux">🎮 Petits jeux</h2><p class="muted" style="margin-top:-6px">Achète des parties avec tes étoiles, puis joue quand tu veux.</p><div class="ggrid">' + GAMES.map(g => {
+    const n = gameCredits(k.id, g.id), c3 = g.cost * 3 - 1;
+    return '<div class="gcard' + (n ? ' on' : '') + '"><button class="rsay" data-act="say" data-v="' + esc(g.name + '. ' + g.desc + '. ' + (n ? 'Tu as ' + n + ' partie' + (n > 1 ? 's' : '') + '.' : g.cost + ' étoiles la partie.')) + '"><span class="gemo">' + g.emo + '</span><b>' + esc(g.name) + '</b><small>' + esc(g.desc) + '</small></button>'
+      + (n ? '<button class="btn gplay" data-act="gplay" data-id="' + g.id + '">▶ Jouer · ' + n + ' partie' + (n > 1 ? 's' : '') + '</button>' : '')
+      + '<div class="gbuy"><button class="btn sm' + (bal < g.cost ? ' off' : '') + '" data-act="gbuy" data-id="' + g.id + '" data-v="1">1 partie · ' + g.cost + ' ★</button><button class="btn sm ghost' + (bal < c3 ? ' off' : '') + '" data-act="gbuy" data-id="' + g.id + '" data-v="3">3 parties · ' + c3 + ' ★</button></div></div>';
+  }).join('') + '</div>';
+}
+
+let G = null;
+function gTap(el, fn){
+  let t = 0;
+  el.addEventListener('touchstart', e => { t = Date.now(); e.preventDefault(); fn(e.touches[0], e); }, {passive:false});
+  el.addEventListener('mousedown', e => { if (Date.now() - t < 700) return; fn(e, e); });
+}
+function gEl(tag, cls, html){ const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function gSet(id, txt){ if (!G) return; const e = G.root.querySelector('#' + id); if (e) e.textContent = txt; }
+function gAfter(ms, fn){ if (!G) return; const t = setTimeout(() => { if (G) fn(); }, ms); G.timers.push(t); return t; }
+function gEvery(ms, fn){ if (!G) return; const t = setInterval(() => { if (G) fn(); }, ms); G.timers.push(t); return t; }
+function gameClear(){ if (!G) return; G.timers.forEach(t => { clearTimeout(t); clearInterval(t); }); G.timers = []; if (G.raf) cancelAnimationFrame(G.raf); G.raf = 0; if (G.key) document.removeEventListener('keydown', G.key); G.key = null; }
+function gameClose(){ gameClear(); if (G && G.root && G.root.parentNode) G.root.parentNode.removeChild(G.root); G = null; document.body.style.overflow = ''; render(); }
+function gameStart(kid, id){
+  const g = gameOf(id), kk = kids().find(x => x.id === kid); if (!g || !kk || !db) return;
+  if (gameCredits(kid, id) < 1){ S.ask = {a: 'askno', title: 'Plus de partie', yes: 'D’accord', text: 'Achète une partie de ' + g.name + ' dans la boutique.'}; render(); return; }
+  const uid = gid(), val = {kid: kid, game: id, at: Date.now()};
+  S.uses = (S.uses || []).concat([Object.assign({id: uid}, val)]); write('uses/' + uid, () => db.doc('uses/' + uid).set(val));
+  gameClear(); if (G && G.root && G.root.parentNode) G.root.parentNode.removeChild(G.root);
+  const root = gEl('div', 'game');
+  root.style.setProperty('--k', col(kk.color));
+  root.innerHTML = '<div class="ghead"><span class="gtitle">' + g.emo + ' ' + esc(g.name) + '</span><span class="gstat"><span id="gsc"></span><span id="gtm"></span></span><button class="gx" aria-label="Fermer">✕</button></div><div class="gbody"></div>';
+  document.body.appendChild(root); document.body.style.overflow = 'hidden';
+  G = {kid: kid, id: id, root: root, body: root.querySelector('.gbody'), timers: [], raf: 0, pics: !!kk.pics, score: 0, over: false};
+  gTap(root.querySelector('.gx'), () => gameClose());
+  if (G.pics) say(g.name + ' ! C’est parti !');
+  ({memory: gMemory, taupe: gTaupe, ballons: gBallons, blocs: gBlocs})[id]();
+}
+function gameEnd(title, line){
+  if (!G || G.over) return; G.over = true; gameClear();
+  const n = gameCredits(G.kid, G.id), id = G.id, kid = G.kid;
+  const p = gEl('div', 'gend', '<div class="gendbox"><div class="gendemo">🏆</div><h2>' + esc(title) + '</h2><p>' + esc(line) + '</p><div class="row" style="justify-content:center">' + (n ? '<button class="btn gagain">Rejouer · ' + n + ' partie' + (n > 1 ? 's' : '') + '</button>' : '') + '<button class="btn ghost gquit">Fermer</button></div>' + (n ? '' : '<small class="muted">Plus de partie : tu peux en racheter dans la boutique.</small>') + '</div>');
+  G.root.appendChild(p);
+  const a = p.querySelector('.gagain'); if (a) gTap(a, () => gameStart(kid, id));
+  gTap(p.querySelector('.gquit'), () => gameClose());
+  try { beep(SFX.all); confetti(true); } catch(e){}
+  if (G.pics) say(title + '. ' + line);
+}
+function gTimer(sec, done){
+  let left = sec; gSet('gtm', '⏱ ' + left);
+  gEvery(1000, () => { left--; gSet('gtm', '⏱ ' + Math.max(0, left)); if (left <= 0) done(); });
+}
+function gScore(n){ if (!G) return; G.score = n; gSet('gsc', '⭐ ' + n); }
+
+function gMemory(){
+  const pool = ['🐶','🐱','🦊','🐸','🐼','🦁','🐵','🐰','🦄','🐙','🐢','🐝'];
+  for (let i = pool.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)), t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  const cards = pool.slice(0, 6).concat(pool.slice(0, 6));
+  for (let i = cards.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)), t = cards[i]; cards[i] = cards[j]; cards[j] = t; }
+  const grid = gEl('div', 'mgrid'); G.body.appendChild(grid);
+  let open = [], found = 0, moves = 0, lock = false; gSet('gsc', 'Coups : 0'); gSet('gtm', '');
+  cards.forEach((c, i) => {
+    const b = gEl('button', 'mcard', '<span>' + c + '</span>'); b.dataset.c = c; grid.appendChild(b);
+    gTap(b, () => {
+      if (lock || b.classList.contains('up')) return;
+      b.classList.add('up'); open.push(b);
+      if (open.length < 2) return;
+      moves++; gSet('gsc', 'Coups : ' + moves);
+      const x = open[0], y = open[1]; open = [];
+      if (x.dataset.c === y.dataset.c){ x.classList.add('ok'); y.classList.add('ok'); found++; try { beep(SFX.coin); } catch(e){} if (found === 6) gAfter(500, () => gameEnd('Bravo !', 'Toutes les paires en ' + moves + ' coups.')); }
+      else { lock = true; gAfter(800, () => { x.classList.remove('up'); y.classList.remove('up'); lock = false; }); }
+    });
+  });
+}
+
+function gTaupe(){
+  const grid = gEl('div', 'tgrid'); G.body.appendChild(grid); gScore(0);
+  const holes = []; for (let i = 0; i < 9; i++){ const h = gEl('button', 'hole', '<span></span>'); grid.appendChild(h); holes.push(h);
+    gTap(h, () => { if (!h.classList.contains('up') || h.classList.contains('hit')) return; h.classList.add('hit'); const v = h.dataset.v === 'star' ? 3 : 1; h.firstChild.textContent = '💫'; gScore(G.score + v); try { beep(SFX.coin); } catch(e){} gAfter(250, () => { h.classList.remove('up', 'hit'); }); }); }
+  let speed = 1000;
+  const pop = () => {
+    if (!G || G.over) return;
+    const free = holes.filter(h => !h.classList.contains('up')); if (free.length){
+      const h = free[Math.floor(Math.random() * free.length)], star = Math.random() < 0.15;
+      h.dataset.v = star ? 'star' : 'mole'; h.firstChild.textContent = star ? '⭐' : '🐹'; h.classList.add('up');
+      gAfter(Math.max(650, speed + 150), () => { if (!h.classList.contains('hit')) h.classList.remove('up'); });
+    }
+    speed = Math.max(480, speed - 18); gAfter(speed, pop);
+  };
+  gAfter(600, pop);
+  gTimer(30, () => gameEnd('Temps écoulé !', G.score + ' point' + (G.score > 1 ? 's' : '') + ' en tapant les taupes.'));
+}
+
+function gBallons(){
+  const area = gEl('div', 'barea'); G.body.appendChild(area); gScore(0);
+  const list = []; let last = 0, spawnEvery = 750, t0 = 0;
+  const spawn = () => {
+    const W = area.clientWidth, H = area.clientHeight, b = gEl('button', 'balloon', Math.random() < 0.1 ? '⭐' : '🎈');
+    const size = 56 + Math.random() * 26; b.style.fontSize = size + 'px';
+    b.style.webkitFilter = b.style.filter = 'hue-rotate(' + Math.floor(Math.random() * 360) + 'deg)';
+    const o = {el: b, x: Math.random() * Math.max(10, W - size), y: H + 10, v: 70 + Math.random() * 60 + (Date.now() - t0) / 400, star: b.textContent === '⭐'};
+    b.style.left = o.x + 'px'; b.style.top = o.y + 'px'; area.appendChild(b); list.push(o);
+    gTap(b, () => { if (o.dead) return; o.dead = true; b.textContent = '💥'; b.style.webkitFilter = b.style.filter = 'none'; gScore(G.score + (o.star ? 3 : 1)); try { beep(SFX.coin); } catch(e){} gAfter(220, () => { if (b.parentNode) b.parentNode.removeChild(b); }); });
+  };
+  let prev = 0;
+  const loop = ts => {
+    if (!G || G.over) return;
+    if (!t0){ t0 = Date.now(); prev = ts; }
+    const dt = Math.min(0.05, (ts - prev) / 1000); prev = ts;
+    if (ts - last > spawnEvery){ last = ts; spawn(); spawnEvery = Math.max(380, spawnEvery - 8); }
+    for (let i = list.length - 1; i >= 0; i--){ const o = list[i]; if (o.dead){ list.splice(i, 1); continue; } o.y -= o.v * dt; o.el.style.top = o.y + 'px'; if (o.y < -120){ if (o.el.parentNode) o.el.parentNode.removeChild(o.el); list.splice(i, 1); } }
+    G.raf = requestAnimationFrame(loop);
+  };
+  G.raf = requestAnimationFrame(loop);
+  gTimer(30, () => gameEnd('Temps écoulé !', G.score + ' ballon' + (G.score > 1 ? 's' : '') + ' éclaté' + (G.score > 1 ? 's' : '') + ' !'));
+}
+
+function gBlocs(){
+  const COLS = 10, ROWS = 18, COLORS = ['#2d7ff9','#ef4f9b','#f5a524','#10a37f','#8a5cf6','#ff5a4e','#14b8c4'];
+  const SH = [[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]]];
+  const wrap = gEl('div', 'bwrap'), cv = gEl('canvas', 'bcv'), pad = gEl('div', 'bpad', '<button data-k="L">◀</button><button data-k="R">⟳</button><button data-k="D">▼</button><button data-k="Rt">▶</button>');
+  wrap.appendChild(cv); G.body.appendChild(wrap); G.body.appendChild(pad);
+  const avH = G.body.clientHeight - 110, avW = G.body.clientWidth - 24, cs = Math.max(14, Math.floor(Math.min(avH / ROWS, avW / COLS)));
+  const dpr = window.devicePixelRatio || 1; cv.width = COLS * cs * dpr; cv.height = ROWS * cs * dpr; cv.style.width = COLS * cs + 'px'; cv.style.height = ROWS * cs + 'px';
+  const cx = cv.getContext('2d'); cx.scale(dpr, dpr);
+  const board = []; for (let r = 0; r < ROWS; r++){ board.push(new Array(COLS).fill(0)); }
+  let cur = null, lines = 0, tick = 650; gScore(0); gSet('gtm', 'Lignes : 0');
+  const newPiece = () => { const i = Math.floor(Math.random() * SH.length); return {m: SH[i].map(r => r.slice()), c: i + 1, x: Math.floor((COLS - SH[i][0].length) / 2), y: 0}; };
+  const fits = (m, x, y) => { for (let r = 0; r < m.length; r++) for (let c = 0; c < m[r].length; c++){ if (!m[r][c]) continue; const X = x + c, Y = y + r; if (X < 0 || X >= COLS || Y >= ROWS) return false; if (Y >= 0 && board[Y][X]) return false; } return true; };
+  const rot = m => m[0].map((_, i) => m.map(r => r[i]).reverse());
+  const cell = (x, y, c) => { cx.fillStyle = COLORS[c - 1]; cx.fillRect(x * cs + 1, y * cs + 1, cs - 2, cs - 2); cx.fillStyle = 'rgba(255,255,255,.28)'; cx.fillRect(x * cs + 1, y * cs + 1, cs - 2, Math.max(3, cs / 5)); };
+  const draw = () => {
+    cx.fillStyle = '#1d2142'; cx.fillRect(0, 0, COLS * cs, ROWS * cs);
+    cx.strokeStyle = 'rgba(255,255,255,.05)'; for (let x = 1; x < COLS; x++){ cx.beginPath(); cx.moveTo(x * cs, 0); cx.lineTo(x * cs, ROWS * cs); cx.stroke(); }
+    for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (board[r][c]) cell(c, r, board[r][c]);
+    if (cur) cur.m.forEach((row, r) => row.forEach((v, c) => { if (v && cur.y + r >= 0) cell(cur.x + c, cur.y + r, cur.c); }));
+  };
+  const lock = () => {
+    cur.m.forEach((row, r) => row.forEach((v, c) => { if (v && cur.y + r >= 0) board[cur.y + r][cur.x + c] = cur.c; }));
+    let n = 0; for (let r = ROWS - 1; r >= 0; r--){ if (board[r].every(v => v)){ board.splice(r, 1); board.unshift(new Array(COLS).fill(0)); n++; r++; } }
+    if (n){ lines += n; gScore(G.score + [0, 10, 30, 50, 80][n]); gSet('gtm', 'Lignes : ' + lines); try { beep(SFX.coin); } catch(e){} tick = Math.max(220, 650 - lines * 25); }
+    cur = newPiece(); if (!fits(cur.m, cur.x, cur.y)){ draw(); gameEnd('Partie terminée !', lines + ' ligne' + (lines > 1 ? 's' : '') + ' · ' + G.score + ' points'); return false; }
+    return true;
+  };
+  const down = () => { if (!G || G.over) return; if (fits(cur.m, cur.x, cur.y + 1)) cur.y++; else if (!lock()) return; draw(); };
+  const move = k => {
+    if (!G || G.over || !cur) return;
+    if (k === 'L' && fits(cur.m, cur.x - 1, cur.y)) cur.x--;
+    else if (k === 'Rt' && fits(cur.m, cur.x + 1, cur.y)) cur.x++;
+    else if (k === 'R'){ const m = rot(cur.m); if (fits(m, cur.x, cur.y)) cur.m = m; else if (fits(m, cur.x - 1, cur.y)){ cur.m = m; cur.x--; } else if (fits(m, cur.x + 1, cur.y)){ cur.m = m; cur.x++; } }
+    else if (k === 'D'){ down(); return; }
+    draw();
+  };
+  Array.prototype.forEach.call(pad.querySelectorAll('button'), b => gTap(b, () => move(b.dataset.k)));
+  G.key = e => { const m = {ArrowLeft: 'L', ArrowRight: 'Rt', ArrowUp: 'R', ArrowDown: 'D'}[e.key]; if (m){ e.preventDefault(); move(m); } };
+  document.addEventListener('keydown', G.key);
+  cur = newPiece(); draw();
+  const step = () => { if (!G || G.over) return; down(); gAfter(tick, step); };
+  gAfter(tick, step);
+}
+
 function vShop(){
   const k = kids().find(x => x.id === S.shopKid); if (!k){ S.view = 'home'; return vHome(); }
   const bal = balance(k.id), lk = lookOf(k.id), wk = weekPts(k.id);
@@ -1317,6 +1527,7 @@ function vShop(){
       return '<div class="rcard' + (st.unlocked && !st.used ? ' on' : '') + (st.used ? ' used' : '') + '"><button class="rsay" data-act="say" data-v="' + esc(r.title + '. ' + txt) + '">' + ic(st.unlocked ? 'etoile' : 'cle', 'ri') + '<span><b>' + esc(r.title) + '</b><small>' + esc(txt) + '</small></span></button><div class="rbar"><i style="width:' + Math.min(100, Math.round(wk / Math.max(1, +r.minPts || 1) * 100)) + '%"></i></div>' + btn + '</div>';
     }).join('') + '</div>';
   }
+  h += gamesBox(k);
   h += styleBox(k);
   h += '<h2 class="shoph">Accessoires pour mon avatar</h2><div class="agrid">' + ACC.map(a => {
     const own = owns(k.id, a.id), on = lk[a.slot] === a.id, pl = Object.assign({}, lk); pl[a.slot] = a.id;
@@ -1645,6 +1856,14 @@ function act(a, v, id){
       if (!db) return; const kid = S.shopKid, nl = Object.assign({}, lookOf(kid));
       if (a === 'equip'){ const it = accOf(id); if (!it || !owns(kid, it.id)) break; nl[it.slot] = it.id; } else delete nl[v];
       S.looks = Object.assign({}, S.looks); S.looks[kid] = nl; write('looks/' + kid, () => db.doc('looks/' + kid).set(nl)); beep(SFX.claim); break; }
+    case 'gplay': gameStart(S.shopKid, id); return;
+    case 'gbuy': {
+      if (!db) return; const g = gameOf(id), kid = S.shopKid, kk = kids().find(x => x.id === kid); if (!g || !kk) break;
+      const n = v === '3' ? 3 : 1, cost = n === 3 ? g.cost * 3 - 1 : g.cost, bal = balance(kid);
+      if (bal < cost){ const miss = cost - Math.max(0, bal); S.ask = {a: 'askno', title: 'Pas encore assez d’étoiles', yes: 'D’accord', text: 'Il te manque ' + miss + ' étoile' + (miss > 1 ? 's' : '') + ' pour ' + (n === 3 ? '3 parties' : 'une partie') + ' de ' + g.name + '.'}; if (kk.pics) say('Il te manque ' + miss + ' étoiles.'); break; }
+      if (!S.sure){ S.ask = {a: 'gbuy', id: id, v: v, title: 'Acheter ?', yes: 'Oui, j’achète', text: (n === 3 ? '3 parties' : '1 partie') + ' de ' + g.name + ' pour ' + cost + ' étoiles. Il te restera ' + (bal - cost) + ' étoiles.'}; if (kk.pics) say('Acheter ' + (n === 3 ? 'trois parties' : 'une partie') + ' de ' + g.name + ' pour ' + cost + ' étoiles ?'); break; }
+      const bid = gid(), val = {kid: kid, item: 'game:' + g.id, n: n, cost: cost, at: Date.now()}; S.buys = (S.buys || []).concat([Object.assign({id: bid}, val)]);
+      write('buys/' + bid, () => db.doc('buys/' + bid).set(val)); beep(SFX.coin); if (kk.pics) say('Super ! Appuie sur jouer.'); break; }
     case 'ruse': {
       if (!db) return; const r = rewardsList().filter(x => x.id === id)[0], kk = kids().find(x => x.id === S.shopKid); if (!r || !kk || !rewardState(kk, r).unlocked) break;
       if (!S.unlock){ S.pinAction = {a: 'ruse', id: id, msg: 'Un parent confirme : ' + r.title + '.'}; S.pinOpen = true; S.pin = ''; S.pinErr = false; if (kk.pics) say('Demande à papa ou maman de taper le code.'); break; }
