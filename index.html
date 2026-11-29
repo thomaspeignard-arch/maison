@@ -1354,10 +1354,13 @@ function gameCredits(kid, gid0){
   const u = (S.uses || []).filter(x => x.kid === kid && x.game === gid0).length;
   return Math.max(0, b - u);
 }
+function gamesMax(){ const v = S.cfg && S.cfg.gamesMax; return (v === 0 || v) ? +v : 2; }
+function playedToday(kid){ const d0 = new Date(); d0.setHours(0, 0, 0, 0); return (S.uses || []).filter(x => x.kid === kid && x.game && (+x.at || 0) >= d0.getTime()).length; }
+function gamesLeftToday(kid){ return gamesMax() >= 99 ? 99 : Math.max(0, gamesMax() - playedToday(kid)); }
 function allCredits(kid){ return GAMES.reduce((a, g) => a + gameCredits(kid, g.id), 0); }
 function gamesBox(k){
   const bal = balance(k.id);
-  return '<h2 class="shoph" id="jeux">🎮 Petits jeux</h2><p class="muted" style="margin-top:-6px">Achète des parties avec tes étoiles, puis joue quand tu veux.</p><div class="ggrid">' + GAMES.map(g => {
+  return '<h2 class="shoph" id="jeux">🎮 Petits jeux</h2><p class="muted" style="margin-top:-6px">Achète des parties avec tes étoiles. ' + (gamesMax() >= 99 ? 'Pas de limite par jour.' : gamesMax() ? 'Maximum ' + gamesMax() + ' partie' + (gamesMax() > 1 ? 's' : '') + ' par jour · encore ' + gamesLeftToday(k.id) + ' aujourd’hui.' : 'Les jeux sont en pause.') + '</p><div class="ggrid">' + GAMES.map(g => {
     const n = gameCredits(k.id, g.id), c3 = g.cost * 3 - 1;
     return '<div class="gcard' + (n ? ' on' : '') + '"><button class="rsay" data-act="say" data-v="' + esc(g.name + '. ' + g.desc + '. ' + (n ? 'Tu as ' + n + ' partie' + (n > 1 ? 's' : '') + '.' : g.cost + ' étoiles la partie.')) + '"><span class="gemo">' + g.emo + '</span><b>' + esc(g.name) + '</b><small>' + esc(g.desc) + '</small></button>'
       + (n ? '<button class="btn gplay" data-act="gplay" data-id="' + g.id + '">▶ Jouer · ' + n + ' partie' + (n > 1 ? 's' : '') + '</button>' : '')
@@ -1379,6 +1382,7 @@ function gameClear(){ if (!G) return; G.timers.forEach(t => { clearTimeout(t); c
 function gameClose(){ gameClear(); if (G && G.root && G.root.parentNode) G.root.parentNode.removeChild(G.root); G = null; document.body.style.overflow = ''; render(); }
 function gameStart(kid, id){
   const g = gameOf(id), kk = kids().find(x => x.id === kid); if (!g || !kk || !db) return;
+  if (gamesLeftToday(kid) < 1){ const m = gamesMax(); S.ask = {a: 'askno', title: m ? 'C’est fini pour aujourd’hui' : 'Les jeux sont en pause', yes: 'D’accord', text: m ? 'Tu as déjà joué ' + m + ' partie' + (m > 1 ? 's' : '') + ' aujourd’hui. Tes parties t’attendent pour demain !' : 'Papa et maman ont mis les jeux en pause.'}; if (kk.pics) say(S.ask.title + '. ' + S.ask.text); if (G && G.root && G.root.parentNode){ gameClear(); G.root.parentNode.removeChild(G.root); G = null; document.body.style.overflow = ''; } render(); return; }
   if (gameCredits(kid, id) < 1){ S.ask = {a: 'askno', title: 'Plus de partie', yes: 'D’accord', text: 'Achète une partie de ' + g.name + ' dans la boutique.'}; render(); return; }
   const uid = gid(), val = {kid: kid, game: id, at: Date.now()};
   S.uses = (S.uses || []).concat([Object.assign({id: uid}, val)]); write('uses/' + uid, () => db.doc('uses/' + uid).set(val));
@@ -1394,8 +1398,8 @@ function gameStart(kid, id){
 }
 function gameEnd(title, line){
   if (!G || G.over) return; G.over = true; gameClear();
-  const n = gameCredits(G.kid, G.id), id = G.id, kid = G.kid;
-  const p = gEl('div', 'gend', '<div class="gendbox"><div class="gendemo">🏆</div><h2>' + esc(title) + '</h2><p>' + esc(line) + '</p><div class="row" style="justify-content:center">' + (n ? '<button class="btn gagain">Rejouer · ' + n + ' partie' + (n > 1 ? 's' : '') + '</button>' : '') + '<button class="btn ghost gquit">Fermer</button></div>' + (n ? '' : '<small class="muted">Plus de partie : tu peux en racheter dans la boutique.</small>') + '</div>');
+  const n = gamesLeftToday(G.kid) > 0 ? gameCredits(G.kid, G.id) : 0, id = G.id, kid = G.kid, daily = gamesLeftToday(G.kid) < 1;
+  const p = gEl('div', 'gend', '<div class="gendbox"><div class="gendemo">🏆</div><h2>' + esc(title) + '</h2><p>' + esc(line) + '</p><div class="row" style="justify-content:center">' + (n ? '<button class="btn gagain">Rejouer · ' + n + ' partie' + (n > 1 ? 's' : '') + '</button>' : '') + '<button class="btn ghost gquit">Fermer</button></div>' + (n ? '' : '<small class="muted">' + (daily ? 'C’est fini pour aujourd’hui, à demain !' : 'Plus de partie : tu peux en racheter dans la boutique.') + '</small>') + '</div>');
   G.root.appendChild(p);
   const a = p.querySelector('.gagain'); if (a) gTap(a, () => gameStart(kid, id));
   gTap(p.querySelector('.gquit'), () => gameClose());
@@ -1711,6 +1715,7 @@ function vSettings(){
     + '<div class="row" style="margin:10px 0 14px"><button class="btn" data-act="offday" data-v="0">Aujourd’hui off</button><button class="btn ghost" data-act="offday" data-v="1">Demain off</button></div>'
     + '<div class="f"><span>Vacances</span><div class="row"><input id="ofa" type="date" value="' + today() + '"><input id="ofb" type="date" value="' + addDays(today(), 6) + '"></div></div><label class="f"><span>Nom (facultatif)</span><input id="ofl" maxlength="40" placeholder="Ex. Vacances de Noël" autocomplete="off"></label><button class="btn" data-act="offadd">Ajouter la période</button></div>';
   { const hmv = holiMode(), nx = HOLI.filter(x => x[1] >= today()).slice(0, 3);
+    h += '<div class="card"><h3>🎮 Petits jeux</h3><div class="f"><span>Parties maximum par jour et par enfant</span><div class="seg">' + [[0,'Pause'],[1,'1'],[2,'2'],[3,'3'],[5,'5'],[99,'Sans limite']].map(o => '<button class="chip' + (gamesMax() === o[0] ? ' on' : '') + '" data-act="gmax" data-v="' + o[0] + '">' + o[1] + '</button>').join('') + '</div></div></div>';
     h += '<div class="card"><h3>Vacances scolaires (Nancy, zone B)</h3><p class="muted">Prochaines : ' + nx.map(x => esc(x[2]) + ' du ' + (+x[0].slice(8)) + '/' + x[0].slice(5, 7) + ' au ' + (+x[1].slice(8)) + '/' + x[1].slice(5, 7)).join(' · ') + '.</p><div class="f"><span>Pendant les vacances scolaires</span><div class="seg">' + [['school','Tâches d’école en pause, midi tous les jours'],['off','Aucune tâche'],['none','Comme d’habitude']].map(o => '<button class="chip' + (hmv === o[0] ? ' on' : '') + '" data-act="holimode" data-v="' + o[0] + '">' + o[1] + '</button>').join('') + '</div></div><p class="muted">Calendrier connu jusqu’à début janvier 2028.</p></div>'; }
   h += '<div class="card"><h3>Sauvegarde</h3><p class="muted">Une copie complète est faite automatiquement chaque jour et gardée 4 mois. Vous pouvez aussi télécharger une copie sur cet appareil.</p><button class="btn" data-act="backup">Télécharger une sauvegarde</button></div>';
   return h + '<div class="card"><h3>Code parents</h3><label class="f"><span>Nouveau code (4 chiffres)</span><input id="fpin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="' + (pinNow() === '1234' ? '1234 actuellement' : '••••') + '"></label><button class="btn" data-act="savepin">Changer le code</button></div>'
@@ -1750,7 +1755,7 @@ function render(fromData){
   if (S.warnOpen) h += vWarnPop();
   if (S.info){ const kk = kids().find(x => x.id === S.shopKid), it = accOf(S.info.acc); h += '<div class="pin" role="dialog" aria-label="Information"><div class="pinbox infob">' + (kk && it ? avatar(kk, Object.assign({}, lookOf(kk.id), (function(){ const o = {}; o[it.slot] = it.id; return o; })())) : '') + '<h2>' + esc(S.info.title) + '</h2><p>' + esc(S.info.text) + '</p><div class="miss">' + tpStarsN(Math.min(S.info.miss || 0, 40)).replace(/tps on/g, 'tps') + '</div><button class="btn" data-act="infox">D’accord</button></div></div>'; }
   if (S.zoom && S.hwpics[S.zoom] && /^data:image\/(jpeg|png|webp);base64,/.test(S.hwpics[S.zoom].img || '')) h += '<div class="pin" data-act="hwzoomx"><img class="zoomimg" src="' + S.hwpics[S.zoom].img + '" alt="Capture des devoirs"></div>';
-  if (S.ask) h += '<div class="pin" role="dialog" aria-label="Confirmation"><div class="pinbox"><h2>' + esc(S.ask.title || 'Sûr de modifier ?') + '</h2><p>' + esc(S.ask.text) + '</p><div class="row" style="justify-content:center"><button class="btn' + (S.ask.title ? '' : ' danger') + '" data-act="askyes">' + esc(S.ask.yes || 'Oui, modifier') + '</button><button class="btn" data-act="askno">Non</button></div></div></div>';
+  if (S.ask) h += '<div class="pin" role="dialog" aria-label="Confirmation"><div class="pinbox"><h2>' + esc(S.ask.title || 'Sûr de modifier ?') + '</h2><p>' + esc(S.ask.text) + '</p><div class="row" style="justify-content:center"><button class="btn' + (S.ask.title ? '' : ' danger') + '" data-act="askyes">' + esc(S.ask.yes || 'Oui, modifier') + '</button>' + (S.ask.a === 'askno' ? '' : '<button class="btn" data-act="askno">Non</button>') + '</div></div></div>';
   if (S.pinOpen) h += vPin();
   app.innerHTML = h;
   S.pop = null;
@@ -1837,6 +1842,7 @@ function act(a, v, id){
     case 'evdel': { if (!db) return; S.events = S.events.filter(x => x.id !== id); write('events/' + id, () => db.doc('events/' + id).delete()); break; }
     case 'froutine': e.routine = v || ''; break;
     case 'fschool': e.school = v === '1'; break;
+    case 'gmax': setCfg({gamesMax: +v}); break;
     case 'holimode': setCfg({holidayMode: v}); break;
     case 'dashm': if (v && v <= today().slice(0, 7)) S.dashM = v; break;
     case 'routine': S.rtKind = v; S.rtSkip = []; S.rtSaid = null; S.rtDoneSaid = false; S.view = 'routine'; window.scrollTo(0, 0); break;
