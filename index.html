@@ -813,7 +813,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea{border:2
 
 .av.face .avb [fill]:not([stroke]):not([opacity]),.av.face .acc [fill]:not([stroke]):not([opacity]){stroke:#2a2440;stroke-width:1.6;stroke-linejoin:round;paint-order:stroke}
 .av.face{overflow:visible}
-.kid .av.face.wide,.top .av.face.wide{width:auto!important;aspect-ratio:150/92}
+.kid .av.face.wide,.top .av.face.wide{width:auto!important;aspect-ratio:150/106}
 .stk{width:32px;height:32px;flex:none}
 .ktl{display:flex;flex-direction:column;gap:5px;width:100%;margin-top:6px;text-align:left}
 .kti{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.85);border-radius:12px;padding:5px 8px;font-size:14px;font-weight:800;line-height:1.2;color:#2a2440}
@@ -1359,8 +1359,11 @@ function avatar(k, look, live){
   const face = '<g class="avb">' + B.svg + '</g>' + f + '<g class="acc">' + over('chin') + over('neck') + over('eyes') + over('head') + '</g>';
   if (!lk.ride) return '<svg class="av face" viewBox="-7 -13 62 74" role="img" aria-label="' + esc(k.name) + ', ' + label + '"><g filter="url(#avstk)">' + face + '</g></svg>';
   const deer = lk.deer ? AV_DEER : '', elf = lk.elf ? AV_ELF : '';
-  const body = '<path d="M9 46Q8 24 25 21Q42 24 41 46Z" fill="' + c + '"/><path d="M17 23l8 7 8-7" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M35 30Q45 31 51 35" fill="none" stroke="' + c + '" stroke-width="7" stroke-linecap="round"/><circle cx="52" cy="35" r="4" fill="#fff"/>' + (lk.deer ? '<path d="M53 34Q70 22 86 27" fill="none" stroke="#8a5a2b" stroke-width="1.8"/>' : '');
-  return '<svg class="av face' + (lk.deer ? ' wide' : '') + '" viewBox="' + (lk.deer ? '-16 -26 150 92' : '-16 -26 86 92') + '" role="img" aria-label="' + esc(k.name) + ', ' + label + '"><g filter="url(#avstk)"><g class="acc">' + deer + elf + '</g>' + body + '<g transform="translate(9 -11) scale(.66)">' + face + '</g><g class="acc">' + over('ride') + '</g></g></svg>';
+  const BP = {panda: ['#fff', '#1d2140', '#1d2140', '#fff', 1], ours: ['#8a5a36', '#8a5a36', '#d9a77c', '#d9a77c'], renard: ['#f08a24', '#f08a24', '#3b2a22', '#ffe3c4'], chat: ['#9aa0b5', '#9aa0b5', '#f3eef6', '#f3eef6'], lapin: ['#f3eef6', '#f3eef6', '#ffc6d3', '#fff']};
+  const bp = lk.style === 'animal' ? (BP[lk.animal] || BP.renard) : [c, c, lk.style === 'perso' ? lk.skin : '#fff', null];
+  const body = '<path d="M7 46Q6 6 25 4Q44 6 43 46Z" fill="' + bp[0] + '"/>' + (bp[3] && !bp[4] ? '<ellipse cx="25" cy="30" rx="11" ry="14" fill="' + bp[3] + '"/>' : '') + (bp[4] ? '<path d="M7 22Q6 6 25 4Q44 6 43 22Q25 15 7 22Z" fill="' + bp[1] + '"/>' : '') + (lk.style === 'animal' ? '' : '<path d="M16 6l9 8 9-8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>') + '<path d="M38 14Q48 22 52 31" fill="none" stroke="' + bp[1] + '" stroke-width="8" stroke-linecap="round"/><path d="M12 14Q6 24 10 32" fill="none" stroke="' + bp[1] + '" stroke-width="8" stroke-linecap="round"/><circle cx="53" cy="32" r="4.5" fill="' + bp[2] + '"/>' + (lk.deer ? '<path d="M54 31Q70 20 86 27" fill="none" stroke="#8a5a36" stroke-width="1.8"/>' : '');
+  const feet = '<ellipse cx="35" cy="36" rx="5" ry="4" fill="' + bp[1] + '"/><ellipse cx="44" cy="35" rx="5" ry="4" fill="' + bp[1] + '"/>';
+  return '<svg class="av face' + (lk.deer ? ' wide' : '') + '" viewBox="' + (lk.deer ? '-16 -40 150 106' : '-16 -40 86 106') + '" role="img" aria-label="' + esc(k.name) + ', ' + label + '"><g filter="url(#avstk)"><g class="acc">' + deer + elf + '</g>' + body + '<g transform="translate(10 -30) scale(.62)">' + face + '</g><g class="acc">' + over('ride') + '</g>' + feet + '</g></svg>';
 }
 function styleBox(k){
   const lk = lookOf(k.id), pv = o => avatar(k, Object.assign({}, lk, o));
@@ -1416,7 +1419,7 @@ function top(title, sub, extra, k){
 }
 function foot(){
   const st = {loading:'Connexion…', ok:'Synchronisé en direct', slow:'Connexion lente : les données peuvent ne pas être à jour', off:'Code famille manquant : ouvre le lien famille', err:'Connexion perdue, recharge la page'}[S.status];
-  return '<div class="foot"><span>' + esc(st) + ' · v52</span><button class="lnk" data-act="parent">Espace parents</button></div>';
+  return '<div class="foot"><span>' + esc(st) + ' · v53</span><button class="lnk" data-act="parent">Espace parents</button></div>';
 }
 
 function vHome(){
