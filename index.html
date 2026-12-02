@@ -771,6 +771,7 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .hfam{position:absolute;left:0;right:0;bottom:-8px;display:flex;justify-content:center;align-items:flex-end}
 .hfam .av.face{width:48px;height:48px;margin:0 -5px}
 @media(max-width:600px){.hlogo{width:136px;height:92px;flex-basis:136px}.hlogo .stk{left:28px;top:-12px;width:80px!important;height:80px!important}.hfam .av.face{width:42px;height:42px;margin:0 -5px}.top.hm h1{font-size:30px}}
+.recapb{background:#ffd35c!important;color:#2a2440!important}
 /* -- toutes les pages -- */
 .top{border-bottom:3px solid var(--ol);border-radius:0 0 28px 28px}
 .top.pg-chat{--pg:#9fd0ff}.top.pg-mercis{--pg:#ffb8cc}.top.pg-planning{--pg:#a9e7c3}.top.pg-menu{--pg:#ffd35c}.top.pg-courses{--pg:#ffc59a}.top.pg-journal{--pg:#cdbdff}.top.pg-parent,.top.pg-routine{--pg:#dfe3f0}.top.pg-bilan{--pg:#ffd35c}
@@ -1397,7 +1398,7 @@ function top(title, sub, extra, k){
 }
 function foot(){
   const st = {loading:'Connexion…', ok:'Synchronisé en direct', slow:'Connexion lente : les données peuvent ne pas être à jour', off:'Code famille manquant : ouvre le lien famille', err:'Connexion perdue, recharge la page'}[S.status];
-  return '<div class="foot"><span>' + esc(st) + ' · v49</span><button class="lnk" data-act="parent">Espace parents</button></div>';
+  return '<div class="foot"><span>' + esc(st) + ' · v50</span><button class="lnk" data-act="parent">Espace parents</button></div>';
 }
 
 function vHome(){
@@ -1473,6 +1474,26 @@ async function pushToggle(kid){
     render();
   } catch(e){ S.ask = {a: 'askno', title: 'Ça n’a pas marché', yes: 'D’accord', text: 'Impossible d’activer les notifications : ' + (e && e.message || e)}; render(); }
 }
+function sayList(a){ return a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' et ' + a[a.length - 1]; }
+function recapText(k){
+  const dt = today(), ts = tasksFor(k.id, dt), low = s => s.charAt(0).toLowerCase() + s.slice(1);
+  const mine = req(ts).filter(x => !x.shared && !tDone(dt, x, k.id)).map(x => low(x.title));
+  const fam = req(ts).filter(x => x.shared && !tDone(dt, x, k.id) && !doneBy(dt, x)).map(x => low(x.title));
+  const reps = ts.filter(x => x.rep).map(x => low(x.title));
+  const pts = ptsDay(dt, k.id), first = k.name.split(/[- ]/)[0];
+  const cour = ['Allez, tu vas y arriver !', 'Courage, c’est presque fini !', 'Je crois en toi, champion !', 'Un petit effort, et ce sera parfait !', 'Tu es super, continue comme ça !'];
+  const C = cour[Math.floor(Math.random() * cour.length)];
+  let s = 'Coucou ' + first + ' ! ';
+  if (!mine.length && !fam.length) s += 'Bravo, tu as fini toutes tes tâches pour aujourd’hui ! ';
+  else {
+    if (mine.length) s += 'Il te reste ' + (mine.length === 1 ? 'une chose' : mine.length + ' choses') + ' à faire : ' + sayList(mine.slice(0, 6)) + '. ';
+    if (fam.length) s += 'Pour la famille, personne n’a encore pris : ' + sayList(fam.slice(0, 4)) + '. ';
+  }
+  if (reps.length) s += 'Et si tu veux aider encore, tu peux aussi : ' + sayList(reps.slice(0, 3)) + '. ';
+  if (pts) s += 'Aujourd’hui, tu as déjà gagné ' + pts + (pts > 1 ? ' étoiles' : ' étoile') + '. ';
+  if (mine.length || fam.length) s += C + ' ';
+  return s + 'Merci beaucoup pour ton aide !';
+}
 function vHisto(){
   const k = kids().find(x => x.id === S.kid);
   if (!k){ S.view = 'home'; return vHome(); }
@@ -1497,7 +1518,7 @@ function vKid(){
   const k = kids().find(x => x.id === S.kid);
   if (!k){ S.view = 'home'; return vHome(); }
   const dt = today(), all = tasksFor(k.id, dt), ts = req(all), n = ts.filter(t => tDone(dt, t, k.id)).length, wd = weekDates(), ws = weekState(k);
-  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb' + (msgUnread(k.id) ? ' hot' : '') + '" data-act="chat">💬' + (msgUnread(k.id) ? ' ' + msgUnread(k.id) : ' Messages') + '</button>' + (allCredits(k.id) ? '<button class="back shopb" data-act="shop">🎮 Jouer · ' + allCredits(k.id) + '</button>' : '') + '<button class="back shopb" data-act="shop"><span class="hemo" style="font-size:18px">🛍️</span> Boutique · ' + Math.max(0, balance(k.id)) + '</button>' + (k.role === 'parent' ? '<button class="back shopb" data-act="etaopen">🏠 ' + (etaOf(k.id) ? etaOf(k.id).t.replace(':', 'h') : 'Je rentre à…') + '</button>' : '') + '<button class="back shopb" data-act="histo">📈 Historique</button><button class="back shopb" data-act="pushtog">' + (pushOnFor(k.id) ? '🔔 Notifs activées' : '🔕 Notifs') + '</button></div>'
+  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '<button class="back shopb' + (msgUnread(k.id) ? ' hot' : '') + '" data-act="chat">💬' + (msgUnread(k.id) ? ' ' + msgUnread(k.id) : ' Messages') + '</button>' + (allCredits(k.id) ? '<button class="back shopb" data-act="shop">🎮 Jouer · ' + allCredits(k.id) + '</button>' : '') + '<button class="back shopb" data-act="shop"><span class="hemo" style="font-size:18px">🛍️</span> Boutique · ' + Math.max(0, balance(k.id)) + '</button>' + (k.role === 'parent' ? '<button class="back shopb" data-act="etaopen">🏠 ' + (etaOf(k.id) ? etaOf(k.id).t.replace(':', 'h') : 'Je rentre à…') + '</button>' : '') + '<button class="back shopb recapb" data-act="recap">🔊 Mon résumé</button><button class="back shopb" data-act="histo">📈 Historique</button><button class="back shopb" data-act="pushtog">' + (pushOnFor(k.id) ? '🔔 Notifs activées' : '🔕 Notifs') + '</button></div>'
     + '<div class="score">' + starsRow(weekPts(k.id), 'hdr') + '<span>' + weekPts(k.id) + ' points cette semaine · ' + totalPts(k.id) + ' en tout</span></div>'
     + (k.pics ? '<div class="stars" aria-label="' + n + ' sur ' + ts.length + '">' + ts.map(t => ic('etoile', tDone(dt, t, k.id) ? 'on' : '')).join('') + '</div>' : '')
     + '<div class="week">' + wd.map((d, i) => '<button class="day' + (d === dt ? ' now' : '') + (d > dt ? ' fut' : '') + (ws.marks[i] ? ' ' + ws.marks[i] : '') + (d === (S.kday || dt) ? ' sel' : '') + '"' + (d > dt ? ' disabled' : '') + ' data-act="kday" data-v="' + d + '" aria-label="' + esc(dayLabel(d)) + '"><b>' + DOW[i].l + '</b><span>' + (d > dt ? '' : ptsDay(d, k.id)) + '</span></button>').join('') + '</div></div></header>';
@@ -2450,6 +2471,7 @@ function act(a, v, id){
     case 'etaset': { if (!db || !S.kid) return; const inp = document.getElementById('etain'), tv = v || (inp ? inp.value : ''); if (!/^\d{2}:\d{2}$/.test(tv)){ if (inp) inp.focus(); return; } const dt = today(), o = {}; o[S.kid] = {t: tv, at: Date.now()}; S.etas = Object.assign({}, S.etas); S.etas[dt] = Object.assign({}, S.etas[dt] || {}, o); write('etas/' + dt, () => db.doc('etas/' + dt).get().then(s0 => s0.exists ? db.doc('etas/' + dt).update(o) : db.doc('etas/' + dt).set(o))); const keep = S.chatWith; S.chatWith = 'all'; S.actor = S.kid; msgSend('🏠 Je serai à la maison à ' + tv.replace(':', 'h')); S.chatWith = keep; S.scrollChat = false; S.etaOpen = false; S.note = 'C’est noté : retour prévu à ' + tv.replace(':', 'h') + '.'; break; }
     case 'etaclr': { if (!db || !S.kid) return; const dt = today(), o = {}; o[S.kid] = {t: '', at: Date.now()}; S.etas = Object.assign({}, S.etas); S.etas[dt] = Object.assign({}, S.etas[dt] || {}, o); write('etas/' + dt, () => db.doc('etas/' + dt).update(o)); S.etaOpen = false; break; }
     case 'pushtog': if (S.kid) pushToggle(S.kid); return;
+    case 'recap': { const kk = kids().find(x => x.id === S.kid); if (kk){ const tx = recapText(kk); say(tx); S.note = '🔊 ' + tx; } break; }
     case 'histo': S.view = 'histo'; window.scrollTo(0, 0); break;
     case 'showbadges': S.showBadges = !S.showBadges; break;
     case 'xopen': S.showExtra = true; break;
