@@ -1397,7 +1397,7 @@ function top(title, sub, extra, k){
 }
 function foot(){
   const st = {loading:'Connexion…', ok:'Synchronisé en direct', slow:'Connexion lente : les données peuvent ne pas être à jour', off:'Code famille manquant : ouvre le lien famille', err:'Connexion perdue, recharge la page'}[S.status];
-  return '<div class="foot"><span>' + esc(st) + ' · v48</span><button class="lnk" data-act="parent">Espace parents</button></div>';
+  return '<div class="foot"><span>' + esc(st) + ' · v49</span><button class="lnk" data-act="parent">Espace parents</button></div>';
 }
 
 function vHome(){
@@ -2411,16 +2411,19 @@ function act(a, v, id){
     case 'say': say(v || ''); return;
     case 'hclaim': {
       if (!db) return; const t = S.tasks.find(x => x.id === id); if (!t || (!t.rep && doneBy(today(), t))) break;
+      if (!S.sure){ const on0 = claimers(today(), id).indexOf(v) < 0; S.ask = {a: 'hclaim', v: v, id: id, title: on0 ? 'C’est bien ' + kname(v) + ' ?' : 'Enlever ' + kname(v) + ' ?', yes: on0 ? 'Oui' : 'Oui, enlever', text: on0 ? kname(v) + ' s’occupe de « ' + t.title + ' ».' : kname(v) + ' ne s’occupe plus de « ' + t.title + ' ».'}; break; }
       const on = claimers(today(), id).indexOf(v) < 0; setClaim(id, v, on);
       const kk = kids().find(x => x.id === v); if (on && kk && kk.pics) say('Merci ' + kk.name + ', tu t’occupes de : ' + t.title + ' !');
       break; }
     case 'claim': {
       if (!db) return; const t = S.tasks.find(x => x.id === id); if (!t) return;
+      if (!S.sure){ const on0 = claimers(today(), id).indexOf(S.kid) < 0; S.ask = {a: 'claim', id: id, title: on0 ? 'Tu t’en occupes ?' : 'Tu ne t’en occupes plus ?', yes: 'Oui', text: '« ' + t.title + ' » · ' + kname(S.kid)}; break; }
       const on = claimers(today(), id).indexOf(S.kid) < 0; setClaim(id, S.kid, on); sfx(on ? 'claim' : 'undo');
       const kk = kids().find(x => x.id === S.kid); if (kk && kk.pics) say(on ? 'D’accord, tu t’occupes de : ' + t.title + '. Merci !' : 'D’accord, quelqu’un d’autre le fera.');
       break; }
     case 'rep': {
       if (!db) return; const dt = today(), t = S.tasks.find(x => x.id === id); if (!t) return;
+      if (!S.sure && !(t.needParent && !isPar(S.kid) && !S.unlock)){ const cl0 = claimers(dt, id), tm0 = [S.kid].concat(t.shared ? cl0.filter(x => x !== S.kid) : []); S.ask = {a: 'rep', id: id, title: 'C’est bien fait ?', yes: 'Oui, c’est fait', text: '« ' + t.title + ' » · ' + tm0.map(kname).join(', ') + ' · +' + Math.max(1, +t.pts || 1) + ' ★'}; break; }
       if (t.max1 && repsOf(dt, id).length){ S.note = 'Déjà fait aujourd’hui par ' + kname(repsOf(dt, id)[0].kid) + '.'; break; }
       if (t.needParent && !isPar(S.kid) && !S.unlock){ S.pinAction = {a: 'rep', id: id, msg: 'À faire avec un parent : un parent confirme avec son code.'}; S.pinOpen = true; S.pin = ''; S.pinErr = false; const k0 = kids().find(x => x.id === S.kid); if (k0 && k0.pics) say('Cette tâche se fait avec papa ou maman. Demande-leur de taper le code.'); break; }
       const now = Date.now(), cl = claimers(dt, id), team = [S.kid].concat(t.shared ? cl.filter(x => x !== S.kid) : []);
@@ -2616,6 +2619,7 @@ function act(a, v, id){
       if (t.needParent && !isPar(S.kid) && !S.unlock && !isDone(dt, id, S.kid)){ S.pinAction = {a: 'tog', id: id, msg: 'À faire avec un parent : un parent confirme avec son code.'}; S.pinOpen = true; S.pin = ''; S.pinErr = false; break; }
       if (isLate(t) && !S.unlock){ S.pinAction = {a: 'tog', id: id, msg: 'L’heure du repas du midi est passée.'}; S.pinOpen = true; S.pin = ''; S.pinErr = false; const k0 = kids().find(x => x.id === S.kid); if (k0 && k0.pics) say('C’est trop tard pour le repas du midi. Demande à papa ou maman.'); break; }
       if (t.shared && !t.rep){ const by = doneBy(dt, t); if (by && by !== S.kid && claimers(dt, id).indexOf(S.kid) < 0 && !isDone(dt, id, S.kid)){ S.note = 'Déjà fait par ' + kname(by) + '.'; const k0 = kids().find(x => x.id === S.kid); if (k0 && k0.pics) say('Déjà fait par ' + kname(by) + '.'); break; } }
+      if (!isDone(dt, id, S.kid) && !S.sure){ S.ask = {a: 'tog', id: id, title: 'C’est bien fait ?', yes: 'Oui, c’est fait', text: '« ' + t.title + ' » · ' + kname(S.kid) + ' · +' + Math.max(1, +t.pts || 1) + ' ★'}; break; }
       if (isDone(dt, id, S.kid) && !S.sure){ S.ask = {a: 'tog', id: id, text: 'Sûr de modifier ? « ' + t.title + ' » ne sera plus cochée.'}; const k0 = kids().find(x => x.id === S.kid); if (k0 && k0.pics) say('Tu es sûre de vouloir enlever : ' + t.title + ' ?'); break; }
       const p = isDone(dt, id, S.kid) ? 0 : Math.max(1, +t.pts || 1), k = id + '__' + S.kid;
       S.pend[dt + '|' + k] = p; if (p) S.pop = id;
