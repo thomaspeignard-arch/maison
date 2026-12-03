@@ -779,6 +779,9 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .ka .hbdg{position:absolute;top:-8px;right:-6px;background:#ff5d5d;color:#fff;font-size:12px;border:2px solid var(--ol);border-radius:12px;padding:0 7px;line-height:18px}
 .ka .hbdg.hy{background:#ffd35c;color:#2a2440}
 @media(max-width:700px){.kacts{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ka{font-size:13px;min-height:62px}}
+/* surfaces claires : texte toujours foncé, même en mode sombre */
+.sec.cat,.ev li,.task,.famlist>.ctask,.hst,.hw,.hbd,.etabox,.eta,.ka,.hn,.kid,.kti,.tile,.gt,.acard,.scard,.duob,.duop,.tcell,.back,.btn.ghost,.chip:not(.on):not(.col){--ink:#2a2440;--muted:#5e5873;--bg:#fff;--paper:#fff;--line:#cfcbe0;color:#2a2440}
+.task .cb{background:#fff}
 /* -- toutes les pages -- */
 .top{border-bottom:3px solid var(--ol);border-radius:0 0 28px 28px}
 .top.pg-chat{--pg:#9fd0ff}.top.pg-mercis{--pg:#ffb8cc}.top.pg-planning{--pg:#a9e7c3}.top.pg-menu{--pg:#ffd35c}.top.pg-courses{--pg:#ffc59a}.top.pg-journal{--pg:#cdbdff}.top.pg-parent,.top.pg-routine{--pg:#dfe3f0}.top.pg-bilan{--pg:#ffd35c}
@@ -1419,7 +1422,7 @@ function top(title, sub, extra, k){
 }
 function foot(){
   const st = {loading:'Connexion…', ok:'Synchronisé en direct', slow:'Connexion lente : les données peuvent ne pas être à jour', off:'Code famille manquant : ouvre le lien famille', err:'Connexion perdue, recharge la page'}[S.status];
-  return '<div class="foot"><span>' + esc(st) + ' · v54</span><button class="lnk" data-act="parent">Espace parents</button></div>';
+  return '<div class="foot"><span>' + esc(st) + ' · v55</span><button class="lnk" data-act="parent">Espace parents</button></div>';
 }
 
 function vHome(){
