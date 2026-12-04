@@ -1,0 +1,207 @@
+import { render } from 'preact';
+import { useState, useEffect, useMemo, useRef } from 'preact/hooks';
+import { html, Icon, Av } from './ui.js';
+import { sb, loadAll, rpc, loadPrefs, savePrefs } from './lib.js';
+import { levelOf } from './avatars.js';
+import { Onboarding, KeyScreen, SetupProfile } from './onboarding.js';
+import { MyList } from './list.js';
+import { Friends } from './friends.js';
+import { AddSheet } from './add.js';
+import { Moments } from './moments.js';
+import { Me } from './me.js';
+import { NotifSheet, notifText } from './notifs.js';
+import { HeartSheet as HeartSheetLazy } from './hearts.js';
+
+// invitation dans l'URL : on la garde jusqu'à ce qu'elle soit acceptée
+(() => {
+  const p = new URLSearchParams(location.search);
+  const i = p.get('i');
+  if (i) {
+    localStorage.setItem('wishi-invite', i.trim().toLowerCase());
+    history.replaceState(null, '', location.pathname);
+  }
+})();
+
+function derive(data, me) {
+  const managed = new Set(data.managers.filter((m) => m.user_id === me).map((m) => m.profile_id));
+  const myProfile = data.profiles.find((p) => p.owner_user === me && p.kind === 'self');
+  const myProfiles = data.profiles.filter((p) => managed.has(p.id)).sort((a, b) => (a.kind === 'self' ? -1 : b.kind === 'self' ? 1 : a.name.localeCompare(b.name)));
+  const friendIds = data.friends.filter((f) => f.user_id === me).map((f) => f.friend_id);
+  const friendSet = new Set(friendIds);
+  const selfOf = {};
+  data.profiles.forEach((p) => { if (p.kind === 'self') selfOf[p.owner_user] = p; });
+  const otherProfiles = data.profiles.filter((p) => !managed.has(p.id))
+    .sort((a, b) => (a.kind === b.kind ? a.name.localeCompare(b.name) : a.kind === 'self' ? -1 : 1));
+  const resByItem = {};
+  data.reservations.forEach((r) => { resByItem[r.item_id] = r; });
+  const profById = {};
+  data.profiles.forEach((p) => { profById[p.id] = p; });
+  const managersOf = (pid) => data.managers.filter((m) => m.profile_id === pid).map((m) => m.user_id);
+  const nameOf = (uid) => (uid === me ? 'Vous' : selfOf[uid] ? selfOf[uid].name : 'Un proche');
+  const openItems = (pid) => data.items.filter((i) => i.profile_id === pid && !i.received_at)
+    .sort((a, b) => b.likes - a.likes || new Date(b.created_at) - new Date(a.created_at));
+  return { managed, myProfile, myProfiles, friendIds, friendSet, selfOf, otherProfiles, resByItem, profById, managersOf, nameOf, openItems };
+}
+
+function App() {
+  const [session, setSession] = useState(undefined);
+  const [data, setData] = useState(null);
+  const [err, setErr] = useState(null);
+  const [tab, setTab] = useState('list');
+  const [listPid, setListPid] = useState(null);
+  const [friendPid, setFriendPid] = useState(null);
+  const [sheet, setSheet] = useState(null);
+  const [toastMsg, setToastMsg] = useState(null);
+  const [banner, setBanner] = useState(null);
+  const [newKey, setNewKey] = useState(null);
+  const [prefs, setPrefsState] = useState(loadPrefs());
+  const seenNotifs = useRef(null);
+  const toastTimer = useRef(null);
+
+  const me = session && session.user.id;
+
+  useEffect(() => {
+    sb.auth.getSession().then(({ data: s }) => setSession(s.session || null));
+    const { data: sub } = sb.auth.onAuthStateChange((_e, s) => setSession(s || null));
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  const reload = async () => {
+    try {
+      const d = await loadAll();
+      setData(d);
+      setErr(null);
+      // bannière pour les nouvelles notifications
+      const unread = d.notifs.filter((n) => !n.read);
+      if (seenNotifs.current) {
+        const off = loadPrefs().notifOff || {};
+        const fresh = unread.find((n) => !seenNotifs.current.has(n.id) && !off[n.kind]);
+        if (fresh && !(sheet && sheet.kind === 'notifs')) {
+          setBanner(fresh);
+          setTimeout(() => setBanner((b) => (b && b.id === fresh.id ? null : b)), 5000);
+        }
+      }
+      seenNotifs.current = new Set(d.notifs.map((n) => n.id));
+      return d;
+    } catch (e) {
+      setErr(e.message || String(e));
+    }
+  };
+
+  useEffect(() => {
+    if (!session) { setData(null); seenNotifs.current = null; return; }
+    reload();
+    const t = setInterval(() => { if (document.visibilityState === 'visible') reload(); }, 30000);
+    const v = () => { if (document.visibilityState === 'visible') reload(); };
+    document.addEventListener('visibilitychange', v);
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', v); };
+  }, [me]);
+
+  const d = useMemo(() => (data && me ? derive(data, me) : null), [data, me]);
+
+  // invitation en attente
+  useEffect(() => {
+    if (!d || !d.myProfile) return;
+    const code = localStorage.getItem('wishi-invite');
+    if (!code) return;
+    rpc('wishi_accept_invite', { p_code: code }).then((r) => {
+      localStorage.removeItem('wishi-invite');
+      if (r && r.ok) {
+        toast(r.already ? `${r.name} fait déjà partie de vos proches` : `Vous êtes maintenant proches avec ${r.name} !`);
+        reload();
+        setTab('friends');
+      } else if (r && r.error !== 'self') toast("Ce lien d'invitation n'est plus valable");
+    }).catch(() => {});
+  }, [d && d.myProfile && d.myProfile.id]);
+
+  function toast(m) {
+    setToastMsg(m);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToastMsg(null), 3200);
+  }
+  const setPrefs = (p) => { const n = { ...prefs, ...p }; setPrefsState(n); savePrefs(n); };
+  const open = (kind, props = {}) => setSheet({ kind, props });
+  const close = () => setSheet(null);
+  const xp = async (n) => {
+    try {
+      const v = await rpc('wishi_add_xp', { p_xp: n });
+      if (typeof v === 'number') {
+        const before = levelOf(d.myProfile.xp);
+        setData((old) => ({ ...old, profiles: old.profiles.map((p) => (p.id === d.myProfile.id ? { ...p, xp: v } : p)) }));
+        if (levelOf(v) > before) setTimeout(() => toast(`Niveau ${levelOf(v)} ! De nouveaux avatars sont débloqués`), 1200);
+      }
+    } catch (e) { /* xp non bloquant */ }
+  };
+  const go = (t, opts = {}) => {
+    if (opts.profile) {
+      if (d.managed.has(opts.profile)) setListPid(opts.profile); else setFriendPid(opts.profile);
+      t = d.managed.has(opts.profile) ? 'list' : 'friends';
+    }
+    setTab(t);
+    close();
+  };
+
+  if (session === undefined) return html`<div class="app"><div class="onb"><div class="spin"></div></div></div>`;
+  if (!session) return html`<div class="app"><${Onboarding} onKey=${setNewKey} /></div>`;
+  if (newKey) return html`<div class="app"><${KeyScreen} code=${newKey} onDone=${() => { setNewKey(null); reload(); }} /></div>`;
+  if (!data) {
+    return html`<div class="app"><div class="onb">
+      ${err ? html`<div class="card col"><span class="b">Connexion impossible</span><span class="muted small">${err}</span>
+        <button class="btn yellow" onClick=${reload}>Réessayer</button>
+        <button class="link" onClick=${() => sb.auth.signOut()}>Se déconnecter</button></div>` : html`<div class="spin"></div>`}
+    </div></div>`;
+  }
+  if (!d.myProfile) return html`<div class="app"><${SetupProfile} onDone=${reload} /></div>`;
+
+  const ctx = { me, data, d, reload, toast, open, close, xp, prefs, setPrefs, go, setData, listPid, setListPid, friendPid, setFriendPid };
+  const unread = data.notifs.filter((n) => !n.read && !(prefs.notifOff || {})[n.kind]).length;
+  const lvl = levelOf(d.myProfile.xp);
+  const xpIn = (d.myProfile.xp || 0) % 100;
+
+  const TABS = [['list', 'Ma liste', 'list'], ['friends', 'Proches', 'users'], ['add'], ['moments', 'Moments', 'cal'], ['me', 'Moi', 'user']];
+
+  return html`<div class="app">
+    <header class="hdr">
+      <div class="hdr-row">
+        <div class="logo"><span class="logo-box"><${Icon} n="gift" s=${21} w=${2.6} /></span><span class="logo-txt">wishi</span></div>
+        <div class="hdr-btns">
+          <button class="ibtn pink" aria-label="Envoyer des cœurs" onClick=${() => open('heart')}>
+            <${Icon} n="heart" fill="#fff" /></button>
+          <button class="ibtn" aria-label=${'Notifications' + (unread ? ', ' + unread + ' non lues' : '')} onClick=${() => open('notifs')}>
+            <${Icon} n="bell" />${unread > 0 && html`<span class="dot">${unread > 99 ? '99+' : unread}</span>`}</button>
+        </div>
+      </div>
+      <div class="xp"><span class="lvl" title=${"Niveau " + lvl}><span>${lvl}</span></span><div class="xpbar"><div style=${{ width: xpIn + '%' }}></div></div><span class="xptxt">${xpIn}/100 XP</span></div>
+    </header>
+    ${err && html`<div class="err" style="margin:8px 16px 0">Hors ligne ? ${err}</div>`}
+    <main class="main" key=${tab}>
+      ${tab === 'list' && html`<${MyList} ctx=${ctx} />`}
+      ${tab === 'friends' && html`<${Friends} ctx=${ctx} />`}
+      ${tab === 'moments' && html`<${Moments} ctx=${ctx} />`}
+      ${tab === 'me' && html`<${Me} ctx=${ctx} />`}
+    </main>
+    <nav class="tabs">
+      ${TABS.map(([id, label, ic]) => id === 'add'
+        ? html`<button class="plus" aria-label="Ajouter un vœu" onClick=${() => open('add', { pid: tab === 'list' && listPid ? listPid : d.myProfile.id })}><${Icon} n="plus" s=${30} w=${3.2} /></button>`
+        : html`<button class=${'tab' + (tab === id ? ' on' : '')} aria-current=${tab === id ? 'page' : null} onClick=${() => setTab(id)}>
+            <span class="ic"><${Icon} n=${ic} /></span>${label}</button>`)}
+    </nav>
+    ${sheet && html`<div class="ov" onClick=${close}><div class="sheet" role="dialog" aria-modal="true" onClick=${(e) => e.stopPropagation()}>
+      ${sheet.kind === 'add' && html`<${AddSheet} ctx=${ctx} ...${sheet.props} />`}
+      ${sheet.kind === 'notifs' && html`<${NotifSheet} ctx=${ctx} />`}
+      ${sheet.kind === 'heart' && html`<${HeartSheetLazy} ctx=${ctx} ...${sheet.props} />`}
+      ${sheet.kind === 'custom' && sheet.props.render(ctx)}
+    </div></div>`}
+    ${banner && html`<button class="banner" onClick=${() => { setBanner(null); open('notifs'); }}>
+      <${Av} id=${(d.selfOf[banner.actor] || {}).avatar || 'knight'} u=${3} box=${44} bg=${(d.selfOf[banner.actor] || {}).color} />
+      <span class="grow small b" style="text-align:left">${notifText(banner)}</span></button>`}
+    ${toastMsg && html`<div class="toast" role="status">${toastMsg}</div>`}
+  </div>`;
+}
+
+
+render(html`<${App} />`, document.getElementById('app'));
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
