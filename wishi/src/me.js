@@ -3,6 +3,9 @@ import { html, Icon, Av, SheetHead, Busy, Switch, COLORS } from './ui.js';
 import { sb, must, rpc, callAuth, fmtDay } from './lib.js';
 import { AVATARS, CATS, levelOf } from './avatars.js';
 import { shareMyList } from './list.js';
+import { pushState, pushEnable, pushDisable, pushSync, isIos } from './push.js';
+import { useEffect } from 'preact/hooks';
+import { FeedbackList } from './feedback.js';
 
 function Gallery({ value, onPick, level }) {
   const [cat, setCat] = useState('all');
@@ -20,16 +23,18 @@ function Gallery({ value, onPick, level }) {
 
 function ProfileSheet({ ctx, prof }) {
   const isNew = !prof;
-  const p = prof || { kind: 'kid', name: '', birthday: null, avatar: 'bunny', color: '#FFE8A3', she: null, facts: '' };
+  const p = prof || { kind: 'kid', name: '', birthday: null, avatar: 'bunny', color: '#FFE8A3', she: null, facts: '', clothing_size: '', shoe_size: '' };
   const [name, setName] = useState(p.name);
   const [bday, setBday] = useState(p.birthday || '');
   const [avatar, setAvatar] = useState(p.avatar);
   const [color, setColor] = useState(p.color);
   const [she, setShe] = useState(p.she);
   const [facts, setFacts] = useState(p.facts || '');
+  const [cloth, setCloth] = useState(p.clothing_size || '');
+  const [shoe, setShoe] = useState(p.shoe_size || '');
   const level = levelOf(ctx.d.myProfile.xp);
   const save = async () => {
-    const row = { name: name.trim(), birthday: bday || null, avatar, color, she, facts: facts.trim() || null };
+    const row = { name: name.trim(), birthday: bday || null, avatar, color, she, facts: facts.trim() || null, clothing_size: cloth.trim() || null, shoe_size: shoe.trim() || null };
     if (isNew) await must(sb.from('wishi_profiles').insert({ ...row, owner_user: ctx.me, kind: 'kid' }));
     else await must(sb.from('wishi_profiles').update(row).eq('id', p.id));
     await ctx.reload();
@@ -45,8 +50,16 @@ function ProfileSheet({ ctx, prof }) {
     <label class="field"><span class="b small">Anniversaire</span><input class="inp" type="date" value=${bday} onInput=${(e) => setBday(e.target.value)} /></label>
     ${p.kind === 'kid' && html`<div class="row" style="gap:6px">${[[true, 'Elle'], [false, 'Il'], [null, 'Peu importe']].map(([v, l]) => html`
       <button class=${'chip' + (she === v ? ' on' : '')} onClick=${() => setShe(v)}>${l}</button>`)}</div>`}
-    <label class="field"><span class="b small">Tailles, pointures, goûts</span>
-      <input class="inp" maxLength="200" placeholder="ex. T. 8 ans, pointure 31, adore les dinos" value=${facts} onInput=${(e) => setFacts(e.target.value)} /></label>
+    <div class="g2">
+      <label class="field"><span class="b small">👕 Taille</span>
+        <input class="inp" maxLength="30" placeholder=${p.kind === 'kid' ? 'ex. 8 ans' : 'ex. M, 38'} value=${cloth} onInput=${(e) => setCloth(e.target.value)} /></label>
+      <label class="field"><span class="b small">👟 Pointure</span>
+        <input class="inp" maxLength="12" inputMode="decimal" placeholder=${p.kind === 'kid' ? 'ex. 31' : 'ex. 42'} value=${shoe} onInput=${(e) => setShoe(e.target.value)} /></label>
+    </div>
+    <div class="row wrap" style="gap:6px">${(p.kind === 'kid' ? ['2 ans', '4 ans', '6 ans', '8 ans', '10 ans', '12 ans', '14 ans'] : ['XS', 'S', 'M', 'L', 'XL'])
+      .map((t) => html`<button class=${'chip' + (cloth === t ? ' on' : '')} style="min-height:34px" onClick=${() => setCloth(t)}>${t}</button>`)}</div>
+    <label class="field"><span class="b small">Goûts, couleurs préférées…</span>
+      <input class="inp" maxLength="200" placeholder="ex. adore les dinos et le violet" value=${facts} onInput=${(e) => setFacts(e.target.value)} /></label>
     <span class="b small">Avatar <span class="muted xs">(niveau ${level})</span></span>
     <${Gallery} value=${avatar} onPick=${setAvatar} level=${level} />
     <${Busy} cls="btn pink block" disabled=${!name.trim()} onClick=${save}>${isNew ? 'Créer sa liste' : 'Enregistrer'}</${Busy}>
@@ -95,7 +108,22 @@ function KeySheet({ ctx }) {
     }}><${Icon} n="key" s=${20} /> Générer une nouvelle clé</${Busy}>`}`;
 }
 
-const NOTIF_KINDS = [['visit', 'Quelqu\'un consulte ma liste'], ['list', 'Un proche ajoute un vœu'], ['gift', 'Cadeaux offerts entre proches'], ['heart', 'Cœurs reçus']];
+function PushRow({ ctx }) {
+  const [st, setSt] = useState(null);
+  useEffect(() => { pushState().then(setSt); }, []);
+  if (!st) return null;
+  const msg = { install: isIos() ? "Sur iPhone : installez d'abord Wishi sur l'écran d'accueil (voir plus bas), puis ouvrez-la depuis l'icône." : '',
+    unsupported: 'Ce navigateur ne gère pas les notifications.', denied: 'Bloquées : autorisez les notifications de Wishi dans les réglages du téléphone.' }[st];
+  if (msg) return html`<div class="swrow" style="cursor:default"><span class="col" style="gap:2px"><span class="b">🔔 Notifications sur ce téléphone</span><span class="muted xs">${msg}</span></span></div>`;
+  return html`<${Switch} on=${st === 'on'} label="🔔 Notifications sur ce téléphone" sub="Même quand Wishi est fermée" onChange=${async (v) => {
+    try {
+      if (v) { await pushEnable(ctx.prefs); ctx.toast('🔔 Notifications activées !'); } else { await pushDisable(); ctx.toast('🔕 Notifications coupées sur ce téléphone'); }
+    } catch (e) { ctx.toast(e.message || String(e)); }
+    setSt(await pushState());
+  }} />`;
+}
+
+const NOTIF_KINDS = [['proposal', 'Réponses et propositions de cadeaux'], ['suggest', 'Idées « ça va te plaire »'], ['thanks', 'Mercis reçus'], ['visit', 'Quelqu\'un consulte ma liste'], ['list', 'Un proche ajoute un vœu'], ['gift', 'Cadeaux offerts entre proches'], ['heart', 'Cœurs reçus']];
 
 export function Me({ ctx }) {
   const { d, prefs } = ctx;
@@ -144,7 +172,11 @@ export function Me({ ctx }) {
 
     <h2 class="h2">Notifications</h2>
     <div class="card col" style="gap:0;padding:4px 14px">
-      ${NOTIF_KINDS.map(([k, l]) => html`<${Switch} key=${k} on=${!off[k]} label=${l} onChange=${(v) => ctx.setPrefs({ notifOff: { ...off, [k]: !v } })} />`)}
+      <${PushRow} ctx=${ctx} />
+      ${NOTIF_KINDS.map(([k, l]) => html`<${Switch} key=${k} on=${!off[k]} label=${l} onChange=${(v) => {
+        const n = { ...ctx.prefs, notifOff: { ...off, [k]: !v } };
+        ctx.setPrefs({ notifOff: n.notifOff }); pushSync(n);
+      }} />`)}
     </div>
 
     ${!standalone && html`<div class="card sky col" style="gap:6px">
@@ -153,6 +185,8 @@ export function Me({ ctx }) {
         : 'Menu du navigateur (⋮), puis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».'}</span>
     </div>`}
 
+    <button class="btn sky block" onClick=${() => openC((c) => html`<${FeedbackList} ctx=${c} />`)}><span>💬</span> Commentaires des testeurs</button>
+    <span class="muted xs center" style="margin-top:-6px">Pour commenter un écran : touchez 💬 en haut, puis l'élément concerné.</span>
     <div class="card col" style="gap:8px">
       <button class="btn block" onClick=${() => openC((c) => html`<${KeySheet} ctx=${c} />`)}><${Icon} n="key" s=${20} /> Ma clé de connexion</button>
       <button class="btn sm block" onClick=${() => { if (confirm('Se déconnecter ? Il faudra votre clé pour revenir.')) sb.auth.signOut(); }}>Se déconnecter</button>

@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { html, Icon, Av, Thumb, SheetHead, Busy, CARD_STYLES } from './ui.js';
-import { sb, rpc, must, nextBirthday, daysUntilDate, fmtDay, parseDate, shortMonth, timeAgo, shareOrCopy } from './lib.js';
+import { sb, rpc, must, nextBirthday, daysUntilDate, parseDate, timeAgo } from './lib.js';
+import { openShare } from './share.js';
 
 function ThankSheet({ ctx, item, prof }) {
   const giver = ctx.d.nameOf(item.given_by);
@@ -20,11 +21,10 @@ function ThankSheet({ ctx, item, prof }) {
     <div class="row wrap" style="gap:6px">${['Merci, j\'adore ! 😍', 'Tu me connais par cœur 💖', 'Quelle belle surprise !', 'Vivement qu\'on en profite ensemble']
       .map((t) => html`<button class="chip" onClick=${() => setMsg(t)}>${t}</button>`)}</div>
     <${Busy} cls="btn pink block" onClick=${send}>Envoyer mon merci</${Busy}>
-    <button class="btn block" onClick=${() => shareOrCopy({
+    <button class="btn block" onClick=${() => openShare(ctx, {
       title: 'Merci !',
       text: `${prof.kind === 'self' ? 'J\'ai reçu' : prof.name + ' a reçu'} « ${item.title} » grâce à ${giver}. Merci ! 💖 #Wishi`,
-    }).then((r) => { if (r === 'copied') ctx.toast('Texte copié : collez-le dans votre story'); })}>
-      <${Icon} n="share" s=${18} /> Partager un unboxing</button>
+    })}><${Icon} n="share" s=${18} /> Partager un unboxing</button>
     <span class="muted xs center">Le partage n'affiche jamais le prix.</span>`;
 }
 

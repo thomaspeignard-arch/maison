@@ -138,7 +138,11 @@ export function Friends({ ctx }) {
         ${!isKid && d.friendSet.has(prof.owner_user) && html`<button class="ibtn pink" aria-label=${'Envoyer un cœur à ' + prof.name}
           onClick=${() => ctx.open('heart', { to: prof.owner_user })}><${Icon} n="heart" fill="#fff" /></button>`}
       </div>
-      ${prof.facts && html`<div class="card flat cream small b" style="padding:8px 10px">📏 ${prof.facts}</div>`}
+      ${(prof.clothing_size || prof.shoe_size) && html`<div class="g2">
+        ${prof.clothing_size && html`<div class="card flat cream col center" style="gap:0;padding:8px;animation:none"><span class="xs muted">👕 Taille</span><span class="fred b" style="font-size:20px">${prof.clothing_size}</span></div>`}
+        ${prof.shoe_size && html`<div class="card flat cream col center" style="gap:0;padding:8px;animation:none"><span class="xs muted">👟 Pointure</span><span class="fred b" style="font-size:20px">${prof.shoe_size}</span></div>`}
+      </div>`}
+      ${prof.facts && html`<div class="card flat cream small b" style="padding:8px 10px;animation:none">💡 ${prof.facts}</div>`}
     </div>
 
     <div class="row wrap" style="gap:8px">

@@ -11,6 +11,8 @@ import { Moments } from './moments.js';
 import { Me } from './me.js';
 import { NotifSheet, notifText } from './notifs.js';
 import { HeartSheet as HeartSheetLazy } from './hearts.js';
+import { FeedbackLayer } from './feedback.js';
+import { pushSync } from './push.js';
 
 // invitation dans l'URL : on la garde jusqu'à ce qu'elle soit acceptée
 (() => {
@@ -18,8 +20,9 @@ import { HeartSheet as HeartSheetLazy } from './hearts.js';
   const i = p.get('i');
   if (i) {
     localStorage.setItem('wishi-invite', i.trim().toLowerCase());
-    history.replaceState(null, '', location.pathname);
   }
+  if (p.get('p') || p.get('t')) sessionStorage.setItem('wishi-nav', JSON.stringify({ p: p.get('p'), t: p.get('t') }));
+  if (i || p.get('p') || p.get('t')) history.replaceState(null, '', location.pathname);
 })();
 
 function derive(data, me) {
@@ -53,6 +56,7 @@ function App() {
   const [sheet, setSheet] = useState(null);
   const [toastMsg, setToastMsg] = useState(null);
   const [banner, setBanner] = useState(null);
+  const [fb, setFb] = useState(null); // nom de l'écran commenté
   const [newKey, setNewKey] = useState(null);
   const [prefs, setPrefsState] = useState(loadPrefs());
   const seenNotifs = useRef(null);
@@ -98,6 +102,31 @@ function App() {
   }, [me]);
 
   const d = useMemo(() => (data && me ? derive(data, me) : null), [data, me]);
+
+  // ouverture depuis une notification push (paramètres d'URL ou message du service worker)
+  const navTo = (nav) => {
+    if (!nav || !d) return;
+    if (nav.p && d.profById[nav.p]) {
+      if (d.managed.has(nav.p)) { setListPid(nav.p); setTab('list'); } else { setFriendPid(nav.p); setTab('friends'); }
+    } else if (nav.t) setTab(nav.t);
+    setSheet(null);
+  };
+  useEffect(() => {
+    if (!d || !d.myProfile) return;
+    const raw = sessionStorage.getItem('wishi-nav');
+    if (raw) { sessionStorage.removeItem('wishi-nav'); try { navTo(JSON.parse(raw)); } catch (e) { /* ignore */ } }
+    pushSync(loadPrefs());
+  }, [d && d.myProfile && d.myProfile.id]);
+  useEffect(() => {
+    if (!('serviceWorker' in navigator)) return;
+    const h = (ev) => {
+      if (!ev.data || !ev.data.open) return;
+      const u = new URL(ev.data.open);
+      reload().then(() => navTo({ p: u.searchParams.get('p'), t: u.searchParams.get('t') }));
+    };
+    navigator.serviceWorker.addEventListener('message', h);
+    return () => navigator.serviceWorker.removeEventListener('message', h);
+  });
 
   // invitation en attente
   useEffect(() => {
@@ -165,6 +194,11 @@ function App() {
       <div class="hdr-row">
         <div class="logo"><span class="logo-box"><${Icon} n="gift" s=${21} w=${2.6} /></span><span class="logo-txt">wishi</span></div>
         <div class="hdr-btns">
+          <button class="ibtn" aria-label="Commenter l'appli (testeurs)" onClick=${() => {
+            const names = { list: 'Ma liste', friends: 'Proches', moments: 'Moments', me: 'Moi' };
+            const h = document.querySelector('.sheet .h1');
+            setFb(names[tab] + (sheet ? ' › ' + (h ? h.innerText.slice(0, 40) : sheet.kind) : ''));
+          }}><span style="font-size:20px">💬</span></button>
           <button class="ibtn pink" aria-label="Envoyer des cœurs" onClick=${() => open('heart')}>
             <${Icon} n="heart" fill="#fff" /></button>
           <button class="ibtn" aria-label=${'Notifications' + (unread ? ', ' + unread + ' non lues' : '')} onClick=${() => open('notifs')}>
@@ -195,6 +229,7 @@ function App() {
     ${banner && html`<button class="banner" onClick=${() => { setBanner(null); open('notifs'); }}>
       <${Av} id=${(d.selfOf[banner.actor] || {}).avatar || 'knight'} u=${3} box=${44} bg=${(d.selfOf[banner.actor] || {}).color} />
       <span class="grow small b" style="text-align:left">${notifText(banner)}</span></button>`}
+    ${fb && html`<${FeedbackLayer} ctx=${ctx} screen=${fb} onExit=${() => setFb(null)} />`}
     ${toastMsg && html`<div class="toast" role="status">${toastMsg}</div>`}
   </div>`;
 }
