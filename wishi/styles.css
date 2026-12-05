@@ -633,3 +633,24 @@ a { color: var(--brand); }
 .geochip { flex: none; display: inline-flex; align-items: center; gap: 6px; }
 .geochip .gd { font-size: 11px; opacity: .65; font-weight: 600; }
 .geochip.on .gd { opacity: .9; }
+/* code de transfert */
+.xfer { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; border-radius: 14px; background: #fff; border: 1.5px dashed #CDBEFF; }
+.xfer-code { font-family: var(--ui); font-weight: 800; font-size: 36px; letter-spacing: 6px; color: #3B1F9E; font-variant-numeric: tabular-nums; }
+.xfer-in { font-size: 30px; letter-spacing: 8px; text-align: center; font-variant-numeric: tabular-nums; }
+/* lettre au Père Noël */
+.letter-hero { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 16px; background: linear-gradient(135deg, #FFF0F0, #FFF8E6); border: 1px solid #FFD8D8; }
+.letter-emo { font-size: 40px; line-height: 1; }
+.letter-read { position: relative; border-radius: 16px; overflow: hidden; max-height: 46vh; background: #F2F0F7; }
+.letter-read img { width: 100%; max-height: 46vh; object-fit: contain; display: block; }
+.letter-scan { position: absolute; left: 0; right: 0; height: 60px; top: -60px; background: linear-gradient(180deg, transparent, rgba(123,92,255,.35), transparent); animation: lscan 1.6s ease-in-out infinite; }
+@keyframes lscan { to { top: 100%; } }
+@media (prefers-reduced-motion: reduce) { .letter-scan { animation: none; display: none; } }
+.letter-thumb { padding: 0; border: 0; background: none; align-self: center; }
+.letter-thumb img { max-height: 110px; max-width: 100%; border-radius: 12px; box-shadow: 0 4px 14px rgba(40,20,90,.15); transition: max-height .25s; display: block; }
+.letter-thumb img.big { max-height: 70vh; }
+.letter-orig { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: italic; }
+.letter-hearts { border: 0; background: #FFF0F6; border-radius: 10px; padding: 6px 8px; flex: none; }
+.letterlink .tu-link-ic { font-size: 17px; }
+.letter-mini { flex: none; border: 0; padding: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; color: var(--muted, #6E6A80); }
+.letter-mini img { width: 64px; height: 84px; object-fit: cover; border-radius: 8px; box-shadow: 0 2px 8px rgba(40,20,90,.15); }
+.letter-full { width: 100%; border-radius: 12px; }
