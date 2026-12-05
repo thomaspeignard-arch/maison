@@ -496,3 +496,20 @@ a { color: var(--brand); }
 .gcard.example .gicon { opacity: .75; }
 .gex { position: absolute; top: 10px; right: 10px; z-index: 2; background: rgba(255,255,255,.92); color: #6C3CE9; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; }
 .gcta.ghost { background: #fff; color: #6C3CE9; display: inline-flex; gap: 4px; align-items: center; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+
+/* Quoi de neuf + merci en photo */
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: #ECEAF2; border-radius: 14px; padding: 4px; gap: 4px; }
+.seg button { border: 0; background: transparent; border-radius: 11px; padding: 9px 8px; font: inherit; font-weight: 700; font-size: 14px; color: var(--muted, #6B6880); display: inline-flex; gap: 6px; align-items: center; justify-content: center; }
+.seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(20,16,40,.12); }
+.feed { text-align: left; width: 100%; gap: 10px; font: inherit; color: inherit; }
+.feed.fresh { border-color: #CDBBFF; box-shadow: 0 0 0 3px #F1ECFF; }
+.feed-thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.feed-th { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.feed-th .thumb { width: 100%; height: auto; aspect-ratio: 1; }
+.feed-row { width: 100%; gap: 10px; border: 0; background: none; padding: 2px 0; font: inherit; color: inherit; text-align: left; }
+.thx-photo { position: relative; border-radius: 18px; overflow: hidden; }
+.thx-photo img { width: 100%; max-height: 300px; object-fit: cover; display: block; }
+.thx-photo .x { position: absolute; top: 8px; right: 8px; background: rgba(255,255,255,.92); }
+.thx-img { width: 100%; max-height: 320px; object-fit: cover; border-radius: 16px; display: block; }
+.thx-card { gap: 8px; display: flex; flex-direction: column; }
+.nphoto { width: 100%; max-height: 180px; object-fit: cover; border-radius: 12px; margin-top: 6px; }
