@@ -21,15 +21,17 @@ import { pushSync } from './push.js';
   if (i) {
     localStorage.setItem('wishi-invite', i.trim().toLowerCase());
   }
+  if (p.get('cp')) localStorage.setItem('wishi-coparent', p.get('cp').trim().toLowerCase());
   if (p.get('su') || p.get('sx') || p.get('st')) sessionStorage.setItem('wishi-share', JSON.stringify({ url: p.get('su'), text: p.get('sx'), title: p.get('st') }));
   if (p.get('su') || p.get('sx') || p.get('st')) history.replaceState(null, '', location.pathname);
   if (p.get('p') || p.get('t')) sessionStorage.setItem('wishi-nav', JSON.stringify({ p: p.get('p'), t: p.get('t') }));
-  if (i || p.get('p') || p.get('t')) history.replaceState(null, '', location.pathname);
+  if (i || p.get('cp') || p.get('p') || p.get('t')) history.replaceState(null, '', location.pathname);
 })();
 
 function derive(data, me) {
   const managed = new Set(data.managers.filter((m) => m.user_id === me).map((m) => m.profile_id));
   const myProfile = data.profiles.find((p) => p.owner_user === me && p.kind === 'self');
+  data.profiles.forEach((p) => { if (p.owner_user === me) managed.add(p.id); });
   const myProfiles = data.profiles.filter((p) => managed.has(p.id)).sort((a, b) => (a.kind === 'self' ? -1 : b.kind === 'self' ? 1 : a.name.localeCompare(b.name)));
   const friendIds = data.friends.filter((f) => f.user_id === me).map((f) => f.friend_id);
   const friendSet = new Set(friendIds);
@@ -135,6 +137,17 @@ function App() {
   // invitation en attente
   useEffect(() => {
     if (!d || !d.myProfile) return;
+    const cp = localStorage.getItem('wishi-coparent');
+    if (cp) {
+      rpc('wishi_accept_coparent', { p_code: cp }).then(async (r) => {
+        localStorage.removeItem('wishi-coparent');
+        if (r && r.ok) {
+          await reload();
+          setListPid(r.kid_id); setTab('list');
+          toast(`Vous gérez maintenant la liste de ${r.kid} avec ${r.name} !`);
+        } else if (r && r.error !== 'self') toast("Ce lien co-parent n'est plus valable");
+      }).catch(() => {});
+    }
     const code = localStorage.getItem('wishi-invite');
     if (!code) return;
     rpc('wishi_accept_invite', { p_code: code }).then((r) => {
@@ -191,7 +204,7 @@ function App() {
   const lvl = levelOf(d.myProfile.xp);
   const xpIn = (d.myProfile.xp || 0) % 100;
 
-  const TABS = [['list', 'Ma liste', 'list'], ['friends', 'Proches', 'users'], ['add'], ['moments', 'Moments', 'cal'], ['me', 'Moi', 'user']];
+  const TABS = [['list', 'Mes listes', 'list'], ['friends', 'Proches', 'users'], ['add'], ['moments', 'Moments', 'cal'], ['me', 'Moi', 'user']];
 
   return html`<div class="app">
     <header class="hdr">

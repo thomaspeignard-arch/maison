@@ -3,6 +3,7 @@ import { html, Icon, Av, SheetHead, Busy, Switch, COLORS } from './ui.js';
 import { sb, must, rpc, callAuth, fmtDay } from './lib.js';
 import { AVATARS, CATS, levelOf } from './avatars.js';
 import { shareMyList } from './list.js';
+import { openShare } from './share.js';
 import { pushState, pushEnable, pushDisable, pushSync, isIos } from './push.js';
 import { useEffect } from 'preact/hooks';
 import { FeedbackList } from './feedback.js';
@@ -21,7 +22,7 @@ function Gallery({ value, onPick, level }) {
     })}</div>`;
 }
 
-function ProfileSheet({ ctx, prof }) {
+export function ProfileSheet({ ctx, prof }) {
   const isNew = !prof;
   const p = prof || { kind: 'kid', name: '', birthday: null, avatar: 'bunny', color: '#FFE8A3', she: null, facts: '', clothing_size: '', shoe_size: '' };
   const [name, setName] = useState(p.name);
@@ -77,7 +78,12 @@ function CoParentSheet({ ctx, kid }) {
   return html`
     <${SheetHead} title="Co-parents" sub=${'Qui gère la liste de ' + kid.name + ' ?'} onClose=${ctx.close} />
     <span class="muted xs">Un co-parent peut ajouter des vœux, valider les propositions et voir les réservations. Le premier qui répond décide.</span>
-    ${friends.length === 0 && html`<div class="card dashed center muted small">Invitez d'abord l'autre parent comme proche.</div>`}
+    <${Busy} cls="btn block" style="background:linear-gradient(180deg,#4BE47A,#25D366);color:#fff;box-shadow:0 4px 0 #1AA34E" onClick=${async () => {
+      const code = await rpc('wishi_create_coparent_invite', { p_kid: kid.id });
+      openShare(ctx, { text: `Rejoins-moi sur Wishi pour gérer ensemble la liste de cadeaux de ${kid.name} 🎁 :`, url: location.origin + location.pathname + '?cp=' + code });
+    }}><span>👪</span> Inviter l'autre parent</${Busy}>
+    <span class="muted xs center">Il ou elle reçoit un lien : en s'inscrivant (ou en se connectant), la liste de ${kid.name} apparaît aussitôt dans ses listes.</span>
+    ${friends.length > 0 && html`<span class="b small" style="margin-top:6px">Ou choisir parmi vos proches :</span>`}
     ${friends.map((f) => {
       const on = current.includes(f.owner_user);
       const owner = kid.owner_user === f.owner_user;

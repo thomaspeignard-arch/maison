@@ -53,8 +53,10 @@ export function Onboarding({ onKey }) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    const cp = localStorage.getItem('wishi-coparent');
     const c = localStorage.getItem('wishi-invite');
-    if (c) rpc('wishi_invite_info', { p_code: c }).then(setInv).catch(() => {});
+    if (cp) rpc('wishi_coparent_info', { p_code: cp }).then((r) => r && setInv({ ...r, coparent: true })).catch(() => {});
+    else if (c) rpc('wishi_invite_info', { p_code: c }).then(setInv).catch(() => {});
   }, []);
 
   const register = async ({ name, birthday, avatar }) => {
@@ -88,7 +90,7 @@ export function Onboarding({ onKey }) {
       ${inv && html`<div class="card yellow row">
         <${Av} id=${inv.avatar} u=${4} box=${60} bg=${inv.color} />
         <div class="col" style="gap:2px"><span class="fred b" style="font-size:20px">${inv.name} t'invite !</span>
-          <span class="small b">Crée ton compte pour voir sa liste et partager la tienne.</span></div>
+          <span class="small b">${inv.coparent ? `Crée ton compte pour gérer avec ${inv.name} la liste de cadeaux de ${inv.kid}.` : 'Crée ton compte pour voir sa liste et partager la tienne.'}</span></div>
       </div>`}
       <div class="card col" style="gap:10px">
         <h1 class="h1" style="font-size:28px;line-height:1.1">Une photo = un vœu.<br/>Offrir devient un jeu.</h1>

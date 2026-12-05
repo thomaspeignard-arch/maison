@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { html, Icon, Av, Hearts, Switch, Thumb, SheetHead, Busy } from './ui.js';
 import { openShare } from './share.js';
+import { ProfileSheet } from './me.js';
 import { sb, rpc, must, money, hostOf } from './lib.js';
 
 export function inviteUrl(code) {
@@ -106,10 +107,12 @@ export function MyList({ ctx }) {
   };
 
   return html`
-    ${d.myProfiles.length > 1 && html`<div class="hscroll" style="gap:8px">
+    <div class="hscroll" style="gap:8px">
       ${d.myProfiles.map((p) => html`<button class=${'chip row' + (p.id === pid ? ' on' : '')} style="gap:6px;flex:none" onClick=${() => ctx.setListPid(p.id)}>
-        <${Av} id=${p.avatar} u=${2} /> ${p.kind === 'self' ? 'Ma liste' : p.name}</button>`)}
-    </div>`}
+        <${Av} id=${p.avatar} u=${2} /> ${p.kind === 'self' ? 'Moi' : p.name}</button>`)}
+      <button class="chip row" style="gap:6px;flex:none;background:transparent;box-shadow:none;border:2px dashed #B7A6FF;color:#5A3BE0"
+        onClick=${() => ctx.open('custom', { render: (c) => html`<${ProfileSheet} ctx=${c} prof=${null} />` })}>+ Liste d'un enfant</button>
+    </div>
     <div class="row between">
       <div class="col" style="gap:0">
         <h1 class="h1">${isKid ? 'Liste de ' + prof.name : 'Ma liste'}</h1>
