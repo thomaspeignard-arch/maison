@@ -4,6 +4,7 @@ import { sb, must, rpc, callAuth, fmtDay } from './lib.js';
 import { AVATARS, CATS, levelOf } from './avatars.js';
 import { shareMyList } from './list.js';
 import { askInvite } from './invites.js';
+import { canInstall, onInstallChange, promptInstall, isStandalone, isAndroid, isIosDevice } from './install.js';
 import { pushState, pushEnable, pushDisable, pushSync, isIos } from './push.js';
 import { useEffect } from 'preact/hooks';
 import { FeedbackList } from './feedback.js';
@@ -130,6 +131,21 @@ function PushRow({ ctx }) {
   }} />`;
 }
 
+export function InstallCard({ ctx, compact }) {
+  const [, force] = useState(0);
+  useEffect(() => onInstallChange(() => force((n) => n + 1)), []);
+  if (isStandalone()) return null;
+  const ios = isIosDevice(), android = isAndroid();
+  return html`<div class="card sky col" style="gap:8px;animation:none">
+    <span class="b">📲 Installer Wishi sur ton téléphone</span>
+    <span class="small b">${ios ? "Dans Safari : bouton Partager, puis « Sur l'écran d'accueil ». Ouvre ensuite Wishi depuis l'icône et reconnecte-toi avec ta clé."
+      : android ? 'Une fois installée, Wishi apparaît dans le menu « Partager » de tes applis boutique, et reçoit les notifications.'
+      : "Menu du navigateur, puis « Installer l'application »."}</span>
+    ${canInstall() ? html`<button class="btn purple block" onClick=${async () => { if (await promptInstall()) ctx.toast('Wishi est installée ! 🎉'); }}>Installer Wishi</button>`
+      : android && html`<span class="xs b" style="background:#fff;border-radius:12px;padding:8px 10px">Dans Chrome : menu ⋮ → <b>« Installer l'application »</b> (et non « Ajouter à l'écran d'accueil »). Si Wishi était déjà installée, désinstalle-la puis réinstalle-la pour qu'elle apparaisse dans Partager.</span>`}
+  </div>`;
+}
+
 const NOTIF_KINDS = [['proposal', 'Réponses et propositions de cadeaux'], ['suggest', 'Idées « ça va te plaire »'], ['thanks', 'Mercis reçus'], ['visit', 'Quelqu\'un consulte ma liste'], ['list', 'Un proche ajoute un vœu'], ['gift', 'Cadeaux offerts entre proches'], ['heart', 'Cœurs reçus']];
 
 export function Me({ ctx }) {
@@ -186,11 +202,7 @@ export function Me({ ctx }) {
       }} />`)}
     </div>
 
-    ${!standalone && html`<div class="card sky col" style="gap:6px">
-      <span class="b">📲 Installer Wishi sur l'écran d'accueil</span>
-      <span class="small b">${ios ? 'Dans Safari : bouton Partager, puis « Sur l\'écran d\'accueil ». Ensuite, reconnectez-vous avec votre clé dans l\'appli installée.'
-        : 'Menu du navigateur (⋮), puis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».'}</span>
-    </div>`}
+    ${!standalone && html`<${InstallCard} ctx=${ctx} />`}
 
     <button class="btn block" onClick=${() => ctx.restartTour()}>🧭 Revoir le guide</button>
     <button class="btn sky block" onClick=${() => openC((c) => html`<${FeedbackList} ctx=${c} />`)}><span>💬</span> Commentaires des testeurs</button>

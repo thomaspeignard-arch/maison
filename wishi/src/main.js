@@ -1,4 +1,5 @@
 import { render } from 'preact';
+import './install.js';
 import { useState, useEffect, useMemo, useRef } from 'preact/hooks';
 import { html, Icon, Av } from './ui.js';
 import { sb, loadAll, rpc, loadPrefs, savePrefs } from './lib.js';

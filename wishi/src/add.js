@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'preact/hooks';
 import { html, Icon, Av, Hearts, SheetHead } from './ui.js';
+import { isStandalone, isAndroid, canInstall, promptInstall } from './install.js';
 import { sb, must, resizeImage, uploadImage, readQr, hostOf } from './lib.js';
 
 const MOMENT_IDEAS = ['Une rando ensemble', 'Un spectacle', 'Une journée rien que nous deux', 'Un resto', 'Un atelier créatif', 'Un ciné'];
@@ -158,6 +159,8 @@ export function AddSheet({ ctx, pid, shared }) {
     <${SheetHead} title=${suggest ? (proposal ? 'Proposer un cadeau' : 'Ça va te plaire !') : 'Nouveau vœu'}
       sub=${suggest ? 'pour ' + prof.name : null} onClose=${ctx.close} />
     <${ListPicker} ctx=${ctx} target=${target} setTarget=${setTarget} />
+    ${!shared && isAndroid() && !isStandalone() && html`<div class="card flat xs b" style="padding:8px 12px;animation:none">💡 Astuce : installe Wishi pour l'ajouter directement depuis le bouton « Partager » des applis boutique.
+      ${canInstall() && html` <button class="link" style="min-height:24px" onClick=${() => promptInstall()}>Installer</button>`}</div>`}
     ${suggest && html`<div class="card sky small b" style="padding:10px 12px;animation:none">${proposal
       ? `Proposition pour ${prof.name} : ses parents valident (ou répondent « il/elle l'a déjà »).`
       : `Suggestion « ça va te plaire » : ${prof.name} choisit de l'ajouter ou non à sa liste.`}</div>`}
