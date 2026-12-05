@@ -21,6 +21,8 @@ import { pushSync } from './push.js';
   if (i) {
     localStorage.setItem('wishi-invite', i.trim().toLowerCase());
   }
+  if (p.get('su') || p.get('sx') || p.get('st')) sessionStorage.setItem('wishi-share', JSON.stringify({ url: p.get('su'), text: p.get('sx'), title: p.get('st') }));
+  if (p.get('su') || p.get('sx') || p.get('st')) history.replaceState(null, '', location.pathname);
   if (p.get('p') || p.get('t')) sessionStorage.setItem('wishi-nav', JSON.stringify({ p: p.get('p'), t: p.get('t') }));
   if (i || p.get('p') || p.get('t')) history.replaceState(null, '', location.pathname);
 })();
@@ -116,6 +118,8 @@ function App() {
     const raw = sessionStorage.getItem('wishi-nav');
     if (raw) { sessionStorage.removeItem('wishi-nav'); try { navTo(JSON.parse(raw)); } catch (e) { /* ignore */ } }
     pushSync(loadPrefs());
+    const shr = sessionStorage.getItem('wishi-share');
+    if (shr) { sessionStorage.removeItem('wishi-share'); try { setTimeout(() => open('add', { shared: JSON.parse(shr) }), 50); } catch (e) { /* ignore */ } }
   }, [d && d.myProfile && d.myProfile.id]);
   useEffect(() => {
     if (!('serviceWorker' in navigator)) return;

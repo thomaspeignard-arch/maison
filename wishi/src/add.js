@@ -1,4 +1,4 @@
-import { useState, useRef } from 'preact/hooks';
+import { useState, useRef, useEffect } from 'preact/hooks';
 import { html, Icon, Av, Hearts, SheetHead } from './ui.js';
 import { sb, must, resizeImage, uploadImage, readQr, hostOf } from './lib.js';
 
@@ -20,10 +20,33 @@ function niceStore(host) {
   return base.charAt(0).toUpperCase() + base.slice(1);
 }
 
-export function AddSheet({ ctx, pid, suggest, proposal }) {
+export function extractUrl(s) {
+  const m = String(s || '').match(/https?:\/\/[^\s<>"']+/i);
+  return m ? m[0].replace(/[).,;!?»]+$/, '') : '';
+}
+
+function ListPicker({ ctx, target, setTarget }) {
+  const { d } = ctx;
+  const chip = (p, label) => html`<button key=${p.id} class=${'chip row' + (p.id === target ? ' on' : '')} style="gap:6px;flex:none" onClick=${() => setTarget(p.id)}>
+    <${Av} id=${p.avatar} u=${2} /> ${label}</button>`;
+  return html`<div class="col" style="gap:6px">
+    <span class="b small">Dans quelle liste ?</span>
+    <div class="hscroll" style="gap:8px;padding-bottom:4px">
+      ${d.myProfiles.map((p) => chip(p, p.kind === 'self' ? 'Ma liste' : p.name))}
+      ${d.otherProfiles.length > 0 && html`<span class="muted xs" style="align-self:center;flex:none;padding:0 2px">Suggérer à :</span>`}
+      ${d.otherProfiles.map((p) => chip(p, p.name))}
+    </div></div>`;
+}
+
+export function AddSheet({ ctx, pid, shared }) {
   const { d } = ctx;
   const [target, setTarget] = useState(pid || d.myProfile.id);
   const prof = d.profById[target];
+  const suggest = !d.managed.has(target);
+  const proposal = suggest && prof.kind === 'kid';
+  const [remoteImg, setRemoteImg] = useState(null);
+  const [looking, setLooking] = useState(false);
+  const lastLook = useRef('');
   const [kind, setKind] = useState('thing');
   const [title, setTitle] = useState('');
   const [price, setPrice] = useState('');
@@ -48,14 +71,39 @@ export function AddSheet({ ctx, pid, suggest, proposal }) {
       setKind('thing');
     } catch (x) { setErr("Impossible de lire l'image"); }
   };
-  const applyUrl = (v) => {
+  const lookTimer = useRef();
+  const lookup = async (u) => {
+    if (!/^https?:\/\/[^\s]+\.[^\s]+/i.test(u) || lastLook.current === u) return;
+    lastLook.current = u;
+    setLooking(true);
+    try {
+      const { data } = await sb.functions.invoke('wishi-preview', { body: { url: u } });
+      const blocked = !data || data.error || !data.ok || /just a moment|excuses|access denied|robot|captcha|attention required|^[\w.-]+\.(fr|com)$/i.test(data.title || '');
+      if (data && data.image && /\.svg(\?|$)|logo/i.test(data.image)) data.image = null;
+      if (!blocked) {
+        if (data.title) setTitle((t) => (!t || t === guessTitle(u) ? data.title : t));
+        if (data.store) setStore((s) => (!s || s === niceStore(hostOf(u)) ? data.store : s));
+        if (data.price != null) setPrice((p) => p || String(data.price).replace('.', ','));
+        if (data.image) setRemoteImg(data.image);
+      }
+    } catch (e) { /* aperçu facultatif */ } finally { setLooking(false); }
+  };
+  const applyUrl = (v, sharedTitle) => {
     setUrl(v);
     const host = hostOf(v);
     if (host) {
-      if (!store) setStore(niceStore(host));
-      if (!title) setTitle(guessTitle(v));
+      setStore((s) => s || niceStore(host));
+      setTitle((t) => t || sharedTitle || guessTitle(v));
+      clearTimeout(lookTimer.current);
+      lookTimer.current = setTimeout(() => lookup(v.trim()), 500);
     }
   };
+  useEffect(() => {
+    if (!shared) return;
+    const u = extractUrl(shared.url) || extractUrl(shared.text) || extractUrl(shared.title);
+    const t = [shared.title, shared.text].map((x) => String(x || '').replace(u, '').replace(/\s+/g, ' ').trim()).find((x) => x && x.length > 2) || '';
+    if (u) { setShowLink(true); applyUrl(u, t.slice(0, 140)); } else if (t) setTitle(t.slice(0, 140));
+  }, []);
   const onQr = async (e) => {
     const f = e.target.files && e.target.files[0];
     e.target.value = '';
@@ -75,7 +123,7 @@ export function AddSheet({ ctx, pid, suggest, proposal }) {
     setBusy(true);
     setErr(null);
     try {
-      const image_url = img ? await uploadImage(img.blob, ctx.me) : null;
+      const image_url = img ? await uploadImage(img.blob, ctx.me) : remoteImg;
       const p = price === '' ? null : Number(String(price).replace(',', '.'));
       const base = {
         profile_id: target, title: title.trim().slice(0, 140), store: store.trim() || null, price: Number.isFinite(p) ? p : null,
@@ -109,9 +157,16 @@ export function AddSheet({ ctx, pid, suggest, proposal }) {
   return html`
     <${SheetHead} title=${suggest ? (proposal ? 'Proposer un cadeau' : 'Ça va te plaire !') : 'Nouveau vœu'}
       sub=${suggest ? 'pour ' + prof.name : null} onClose=${ctx.close} />
-    ${!suggest && d.myProfiles.length > 1 && html`<div class="row wrap" style="gap:6px">
-      ${d.myProfiles.map((p) => html`<button class=${'chip row' + (p.id === target ? ' on' : '')} style="gap:6px" onClick=${() => setTarget(p.id)}>
-        <${Av} id=${p.avatar} u=${2} /> ${p.kind === 'self' ? 'Ma liste' : p.name}</button>`)}</div>`}
+    <${ListPicker} ctx=${ctx} target=${target} setTarget=${setTarget} />
+    ${suggest && html`<div class="card sky small b" style="padding:10px 12px;animation:none">${proposal
+      ? `Proposition pour ${prof.name} : ses parents valident (ou répondent « il/elle l'a déjà »).`
+      : `Suggestion « ça va te plaire » : ${prof.name} choisit de l'ajouter ou non à sa liste.`}</div>`}
+    ${(remoteImg || looking) && !img && html`<div class="row">
+      ${remoteImg ? html`<img src=${remoteImg} alt="Aperçu de l'article" referrerpolicy="no-referrer" onError=${() => setRemoteImg(null)}
+        style="width:92px;height:92px;object-fit:contain;background:#fff;border-radius:18px;box-shadow:0 6px 14px -6px rgba(43,35,80,.35)" />`
+      : html`<div class="spin" style="margin:8px;border-color:#E4DBFF;border-top-color:#7B5CFF"></div>`}
+      <div class="col grow small b" style="gap:4px">${looking ? "Je regarde l'article…" : 'Infos récupérées depuis la boutique ✓'}
+        ${remoteImg && html`<button class="link" style="min-height:30px;text-align:left" onClick=${() => setRemoteImg(null)}>Retirer l'image</button>`}</div></div>`}
 
     <div class="g4" style="gap:8px">
       ${tile('camera', 'Photo', !!img, () => camRef.current.click(), ['linear-gradient(180deg,#FFE0EE,#FFC2DD)', '#C2246E', '#F3A3C8'])}
