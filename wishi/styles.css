@@ -207,3 +207,22 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
 .tour-dots i.done { background: #7B5CFF; }
 
 .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* Bannière anniversaire */
+.card.bday { display: flex; align-items: center; gap: 10px; padding: 12px; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #FFF4C7 0%, #FFE1EF 100%); box-shadow: 0 4px 0 #F5C6DB, 0 10px 24px -14px rgba(255,79,160,.6); }
+.card.bday.today { background: linear-gradient(135deg, #FFD66B 0%, #FF8FC4 100%); box-shadow: 0 4px 0 #E26FA5, 0 12px 26px -12px rgba(255,79,160,.7); }
+.card.bday .x { width: 32px; height: 32px; background: rgba(255,255,255,.7); box-shadow: none; font-size: 14px; }
+.bday-cake { font-size: 34px; flex: none; animation: cakeBob 2.4s ease-in-out infinite; }
+.bday-when { text-transform: uppercase; letter-spacing: .6px; color: #B0175E; }
+.card.bday.today .bday-when { color: #6B0F3A; }
+@keyframes cakeBob { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-4px) rotate(6deg); } }
+/* Confettis */
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 200; overflow: hidden; }
+.confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 3px; opacity: .95; animation: confFall var(--t,1.6s) cubic-bezier(.25,.6,.4,1) forwards; }
+@keyframes confFall { to { transform: translate(var(--dx,0), 105vh) rotate(var(--r,540deg)); opacity: .9; } }
+/* Pop du titre de niveau */
+.lvlup { position: fixed; left: 50%; top: 38%; z-index: 201; transform: translate(-50%,-50%) scale(.6); opacity: 0; pointer-events: none;
+  background: linear-gradient(160deg, #FFE27A, #FFC93C); color: #5A2E00; border-radius: 28px; padding: 18px 26px; text-align: center;
+  box-shadow: 0 6px 0 #E3A10E, 0 20px 40px -10px rgba(43,35,80,.5); animation: lvlPop 2.6s ease forwards; }
+@keyframes lvlPop { 10% { opacity: 1; transform: translate(-50%,-50%) scale(1.08); } 18% { transform: translate(-50%,-50%) scale(1); } 80% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-60%) scale(.95); } }
+@media (prefers-reduced-motion: reduce) { .bday-cake, .confetti i { animation: none; } .confetti { display: none; } .lvlup { animation-duration: .01s; } }
