@@ -563,3 +563,9 @@ a { color: var(--brand); }
 .tu-field .tu-line { flex: 1; }
 .tu-paste { background: #F2F0F7; border-radius: 6px; padding: 2px 6px; font-size: 8.5px; }
 @media (prefers-reduced-motion: reduce) { .tu-share { animation: none; } }
+.tu-note { background: #FFF8E6; border: 1px solid #F5E3B3; border-radius: 14px; padding: 10px 12px; line-height: 1.4; }
+.tu-sc { border-color: #CDBBFF; background: linear-gradient(180deg, #FBF9FF, #fff); }
+.tu-sc-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.4; }
+.tu-sc-steps li::marker { color: #6C3CE9; font-weight: 800; }
+.tu-url-box { display: flex; gap: 8px; align-items: center; background: #F2F0F7; border-radius: 12px; padding: 8px 8px 8px 12px; }
+.tu-url-box code { flex: 1; font-size: 12px; word-break: break-all; color: #3A3654; }
