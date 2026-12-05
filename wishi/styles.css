@@ -439,3 +439,12 @@ a { color: var(--brand); }
 .gplus { width: 52px; height: 52px; border-radius: 16px; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center;
   box-shadow: 0 8px 18px -8px rgba(108,60,233,.8); }
 .countchip { display: inline-block; min-width: 22px; padding: 0 7px; margin-right: 4px; border-radius: 999px; background: var(--brand); color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
+
+/* Proches en galerie */
+.gcta { align-self: flex-start; margin-top: 6px; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: var(--brand, #6C3CE9); color: #fff; text-shadow: none; }
+.gres.gpool { background: #FFF1CC; color: #8A5A00; }
+.gres.gpool.ok { background: #E7F8F0; color: #0A7F55; }
+.gcard.taken .gimg img, .gcard.taken .gicon { filter: grayscale(.85); opacity: .55; }
+.gcard.taken.photo .gimg::after { background: linear-gradient(180deg, rgba(10,8,24,.05), rgba(10,8,24,.8)); }
+.fhero { border-radius: 18px; overflow: hidden; background: #F2F0F7; aspect-ratio: 4 / 3; }
+.fhero img { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
