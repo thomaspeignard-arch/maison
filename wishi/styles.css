@@ -226,3 +226,6 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
   box-shadow: 0 6px 0 #E3A10E, 0 20px 40px -10px rgba(43,35,80,.5); animation: lvlPop 2.6s ease forwards; }
 @keyframes lvlPop { 10% { opacity: 1; transform: translate(-50%,-50%) scale(1.08); } 18% { transform: translate(-50%,-50%) scale(1); } 80% { opacity: 1; transform: translate(-50%,-50%) scale(1); } 100% { opacity: 0; transform: translate(-50%,-60%) scale(.95); } }
 @media (prefers-reduced-motion: reduce) { .bday-cake, .confetti i { animation: none; } .confetti { display: none; } .lvlup { animation-duration: .01s; } }
+.pool { display: flex; flex-direction: column; gap: 6px; background: #F3EFFF; border-radius: 16px; padding: 10px 12px; }
+.pool-bar { height: 8px; border-radius: 8px; background: #fff; overflow: hidden; }
+.pool-bar > div { height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--purple), var(--pink)); transition: width .4s; }
