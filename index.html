@@ -1197,7 +1197,7 @@ function badgeSection(k){
     else { const nw = got.filter(x => seen.indexOf(x.b.id) < 0); if (nw.length){ localStorage.setItem(key, JSON.stringify(ids)); S.badgePop = nw.map(x => x.b.name); setTimeout(() => { confetti(true); beep(SFX.all); }, 250); } } } catch(e){}
   const sorted = got.concat(L.filter(x => !x.ok).sort((a, b) => b.v / b.b.goal - a.v / a.b.goal));
   const shown = S.showBadges ? sorted : sorted.slice(0, Math.max(4, got.length));
-  return '<section class="sec cat c-bdg"><h3>🏅 Mes badges <span class="cnt ok">' + got.length + ' / ' + L.length + '</span><button class="lnk" data-act="showbadges">' + (S.showBadges ? 'Moins' : 'Tout voir') + '</button></h3>' + (S.badgePop ? '<div class="bravo">' + ic('etoile') + 'Nouveau badge : ' + esc(S.badgePop.join(', ')) + ' !</div>' : '') + '<div class="bgrid">' + shown.map(x => '<button class="bcard2' + (x.ok ? ' ok' : '') + '" data-act="say" data-v="' + esc(x.b.name + '. ' + x.b.desc + (x.ok ? '. Gagné !' : '. ' + x.v + ' sur ' + x.b.goal)) + '">' + badgeSvg(x.b, x.ok) + '<b>' + esc(x.b.name) + '</b><small>' + (x.ok ? 'Gagné !' : x.v + ' / ' + x.b.goal) + '</small>' + (x.ok ? '' : '<span class="rbar"><i style="width:' + Math.round(x.v / x.b.goal * 100) + '%"></i></span>') + '</button>').join('') + '</div></section>';
+  return '<section class="sec cat c-bdg"><h3>🏅 Mes badges <span class="cnt ok">' + got.length + ' / ' + L.length + '</span><button class="lnk" data-act="showbadges">' + (S.showBadges ? 'Moins' : 'Tout voir') + '</button></h3>' + (S.badgePop ? '<div class="bravo">' + ic('etoile') + 'Nouveau badge : ' + esc(S.badgePop.join(', ')) + ' !</div>' : '') + '<div class="bgrid">' + shown.map(x => '<button class="bcard2' + (x.ok ? ' ok' : '') + '" data-act="binfo" data-id="' + esc(x.b.id) + '">' + badgeSvg(x.b, x.ok) + '<b>' + esc(x.b.name) + '</b><small>' + (x.ok ? 'Gagné !' : x.v + ' / ' + x.b.goal) + '</small>' + (x.ok ? '' : '<span class="rbar"><i style="width:' + Math.round(x.v / x.b.goal * 100) + '%"></i></span>') + '</button>').join('') + '</div></section>';
 }
 function routineKind(){ const hr = new Date().getHours(); return hr < 12 ? 'matin' : hr >= 16 ? 'soir' : ''; }
 function routineTasks(k, kind){ const dt = today(); return req(tasksFor(k.id, dt)).filter(t => t.routine === kind && !t.shared); }
@@ -1422,7 +1422,7 @@ function top(title, sub, extra, k){
 }
 function foot(){
   const st = {loading:'Connexion…', ok:'Synchronisé en direct', slow:'Connexion lente : les données peuvent ne pas être à jour', off:'Code famille manquant : ouvre le lien famille', err:'Connexion perdue, recharge la page'}[S.status];
-  return '<div class="foot"><span>' + esc(st) + ' · v55</span><button class="lnk" data-act="parent">Espace parents</button></div>';
+  return '<div class="foot"><span>' + esc(st) + ' · v56</span><button class="lnk" data-act="parent">Espace parents</button></div>';
 }
 
 function vHome(){
@@ -2496,6 +2496,9 @@ function act(a, v, id){
     case 'etaclr': { if (!db || !S.kid) return; const dt = today(), o = {}; o[S.kid] = {t: '', at: Date.now()}; S.etas = Object.assign({}, S.etas); S.etas[dt] = Object.assign({}, S.etas[dt] || {}, o); write('etas/' + dt, () => db.doc('etas/' + dt).update(o)); S.etaOpen = false; break; }
     case 'pushtog': if (S.kid) pushToggle(S.kid); return;
     case 'recap': { const kk = kids().find(x => x.id === S.kid); if (kk){ const tx = recapText(kk); say(tx); S.note = '🔊 ' + tx; } break; }
+    case 'binfo': { const kk = kids().find(x => x.id === S.kid); if (!kk) break; const x = badgesFor(kk).find(y => y.b.id === id); if (!x) break;
+      const left = x.b.goal - x.v, txt = 'Pour gagner ce badge : ' + x.b.desc.charAt(0).toLowerCase() + x.b.desc.slice(1) + '. ' + (x.ok ? 'Bravo, tu l’as gagné !' : 'Tu en es à ' + x.v + ' sur ' + x.b.goal + ' : encore ' + left + ' et il est à toi !');
+      S.ask = {a: 'askno', title: (x.ok ? '🏅 ' : '') + x.b.name, yes: 'D’accord', text: txt}; say(x.b.name + '. ' + txt); break; }
     case 'histo': S.view = 'histo'; window.scrollTo(0, 0); break;
     case 'showbadges': S.showBadges = !S.showBadges; break;
     case 'xopen': S.showExtra = true; break;
