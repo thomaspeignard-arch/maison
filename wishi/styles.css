@@ -658,3 +658,5 @@ a { color: var(--brand); }
 .photo-add { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding: 12px 14px; border-radius: 16px; border: 1.5px dashed #CDBEFF; background: #FAF8FF; }
 .readline { display: flex; gap: 8px; align-items: center; font-size: 13px; font-weight: 700; color: #6C3CE9; padding: 2px 4px; }
 .readline.ok { color: #0B7A55; }
+.wanttoo { color: #C2246E; border-color: #F7C6DC; background: #FFF5FA; }
+.chip.lchip { display: inline-flex; align-items: center; gap: 6px; flex-direction: row; white-space: nowrap; padding-left: 5px; }
