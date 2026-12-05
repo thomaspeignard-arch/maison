@@ -1,6 +1,6 @@
 // Wishi : réseau d'abord, cache en secours (hors-ligne minimal) + notifications push.
-const CACHE = 'wishi-v13';
-const SHELL = ['./', 'index.html', 'styles.css?v=13', 'app.js?v=13', 'manifest.json', 'icons/icon-192.png'];
+const CACHE = 'wishi-v14';
+const SHELL = ['./', 'index.html', 'styles.css?v=14', 'app.js?v=14', 'manifest.json', 'icons/icon-192.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
@@ -8,7 +8,9 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then((r) => {
+  // pages et fichiers non versionnés : toujours revalider auprès du serveur (pas de cache HTTP périmé)
+  const fresh = e.request.mode === 'navigate' || !u.search;
+  e.respondWith(fetch(e.request, fresh ? { cache: 'no-cache' } : undefined).then((r) => {
     if (r.ok) { const cp = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, cp)); }
     return r;
   }).catch(() => caches.match(e.request).then((r) => r || caches.match('index.html'))));
