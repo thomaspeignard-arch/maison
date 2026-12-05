@@ -405,3 +405,37 @@ a { color: var(--brand); }
 .stat { font-variant-numeric: tabular-nums; }
 .whearts .hearts { padding: 0; margin: 0; }
 .wcard .wbody { width: 100%; }
+
+/* ===== Galerie « Mes listes » ===== */
+.wgrid { gap: 10px; grid-auto-flow: dense; }
+.gcard { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--tint, #F2F0F7); isolation: isolate;
+  box-shadow: 0 1px 2px rgba(23,20,43,.06), 0 10px 24px -14px rgba(23,20,43,.35); transition: transform .2s; }
+.gcard:active { transform: scale(.985); }
+.gcard.feat { grid-column: span 2; aspect-ratio: 16 / 11; }
+.gimg { position: absolute; inset: 0; border: 0; padding: 0; background: transparent; display: flex; align-items: center; justify-content: center; }
+.gimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gcard.photo .gimg::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10,8,24,0) 42%, rgba(10,8,24,.22) 62%, rgba(10,8,24,.78) 100%); }
+.gicon { color: var(--tint-ink); opacity: .55; margin-bottom: 34%; display: flex; }
+.gcard.feat .gicon { margin-bottom: 18%; }
+.gprice { position: absolute; top: 10px; left: 10px; z-index: 2; background: #fff; color: var(--ink); font-weight: 800; font-size: 13px; letter-spacing: -.01em;
+  padding: 5px 10px; border-radius: 999px; box-shadow: 0 2px 8px rgba(23,20,43,.18); font-variant-numeric: tabular-nums; }
+.ghearts { position: absolute; top: 10px; right: 10px; z-index: 2; background: rgba(255,255,255,.92); border-radius: 999px; padding: 4px 7px; display: flex;
+  box-shadow: 0 2px 8px rgba(23,20,43,.15); }
+.ghearts .hearts { padding: 0; margin: 0; }
+.gcap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; border: 0; background: none; text-align: left; padding: 12px 12px 12px;
+  display: flex; flex-direction: column; gap: 2px; color: var(--ink); }
+.gcard.photo .gcap { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+.gtitle { font-weight: 800; font-size: 15px; line-height: 1.22; letter-spacing: -.015em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gcard.feat .gtitle { font-size: 20px; letter-spacing: -.02em; }
+.gmeta { font-size: 12px; font-weight: 600; opacity: .8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gcard.noimg .gmeta { color: var(--tint-ink); opacity: 1; }
+.gfav { align-self: flex-start; font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; background: var(--pink); color: #fff;
+  padding: 3px 8px; border-radius: 999px; margin-bottom: 4px; text-shadow: none; }
+.gres { align-self: flex-start; margin-top: 4px; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.9); color: var(--muted); text-shadow: none; }
+.gres.ok { background: #E7F8F0; color: #0A7F55; }
+.gadd { border: 1.5px dashed #CFC6F3; background: linear-gradient(160deg, #FBFAFF, #F3EFFF); box-shadow: none; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 10px; color: var(--brand); font-weight: 800; font-size: 14px; padding: 0; }
+.gplus { width: 52px; height: 52px; border-radius: 16px; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 18px -8px rgba(108,60,233,.8); }
+.countchip { display: inline-block; min-width: 22px; padding: 0 7px; margin-right: 4px; border-radius: 999px; background: var(--brand); color: #fff; font-size: 12px; line-height: 20px; text-align: center; }
