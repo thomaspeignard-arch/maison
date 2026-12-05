@@ -465,3 +465,15 @@ a { color: var(--brand); }
 .tag.who { background: #F1ECFF; color: #5B2FD6; font-weight: 800; }
 .pub { max-width: 560px; margin: 0 auto; padding: 22px 16px 40px; display: flex; flex-direction: column; gap: 14px; min-height: 100vh; }
 .pub .gcard { border: 0; padding: 0; font: inherit; text-align: left; }
+
+/* Prix suivis, variantes, historique */
+.gprice.drop { background: #E7F8F0; color: #0A7F55; display: inline-flex; gap: 5px; align-items: center; }
+.gdrop { background: #12B886; color: #fff; border-radius: 999px; padding: 1px 6px; font-size: 11px; }
+.pdrop { color: #0A7F55; display: inline-flex; align-items: center; gap: 4px; }
+.pdrop svg { transform: rotate(90deg); }
+.vchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.vchips .tag { background: #F1ECFF; color: #5B2FD6; font-weight: 700; text-transform: none; }
+.warnline { color: #C2410C; display: inline-flex; gap: 5px; align-items: center; }
+.warnbox { background: #FFF4E6; border-color: #FFD8A8; }
+.hist { padding: 6px 0; border-top: 1px solid #F0EEF5; }
+.gprice.drop { flex-direction: column; align-items: flex-start; gap: 3px; border-radius: 12px; padding-top: 5px; padding-bottom: 5px; }
