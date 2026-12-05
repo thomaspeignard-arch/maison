@@ -191,6 +191,7 @@ export function Me({ ctx }) {
         : 'Menu du navigateur (⋮), puis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».'}</span>
     </div>`}
 
+    <button class="btn block" onClick=${() => ctx.restartTour()}>🧭 Revoir le guide</button>
     <button class="btn sky block" onClick=${() => openC((c) => html`<${FeedbackList} ctx=${c} />`)}><span>💬</span> Commentaires des testeurs</button>
     <span class="muted xs center" style="margin-top:-6px">Pour commenter un écran : touchez 💬 en haut, puis l'élément concerné.</span>
     <div class="card col" style="gap:8px">

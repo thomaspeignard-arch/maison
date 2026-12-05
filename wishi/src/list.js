@@ -118,7 +118,7 @@ export function MyList({ ctx }) {
         <h1 class="h1">${isKid ? 'Liste de ' + prof.name : 'Ma liste'}</h1>
         <span class="muted small">${items.length} vœu${items.length > 1 ? 'x' : ''}${isKid ? '' : ' · tes proches réservent en secret'}</span>
       </div>
-      <button class="btn sm yellow" onClick=${() => shareMyList(ctx, isKid ? `La liste de vœux de ${prof.name} est sur Wishi ! Rejoins-nous pour la voir :` : null)}>
+      <button id="tour-share" class="btn sm yellow" onClick=${() => shareMyList(ctx, isKid ? `La liste de vœux de ${prof.name} est sur Wishi ! Rejoins-nous pour la voir :` : null)}>
         <${Icon} n="share" s=${18} /> Partager</button>
     </div>
 

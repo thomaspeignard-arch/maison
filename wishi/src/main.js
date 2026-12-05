@@ -13,6 +13,7 @@ import { NotifSheet, notifText } from './notifs.js';
 import { HeartSheet as HeartSheetLazy } from './hearts.js';
 import { FeedbackLayer } from './feedback.js';
 import { pushSync } from './push.js';
+import { Tour, tourStep, setTourStep } from './tour.js';
 
 // invitation dans l'URL : on la garde jusqu'à ce qu'elle soit acceptée
 (() => {
@@ -60,7 +61,8 @@ function App() {
   const [sheet, setSheet] = useState(null);
   const [toastMsg, setToastMsg] = useState(null);
   const [banner, setBanner] = useState(null);
-  const [fb, setFb] = useState(null); // nom de l'écran commenté
+  const [fb, setFb] = useState(null);
+  const [tour, setTour] = useState(tourStep()); // nom de l'écran commenté
   const [newKey, setNewKey] = useState(null);
   const [prefs, setPrefsState] = useState(loadPrefs());
   const seenNotifs = useRef(null);
@@ -199,7 +201,7 @@ function App() {
   }
   if (!d.myProfile) return html`<div class="app"><${SetupProfile} onDone=${reload} /></div>`;
 
-  const ctx = { me, data, d, reload, toast, open, close, xp, prefs, setPrefs, go, setData, listPid, setListPid, friendPid, setFriendPid };
+  const ctx = { restartTour: () => { setTourStep(0); setTour(0); setTab('list'); }, me, data, d, reload, toast, open, close, xp, prefs, setPrefs, go, setData, listPid, setListPid, friendPid, setFriendPid };
   const unread = data.notifs.filter((n) => !n.read && !(prefs.notifOff || {})[n.kind]).length;
   const lvl = levelOf(d.myProfile.xp);
   const xpIn = (d.myProfile.xp || 0) % 100;
@@ -234,7 +236,7 @@ function App() {
     <nav class="tabs">
       ${TABS.map(([id, label, ic]) => id === 'add'
         ? html`<button class="plus" aria-label="Ajouter un vœu" onClick=${() => open('add', { pid: tab === 'list' && listPid ? listPid : d.myProfile.id })}><${Icon} n="plus" s=${30} w=${3.2} /></button>`
-        : html`<button class=${'tab' + (tab === id ? ' on' : '')} aria-current=${tab === id ? 'page' : null} onClick=${() => setTab(id)}>
+        : html`<button id=${'tab-' + id} class=${'tab' + (tab === id ? ' on' : '')} aria-current=${tab === id ? 'page' : null} onClick=${() => setTab(id)}>
             <span class="ic"><${Icon} n=${ic} /></span>${label}</button>`)}
     </nav>
     ${sheet && html`<div class="ov" onClick=${close}><div class="sheet" role="dialog" aria-modal="true" onClick=${(e) => e.stopPropagation()}>
@@ -246,6 +248,9 @@ function App() {
     ${banner && html`<button class="banner" onClick=${() => { setBanner(null); open('notifs'); }}>
       <${Av} id=${(d.selfOf[banner.actor] || {}).avatar || 'knight'} u=${3} box=${44} bg=${(d.selfOf[banner.actor] || {}).color} />
       <span class="grow small b" style="text-align:left">${notifText(banner)}</span></button>`}
+    ${tour >= 0 && !sheet && !fb && !newKey && tab === 'list' && html`<${Tour} step=${tour}
+      onNext=${() => { const n = tour + 1; setTourStep(n); setTour(n >= 3 ? -1 : n); if (n >= 3) setTimeout(() => toast('Bravo, tu es prêt·e ! 🎉 +20 XP'), 600), xp(20); }}
+      onSkip=${() => { setTourStep(-1); setTour(-1); }} />`}
     ${fb && html`<${FeedbackLayer} ctx=${ctx} screen=${fb} onExit=${() => setFb(null)} />`}
     ${toastMsg && html`<div class="toast" role="status">${toastMsg}</div>`}
   </div>`;
