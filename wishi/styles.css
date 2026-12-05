@@ -20,7 +20,7 @@ a { color: var(--purple); }
 .fred { font-family: Fredoka, sans-serif; }
 img.avimg { display: block; }
 
-.app { max-width: 480px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden;
+.app { overflow-anchor: none; max-width: 480px; margin: 0 auto; height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden;
   background: radial-gradient(120% 60% at 100% 0%, #E9E2FF 0%, transparent 60%), radial-gradient(90% 50% at 0% 100%, #FFE7F3 0%, transparent 60%), var(--bg); }
 @media (min-width: 520px) { body { background: linear-gradient(160deg, #3B22B8, #8A2FC9); } .app { box-shadow: 0 0 60px rgba(0,0,0,.35); } }
 

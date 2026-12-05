@@ -208,7 +208,7 @@ function App() {
 
   const TABS = [['list', 'Mes listes', 'list'], ['friends', 'Proches', 'users'], ['add'], ['moments', 'Moments', 'cal'], ['me', 'Moi', 'user']];
 
-  return html`<div class="app">
+  return html`<div class="app" onScroll=${(e) => { if (e.currentTarget.scrollTop) e.currentTarget.scrollTop = 0; }}>
     <header class="hdr">
       <div class="hdr-row">
         <div class="logo"><span class="logo-box"><${Icon} n="gift" s=${21} w=${2.6} /></span><span class="logo-txt">wishi</span></div>

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'preact/hooks';
 import { html, Icon, Av, Hearts, Thumb, SheetHead, Busy, CARD_STYLES } from './ui.js';
 import { sb, rpc, must, money, hostOf, nextBirthday, ageOf, fmtDay } from './lib.js';
 import { shareMyList } from './list.js';
+import { SentInvites } from './invites.js';
 
 const visited = new Set();
 
@@ -98,7 +99,8 @@ export function Friends({ ctx }) {
         <span class="fred b" style="font-size:20px">Invite ta tribu !</span>
         <span class="small b">Envoie ton lien à ta famille et tes amis : dès qu'ils s'inscrivent, vous voyez vos listes respectives.</span>
         <button class="btn pink" onClick=${() => shareMyList(ctx)}><${Icon} n="share" s=${20} /> Envoyer mon lien</button>
-      </div>`;
+      </div>
+      <${SentInvites} ctx=${ctx} />`;
   }
 
   const budget = d.myProfile.budget;
@@ -167,5 +169,6 @@ export function Friends({ ctx }) {
           ${s.reason && html`<span class="muted xs">« ${s.reason} »</span>`}</div>
         <span class="tag" style=${{ background: STATUS[s.status][1] }}>${STATUS[s.status][0]}</span>
       </div>`)}`}
+    <${SentInvites} ctx=${ctx} compact />
   `;
 }

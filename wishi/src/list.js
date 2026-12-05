@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { html, Icon, Av, Hearts, Switch, Thumb, SheetHead, Busy } from './ui.js';
-import { openShare } from './share.js';
+import { askInvite } from './invites.js';
 import { ProfileSheet } from './me.js';
 import { sb, rpc, must, money, hostOf } from './lib.js';
 
@@ -9,11 +9,11 @@ export function inviteUrl(code) {
 }
 
 export async function shareMyList(ctx, text) {
-  const code = await rpc('wishi_create_invite');
-  openShare(ctx, {
-    text: text || `Ma liste de vœux est ouverte sur Wishi 🎁 Rejoins-moi pour la voir (et partager la tienne) :`,
-    url: inviteUrl(code),
-    onShared: () => ctx.xp(5),
+  askInvite(ctx, {
+    title: 'Inviter un proche', sub: 'Il verra ta liste, et toi la sienne',
+    create: (to) => rpc('wishi_create_invite_for', { p_to: to }),
+    text: text || 'Ma liste de vœux est ouverte sur Wishi 🎁 Rejoins-moi pour la voir (et partager la tienne) :',
+    param: 'i', onShared: () => ctx.xp(5),
   });
 }
 

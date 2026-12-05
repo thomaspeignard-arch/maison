@@ -58,7 +58,7 @@ function Compose({ ctx, screen, pick, parent, onDone, onClose }) {
   return html`
     ${onClose && html`<${SheetHead} title="Votre commentaire" sub=${'Écran : ' + screen} onClose=${onClose} />`}
     ${pick && html`<div class="card flat small" style="border-left:4px solid #FF4FA0;border-radius:10px">« ${pick.anchor} »</div>`}
-    <textarea class="inp" rows="3" maxLength="1000" placeholder=${parent ? 'Répondre…' : "Qu'est-ce qui coince, ou quelle idée ?"} value=${text} onInput=${(e) => setText(e.target.value)} autoFocus></textarea>
+    <textarea class="inp" rows="3" maxLength="1000" placeholder=${parent ? 'Répondre…' : "Qu'est-ce qui coince, ou quelle idée ?"} value=${text} onInput=${(e) => setText(e.target.value)} ref=${(el) => el && !el.dataset.f && (el.dataset.f = 1, setTimeout(() => el.focus({ preventScroll: true }), 320))}></textarea>
     <${Busy} cls="btn pink block" disabled=${!text.trim()} onClick=${async () => {
       await must(sb.from('wishi_feedback').insert({ screen, anchor: pick ? pick.anchor : null, x: pick ? pick.x : null, y: pick ? pick.y : null, text: text.trim(), parent: parent || null }));
       setText('');
