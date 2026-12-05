@@ -477,3 +477,22 @@ a { color: var(--brand); }
 .warnbox { background: #FFF4E6; border-color: #FFD8A8; }
 .hist { padding: 6px 0; border-top: 1px solid #F0EEF5; }
 .gprice.drop { flex-direction: column; align-items: flex-start; gap: 3px; border-radius: 12px; padding-top: 5px; padding-bottom: 5px; }
+
+/* Message d'installation */
+.installask { gap: 14px; }
+.ia-head { display: flex; gap: 14px; align-items: center; }
+.ia-icon { width: 64px; height: 64px; border-radius: 16px; overflow: hidden; flex: none; background: var(--brand, #6C3CE9); box-shadow: 0 8px 20px -8px rgba(108,60,233,.6); }
+.ia-icon img { width: 100%; height: 100%; display: block; }
+.ia-perks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.ia-perks li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 600; line-height: 1.35; }
+.ia-perks li svg { flex: none; color: var(--brand, #6C3CE9); margin-top: 1px; }
+.ia-steps { list-style: none; margin: 0; padding: 12px; display: flex; flex-direction: column; gap: 10px; background: #F7F6FB; border-radius: 16px; }
+.ia-steps li { display: flex; gap: 10px; align-items: center; font-size: 14px; line-height: 1.35; }
+.ia-n { width: 24px; height: 24px; border-radius: 999px; background: var(--brand, #6C3CE9); color: #fff; font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+
+/* Exemples de liste vide */
+.exhead { background: linear-gradient(135deg, #F4EFFF, #FFF3F8); border-color: #E6DCFF; }
+.gcard.example { border: 1.5px dashed rgba(108,60,233,.28); padding: 0; font: inherit; text-align: left; cursor: pointer; }
+.gcard.example .gicon { opacity: .75; }
+.gex { position: absolute; top: 10px; right: 10px; z-index: 2; background: rgba(255,255,255,.92); color: #6C3CE9; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; }
+.gcta.ghost { background: #fff; color: #6C3CE9; display: inline-flex; gap: 4px; align-items: center; box-shadow: 0 1px 0 rgba(0,0,0,.04); }
