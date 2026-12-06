@@ -686,3 +686,13 @@ a { color: var(--brand); }
 .bp-cmp .chip { text-decoration: none; }
 .bp-watch { border-top: 1px solid #ECE9F3; padding-top: 8px; }
 .bp-cmp .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; font-size: 13px; }
+.cat-row { align-items: center; }
+.cat-img { width: 56px; height: 56px; flex: 0 0 56px; object-fit: contain; background: #fff; border-radius: 12px; box-shadow: inset 0 0 0 1px #ECE9F3; display: grid; place-items: center; color: #B7B2C9; }
+.cat-hero { background: linear-gradient(135deg, #FFF4E6, #FFE8CC); }
+.pub-fam { display: flex; flex-direction: column; }
+.pub-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 14px 16px 0; max-width: 560px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+.pub-tab { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 5px 14px 5px 5px; background: #fff; box-shadow: inset 0 0 0 1.5px #E4E1EC; font: inherit; font-weight: 800; font-size: 15px; color: #3A3654; flex: 0 0 auto; }
+.pub-tab.on { background: #6C3CE9; color: #fff; box-shadow: none; }
+.fam-pick { gap: 10px; align-items: center; padding: 8px 12px; border: 0; width: 100%; font: inherit; animation: none; }
+.fam-pick.on { box-shadow: inset 0 0 0 2px #6C3CE9; }
+.grandlink.hl { box-shadow: inset 0 0 0 2px #2FB98A; background: #F2FCF8; }
