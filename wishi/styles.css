@@ -670,3 +670,8 @@ a { color: var(--brand); }
 .likes3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .lk { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 4px; border-radius: 14px; border: 1.5px solid #ECE8F5; background: #fff; font: inherit; font-size: 12px; font-weight: 700; color: #6E6A80; line-height: 1.15; text-align: center; }
 .lk.on { border-color: #F43F86; background: #FFF0F6; color: #C2246E; box-shadow: 0 4px 12px -6px rgba(244,63,134,.5); }
+.pics { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; scroll-snap-type: x proximity; }
+.pic { flex: 0 0 auto; width: 64px; height: 64px; padding: 0; border-radius: 14px; background: #fff; border: 2px solid #E4E1EC; overflow: hidden; scroll-snap-align: start; }
+.pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pic.on { border-color: #6C3CE9; box-shadow: 0 0 0 3px #E4DBFF; }
+.tu-code { max-height: 92px; overflow: hidden; font-size: 10.5px; line-height: 1.35; background: #F2F0F7; border-radius: 12px; padding: 8px 10px; color: #6B6785; white-space: pre; position: relative; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
