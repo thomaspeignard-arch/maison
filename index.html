@@ -842,6 +842,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea{border:2
 .hn{background:#fff!important;color:#2a2440!important;border:2.5px solid var(--ol)!important;border-radius:18px!important;box-shadow:0 3px 0 var(--ol);position:relative;min-height:58px}
 .hn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ol)}
 .hn .stk{width:32px;height:32px}
+.pfab{position:relative}.pfab .hbdg{background:#ff5d5d;color:#fff;font-size:12px;border:2px solid var(--ol);border-radius:12px;padding:0 7px;line-height:18px}
 .hn .hbdg{position:absolute;top:-8px;right:-6px;background:#ff5d5d;color:#fff;font-size:12px;border:2px solid var(--ol);border-radius:12px;padding:0 7px;line-height:18px}
 .kid{background:var(--kt,var(--paper))!important;border:3px solid var(--ol)!important;border-radius:26px!important;box-shadow:0 4px 0 var(--ol);color:#2a2440;position:relative}
 .kid:active{transform:translateY(2px);box-shadow:0 2px 0 var(--ol)}
@@ -1422,7 +1423,7 @@ function top(title, sub, extra, k){
 }
 function foot(){
   const st = {loading:'Connexion…', ok:'Synchronisé en direct', slow:'Connexion lente : les données peuvent ne pas être à jour', off:'Code famille manquant : ouvre le lien famille', err:'Connexion perdue, recharge la page'}[S.status];
-  return '<div class="foot"><span>' + esc(st) + ' · v56</span><button class="lnk" data-act="parent">Espace parents</button></div>';
+  return '<div class="foot"><span>' + esc(st) + ' · v57</span><button class="lnk" data-act="parent">Espace parents</button></div>';
 }
 
 function vHome(){
@@ -1518,6 +1519,16 @@ function recapText(k){
   if (mine.length || fam.length) s += C + ' ';
   return s + 'Merci beaucoup pour ton aide !';
 }
+function fixesOf(dt){ const f = (S.days[dt] || {}).fixes || {}; return Object.keys(f).map(id => Object.assign({id: id, date: dt}, f[id])).filter(x => x.st && x.st !== 'del'); }
+function allFixes(){ let a = []; for (const dt in S.days) a = a.concat(fixesOf(dt)); return a.sort((x, y) => (y.at || 0) - (x.at || 0)); }
+function localF(dt, eid, val){ const d = S.days[dt] ? JSON.parse(JSON.stringify(S.days[dt])) : {date: dt, done: {}}; d.fixes = d.fixes || {}; d.fixes[eid] = Object.assign({}, d.fixes[eid] || {}, val); S.days[dt] = d; }
+function fixBox(k){
+  const yd = addDays(today(), -1), pend = fixesOf(yd).filter(x => x.kid === k.id && x.st === 'wait').map(x => x.task);
+  const L = req(tasksFor(k.id, yd)).filter(t => !t.rep && !tDone(yd, t, k.id));
+  let h = '<div class="etabox"><h3>📅 Hier, j’ai oublié de cocher…</h3><p class="muted" style="margin:0 0 10px">Choisis ce que tu as fait hier. Papa ou maman devront valider.</p>';
+  h += L.length ? '<div class="chips">' + L.map(t => pend.indexOf(t.id) >= 0 ? '<span class="chip on">⏳ ' + esc(t.title) + '</span>' : '<button class="chip" data-act="fixask" data-id="' + esc(t.id) + '">' + esc(t.title) + ' · +' + Math.max(1, +t.pts || 1) + ' ★</button>').join('') + '</div>' : '<p><b>Tout était coché hier, bravo !</b></p>';
+  return h + '<div class="row" style="margin-top:10px"><button class="btn sm ghost" data-act="fixopen">Fermer</button></div></div>';
+}
 function vHisto(){
   const k = kids().find(x => x.id === S.kid);
   if (!k){ S.view = 'home'; return vHome(); }
@@ -1542,12 +1553,14 @@ function vKid(){
   const k = kids().find(x => x.id === S.kid);
   if (!k){ S.view = 'home'; return vHome(); }
   const dt = today(), all = tasksFor(k.id, dt), ts = req(all), n = ts.filter(t => tDone(dt, t, k.id)).length, wd = weekDates(), ws = weekState(k);
-  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '</div><div class="kacts">' + '<button class="ka" data-act="chat">' + stk('msg') + '<span>' + 'Messages' + '</span>' + (msgUnread(k.id) ? '<span class="hbdg">' + msgUnread(k.id) + '</span>' : '') + '</button>' + (allCredits(k.id) ? '<button class="ka" data-act="shop">' + stk('game') + '<span>' + 'Jouer' + '</span>' + '<span class="hbdg hy">' + allCredits(k.id) + '</span>' + '</button>' : '') + '<button class="ka" data-act="shop">' + stk('shop') + '<span>' + 'Boutique' + '</span>' + '<span class="hbdg hy">' + Math.max(0, balance(k.id)) + ' ★</span>' + '</button>' + '<button class="ka" data-act="recap">' + stk('speak') + '<span>' + 'Mon résumé' + '</span>' + '</button>' + '<button class="ka" data-act="histo">' + stk('chart') + '<span>' + 'Historique' + '</span>' + '</button>' + (k.role === 'parent' ? '<button class="ka" data-act="etaopen">' + stk('house') + '<span>' + (etaOf(k.id) ? 'Retour ' + etaOf(k.id).t.replace(':', 'h') : 'Je rentre à…') + '</span>' + '</button>' : '') + '<button class="ka" data-act="pushtog">' + stk((pushOnFor(k.id) ? 'bell' : 'bellx')) + '<span>' + (pushOnFor(k.id) ? 'Notifs activées' : 'Notifs') + '</span>' + '</button></div>'
+  let h = '<header class="top" style="--k:' + col(k.color) + '"><div class="wrap"><div class="toprow"><button class="back" data-act="home">‹ Retour</button>' + avatar(k, null, 1) + '<h1>' + esc(k.name) + '</h1>' + wxBadge() + '</div><div class="kacts">' + '<button class="ka" data-act="chat">' + stk('msg') + '<span>' + 'Messages' + '</span>' + (msgUnread(k.id) ? '<span class="hbdg">' + msgUnread(k.id) + '</span>' : '') + '</button>' + (allCredits(k.id) ? '<button class="ka" data-act="shop">' + stk('game') + '<span>' + 'Jouer' + '</span>' + '<span class="hbdg hy">' + allCredits(k.id) + '</span>' + '</button>' : '') + '<button class="ka" data-act="shop">' + stk('shop') + '<span>' + 'Boutique' + '</span>' + '<span class="hbdg hy">' + Math.max(0, balance(k.id)) + ' ★</span>' + '</button>' + '<button class="ka" data-act="recap">' + stk('speak') + '<span>' + 'Mon résumé' + '</span>' + '</button>' + '<button class="ka" data-act="fixopen">' + stk('plan') + '<span>' + 'Oubli d’hier' + '</span>' + '</button>' + '<button class="ka" data-act="histo">' + stk('chart') + '<span>' + 'Historique' + '</span>' + '</button>' + (k.role === 'parent' ? '<button class="ka" data-act="etaopen">' + stk('house') + '<span>' + (etaOf(k.id) ? 'Retour ' + etaOf(k.id).t.replace(':', 'h') : 'Je rentre à…') + '</span>' + '</button>' : '') + '<button class="ka" data-act="pushtog">' + stk((pushOnFor(k.id) ? 'bell' : 'bellx')) + '<span>' + (pushOnFor(k.id) ? 'Notifs activées' : 'Notifs') + '</span>' + '</button></div>'
     + '<div class="score">' + starsRow(weekPts(k.id), 'hdr') + '<span>' + weekPts(k.id) + ' points cette semaine · ' + totalPts(k.id) + ' en tout</span></div>'
     + (k.pics ? '<div class="stars" aria-label="' + n + ' sur ' + ts.length + '">' + ts.map(t => ic('etoile', tDone(dt, t, k.id) ? 'on' : '')).join('') + '</div>' : '')
     + '<div class="week">' + wd.map((d, i) => '<button class="day' + (d === dt ? ' now' : '') + (d > dt ? ' fut' : '') + (ws.marks[i] ? ' ' + ws.marks[i] : '') + (d === (S.kday || dt) ? ' sel' : '') + '"' + (d > dt ? ' disabled' : '') + ' data-act="kday" data-v="' + d + '" aria-label="' + esc(dayLabel(d)) + '"><b>' + DOW[i].l + '</b><span>' + (d > dt ? '' : ptsDay(d, k.id)) + '</span></button>').join('') + '</div></div></header>';
   h += '<section class="band" style="--k:' + col(k.color) + '"><div class="wrap">';
   if (S.etaOpen && k.role === 'parent') h += etaBox(k);
+  if (S.fixOpen) h += fixBox(k);
+  { const pw = allFixes().filter(x => x.kid === k.id && x.st === 'wait'); if (pw.length && !S.fixOpen) h += '<div class="etabox" style="padding:10px 14px">⏳ <b>En attente de validation :</b> ' + pw.map(x => { const tt = S.tasks.find(y => y.id === x.task); return esc(tt ? tt.title : '?') + ' (' + esc(fmtD(x.date)) + ')'; }).join(', ') + '</div>'; }
   if (!moodOf(k.id) || S.moodEdit) h += moodBox(k); else h += '<button class="moodsmall" data-act="moodedit">' + moodOf(k.id)[1] + ' Aujourd’hui je me sens ' + esc(moodOf(k.id)[2].toLowerCase()) + ' · changer</button>';
   { loadMeteo(); const evs = eventsOn(dt).concat(eventsOn(addDays(dt, 1)).map(x => Object.assign({}, x, {tm: 1}))).filter(x => !(x.who || []).length || x.who.indexOf(k.id) >= 0);
     const mc = '';
@@ -2321,6 +2334,11 @@ function vBonus(){
   const all = allExtras(), wait = all.filter(x => x.st === 'wait'), seen = all.filter(x => x.st !== 'wait').slice(0, 15);
   const idd = x => esc(x.date + '|' + x.id);
   let h = '<p class="muted">Ce que les enfants ont noté en plus de leurs tâches : donne des points ou refuse.</p>';
+  { const fx = allFixes(), fw = fx.filter(x => x.st === 'wait'), fs = fx.filter(x => x.st !== 'wait').slice(0, 10), fid = x => esc(x.date + '|' + x.id), tn = x => { const tt = S.tasks.find(y => y.id === x.task); return tt ? tt.title : '?'; };
+    h += '<h3 style="font-size:20px">📅 Oublis de la veille</h3>';
+    h += fw.length ? '<ul class="plist">' + fw.map(x => '<li><div><b>' + esc(kname(x.kid)) + ' : ' + esc(tn(x)) + '</b><small>' + esc(fmtD(x.date)) + '</small><div class="vrow"><button class="btn sm" data-act="fval" data-id="' + fid(x) + '" data-v="ok">Valider</button><button class="btn sm ghost" data-act="fval" data-id="' + fid(x) + '" data-v="no">Refuser</button></div></div></li>').join('') + '</ul>' : '<p class="muted">Aucune demande en attente.</p>';
+    if (fs.length) h += '<ul class="plist">' + fs.map(x => '<li><div><b>' + esc(kname(x.kid)) + ' : ' + esc(tn(x)) + '</b><small>' + esc(fmtD(x.date) + ' · ' + (x.st === 'ok' ? 'validé' : 'refusé')) + '</small></div><button class="btn sm ghost" data-act="fval" data-id="' + fid(x) + '" data-v="undo">Annuler</button></li>').join('') + '</ul>';
+    h += '<h3 style="margin-top:24px;font-size:20px">➕ En plus</h3>'; }
   if (!wait.length) h += '<p><b>Rien à valider pour l’instant.</b></p>';
   h += '<ul class="plist">' + wait.map(x => '<li><div><b>' + esc(kname(x.kid)) + ' : ' + esc(x.text) + '</b><small>' + esc(fmtD(x.date)) + '</small><div class="vrow">' + [1,2,3].map(n => '<button class="btn sm" data-act="xval" data-id="' + idd(x) + '" data-v="' + n + '">+' + n + '</button>').join('') + '<button class="btn sm ghost" data-act="xval" data-id="' + idd(x) + '" data-v="no">Refuser</button></div></div></li>').join('') + '</ul>';
   if (seen.length) h += '<h3 style="margin-top:24px;font-size:20px">Déjà traités</h3><ul class="plist">' + seen.map(x => '<li><div><b>' + esc(kname(x.kid)) + ' : ' + esc(x.text) + '</b><small>' + esc(fmtD(x.date) + ' · ' + (x.st === 'ok' ? '+' + (+x.p || 0) + ' pts' : 'refusé')) + '</small></div><button class="btn sm ghost" data-act="xval" data-id="' + idd(x) + '" data-v="undo">Annuler</button></li>').join('') + '</ul>';
@@ -2393,8 +2411,8 @@ function vSettings(){
     + '<div class="tip"><p><b>Sur le vieil iPad ou iPhone</b></p><p>Ouvre ce lien dans Safari, puis Partager › Sur l’écran d’accueil : l’appli a son icône.</p><p>Pour que les enfants restent dedans : Réglages › Accessibilité › Accès guidé, puis triple-clic sur le bouton.</p><p>Tout ce que tu changes ici, depuis ton téléphone, apparaît en direct sur l’iPad.</p></div>';
 }
 function vParent(){
-  const nw = allExtras().filter(x => x.st === 'wait').length;
-  const tabs = [['tasks','Tâches'],['bonus','Bonus' + (nw ? '<span class="badge">' + nw + '</span>' : '')],['warn','Avertissements'],['hw','Devoirs'],['dash','Tableau de bord'],['plan','Planning'],['kids','Famille'],['scores','Scores'],['settings','Réglages']];
+  const nw = allExtras().filter(x => x.st === 'wait').length + allFixes().filter(x => x.st === 'wait').length;
+  const tabs = [['tasks','Tâches'],['bonus','À valider' + (nw ? '<span class="badge">' + nw + '</span>' : '')],['warn','Avertissements'],['hw','Devoirs'],['dash','Tableau de bord'],['plan','Planning'],['kids','Famille'],['scores','Scores'],['settings','Réglages']];
   const pm = kids().filter(k => k.role === 'parent').map(k => k.name), par = (pm.length ? pm : ((S.cfg && Array.isArray(S.cfg.parents)) ? S.cfg.parents : [])).filter(Boolean).join(' et ');
   let h = top(par ? 'Bonjour ' + par : 'Espace parents', 'Les changements arrivent en direct sur tous les appareils.', '<div class="toprow" style="margin-bottom:10px"><button class="back" data-act="home">‹ Fermer</button></div>');
   h += '<nav class="tabs">' + tabs.map(t => '<button class="tab' + (S.ptab === t[0] ? ' on' : '') + '" data-act="ptab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</nav>';
@@ -2420,7 +2438,7 @@ function render(fromData){
   h += S.view === 'kid' ? vKid() : S.view === 'parent' ? vParent() : S.view === 'bilan' ? vBilan() : S.view === 'journal' ? vJournal() : S.view === 'shop' ? vShop() : S.view === 'routine' ? vRoutine() : S.view === 'menu' ? vMenu() : S.view === 'planning' ? vWeekPlan() : S.view === 'courses' ? vCourses() : S.view === 'mercis' ? vMercis() : S.view === 'chat' ? vChat() : S.view === 'histo' ? vHisto() : vHome();
   if (S.view === 'home' || S.view === 'kid'){
     const all = warnsOf(today()), mx = Math.max(0, ...kids().map(k => all.filter(w => w.kid === k.id).length));
-    h += '<button class="pfab" data-act="parent" aria-label="Espace parents">' + ic('cle') + '<span>Parents</span></button>';
+    h += '<button class="pfab" data-act="parent" aria-label="Espace parents">' + ic('cle') + '<span>Parents</span>' + ((n => n ? '<span class="hbdg" style="position:absolute;top:-6px;right:-6px">' + n + '</span>' : '')(allFixes().filter(x => x.st === 'wait').length + allExtras().filter(x => x.st === 'wait').length)) + '</button>';
     h += '<button class="wfab' + (mx >= 3 ? ' w3' : mx ? ' w1' : '') + '" data-act="wopen" aria-label="Avertissements">' + ic('warn') + (all.length ? '<span>' + all.length + '</span>' : '') + '</button>';
   }
   if (S.warnOpen) h += vWarnPop();
@@ -2499,6 +2517,17 @@ function act(a, v, id){
     case 'binfo': { const kk = kids().find(x => x.id === S.kid); if (!kk) break; const x = badgesFor(kk).find(y => y.b.id === id); if (!x) break;
       const left = x.b.goal - x.v, txt = 'Pour gagner ce badge : ' + x.b.desc.charAt(0).toLowerCase() + x.b.desc.slice(1) + '. ' + (x.ok ? 'Bravo, tu l’as gagné !' : 'Tu en es à ' + x.v + ' sur ' + x.b.goal + ' : encore ' + left + ' et il est à toi !');
       S.ask = {a: 'askno', title: (x.ok ? '🏅 ' : '') + x.b.name, yes: 'D’accord', text: txt}; say(x.b.name + '. ' + txt); break; }
+    case 'fixopen': S.fixOpen = !S.fixOpen; break;
+    case 'fixask': { if (!db || !S.kid) return; const t = S.tasks.find(x => x.id === id); if (!t) return;
+      if (!S.sure){ S.ask = {a: 'fixask', id: id, title: 'Tu l’as fait hier ?', yes: 'Oui, demander', text: '« ' + t.title + ' » · ' + kname(S.kid) + ' · hier. Papa ou maman devront valider.'}; break; }
+      const yd = addDays(today(), -1), eid = gid(), val = {kid: S.kid, task: id, st: 'wait', at: Date.now()}, x = {}; x[eid] = val;
+      localF(yd, eid, val); dayWrite(yd, {fixes: x}); S.note = '⏳ Demande envoyée : « ' + t.title + ' » (hier). Un parent doit valider.'; break; }
+    case 'fval': { if (!db) return; const b = id.indexOf('|'), dt = id.slice(0, b), eid = id.slice(b + 1), fx = fixesOf(dt).find(x => x.id === eid); if (!fx) break;
+      const t = S.tasks.find(x => x.id === fx.task), key = fx.task + '__' + fx.kid, patch = {fixes: {}};
+      const st = v === 'ok' ? 'ok' : v === 'no' ? 'no' : 'wait'; patch.fixes[eid] = {st: st, by: Date.now()}; localF(dt, eid, {st: st});
+      if (v === 'ok' || (v === 'undo' && fx.st === 'ok')){ patch.done = {}; patch.done[key] = v === 'ok' ? {p: Math.max(1, +(t && t.pts) || 1), at: Date.now(), fix: 1} : {p: 0, at: Date.now()};
+        const d = JSON.parse(JSON.stringify(S.days[dt] || {date: dt, done: {}})); d.done = Object.assign({}, d.done || {}, patch.done); S.days[dt] = d; }
+      dayWrite(dt, patch); break; }
     case 'histo': S.view = 'histo'; window.scrollTo(0, 0); break;
     case 'showbadges': S.showBadges = !S.showBadges; break;
     case 'xopen': S.showExtra = true; break;
@@ -2656,7 +2685,7 @@ function act(a, v, id){
     case 'xval': { if (!db) return; const b = id.indexOf('|'), dt = id.slice(0, b), eid = id.slice(b + 1);
       const val = v === 'no' ? {st: 'no', p: 0} : v === 'undo' ? {st: 'wait', p: 0} : {st: 'ok', p: Math.max(1, Math.min(3, +v || 1))};
       const x = {}; x[eid] = val; localX(dt, eid, val); dayWrite(dt, {extras: x}); break; }
-    case 'kid': { S.view = 'kid'; S.etaOpen = false; S.showExtra = false; S.showBadges = false; S.kid = id; S.actor = id; S.moodEdit = false; S.kday = null; S.showDone = false; S.badgePop = null; window.scrollTo(0, 0); const kk = kids().find(x => x.id === id);
+    case 'kid': { S.view = 'kid'; S.etaOpen = false; S.fixOpen = false; S.showExtra = false; S.showBadges = false; S.kid = id; S.actor = id; S.moodEdit = false; S.kday = null; S.showDone = false; S.badgePop = null; window.scrollTo(0, 0); const kk = kids().find(x => x.id === id);
       if (kk && kk.pics){
         const g = S.greet[kk.id] === today(); S.greet[kk.id] = today();
         const nd = req(tasksFor(kk.id, today())).filter(t => tDone(today(), t, kk.id)).length;
