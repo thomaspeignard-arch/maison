@@ -675,7 +675,7 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 .cth{padding:10px 14px;border-bottom:1px solid rgba(0,0,0,.06);font-size:17px}
 .cmsgs{flex:1;overflow-y:auto;max-height:46vh;padding:10px 12px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
 .cday{align-self:center;font-size:12px;font-weight:800;color:var(--muted);background:#fff;border-radius:999px;padding:2px 10px}
-.cmsg{display:flex;align-items:flex-end;gap:6px;max-width:80%}
+.cmsg{display:flex;align-items:flex-end;gap:6px;max-width:80%;flex-wrap:wrap}
 .cmsg .av{width:30px;height:30px;flex:0 0 30px}
 .cmsg.me{align-self:flex-end;flex-direction:row-reverse}
 .cbub{background:#fff;border:0;border-radius:18px 18px 18px 4px;padding:8px 12px;font:inherit;color:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
@@ -782,6 +782,9 @@ input[type=date]{font:inherit;font-size:17px;padding:10px 12px;border-radius:12p
 /* surfaces claires : texte toujours foncé, même en mode sombre */
 .sec.cat,.ev li,.task,.famlist>.ctask,.hst,.hw,.hbd,.etabox,.eta,.ka,.hn,.kid,.kti,.tile,.gt,.acard,.scard,.duob,.duop,.tcell,.back,.btn.ghost,.chip:not(.on):not(.col){--ink:#2a2440;--muted:#5e5873;--bg:#fff;--paper:#fff;--line:#cfcbe0;color:#2a2440}
 .task .cb{background:#fff}
+.cmore{border:0;background:none;color:var(--muted);font-size:20px;font-weight:800;padding:0 6px;min-height:36px;align-self:center;cursor:pointer}
+.cmenu{display:flex;gap:6px;flex-wrap:wrap;width:100%;justify-content:flex-end;margin-top:4px}
+.cmsg:not(.me) .cmenu{justify-content:flex-start}
 /* -- toutes les pages -- */
 .top{border-bottom:3px solid var(--ol);border-radius:0 0 28px 28px}
 .top.pg-chat{--pg:#9fd0ff}.top.pg-mercis{--pg:#ffb8cc}.top.pg-planning{--pg:#a9e7c3}.top.pg-menu{--pg:#ffd35c}.top.pg-courses{--pg:#ffc59a}.top.pg-journal{--pg:#cdbdff}.top.pg-parent,.top.pg-routine{--pg:#dfe3f0}.top.pg-bilan{--pg:#ffd35c}
@@ -1423,7 +1426,7 @@ function top(title, sub, extra, k){
 }
 function foot(){
   const st = {loading:'Connexion…', ok:'Synchronisé en direct', slow:'Connexion lente : les données peuvent ne pas être à jour', off:'Code famille manquant : ouvre le lien famille', err:'Connexion perdue, recharge la page'}[S.status];
-  return '<div class="foot"><span>' + esc(st) + ' · v57</span><button class="lnk" data-act="parent">Espace parents</button></div>';
+  return '<div class="foot"><span>' + esc(st) + ' · v58</span><button class="lnk" data-act="parent">Espace parents</button></div>';
 }
 
 function vHome(){
@@ -2067,11 +2070,11 @@ function vChat(){
   th.forEach(m => {
     const fk = kids().find(x => x.id === m.from), mine = m.from === me, big = m.text.length <= 4 && !/[a-zA-Z0-9À-ÿ]/.test(m.text);
     const day = new Date(m.at || 0).toDateString(); if (day !== lastDay){ lastDay = day; h += '<div class="cday">' + esc(hmd(m.at).replace(/\s?\d+h\d+$/, '') || 'Aujourd’hui') + '</div>'; }
-    h += '<div class="cmsg' + (mine ? ' me' : '') + '"' + (fk ? ' style="--k:' + col(fk.color) + '"' : '') + '>' + (!mine && fk ? avatar(fk) : '') + (m.photo ? '<button class="cbub cph" data-act="pview" data-id="' + esc(m.photo) + '">' : m.audio ? '<button class="cbub" data-act="aplay" data-id="' + esc(m.audio) + '">' : '<button class="cbub' + (big ? ' big' : '') + '" data-act="say" data-v="' + esc((fk ? fk.name + ' : ' : '') + m.text) + '">') + (!mine && w === 'all' && fk ? '<small class="cfrom">' + esc(fk.name) + '</small>' : '') + (m.photo ? (MED[m.photo] && MED[m.photo] !== 'gone' ? '<img class="cimg" src="' + MED[m.photo] + '" alt="Photo">' : '<span class="caud">📷 <b>' + (MED[m.photo] === 'gone' ? 'Photo expirée' : 'Chargement…') + '</b></span>') : '') + (m.photo ? '' : m.audio ? '<span class="caud">▶️ <b>' + (+m.dur || 0) + ' s</b> <i>🎤</i></span>' : '<span>' + esc(m.text) + '</span>') + '<small class="ctime">' + hm(m.at) + (mine && w !== 'all' && m.seen && m.seen[w] ? ' · lu ✓' : '') + '</small></button></div>';
+    h += '<div class="cmsg' + (mine ? ' me' : '') + '"' + (fk ? ' style="--k:' + col(fk.color) + '"' : '') + '>' + (!mine && fk ? avatar(fk) : '') + (m.photo ? '<button class="cbub cph" data-act="pview" data-id="' + esc(m.photo) + '">' : m.audio ? '<button class="cbub" data-act="aplay" data-id="' + esc(m.audio) + '">' : '<button class="cbub' + (big ? ' big' : '') + '" data-act="say" data-v="' + esc((fk ? fk.name + ' : ' : '') + m.text) + '">') + (!mine && w === 'all' && fk ? '<small class="cfrom">' + esc(fk.name) + '</small>' : '') + (m.photo ? (MED[m.photo] && MED[m.photo] !== 'gone' ? '<img class="cimg" src="' + MED[m.photo] + '" alt="Photo">' : '<span class="caud">📷 <b>' + (MED[m.photo] === 'gone' ? 'Photo expirée' : 'Chargement…') + '</b></span>') : '') + (m.photo ? '' : m.audio ? '<span class="caud">▶️ <b>' + (+m.dur || 0) + ' s</b> <i>🎤</i></span>' : '<span>' + esc(m.text) + '</span>') + '<small class="ctime">' + hm(m.at) + (m.edited ? ' · modifié' : '') + (mine && w !== 'all' && m.seen && m.seen[w] ? ' · lu ✓' : '') + '</small></button>' + ((mine || isPar(me)) ? '<button class="cmore" data-act="mmenu" data-id="' + esc(m.id) + '" aria-label="Options du message">⋯</button>' : '') + (S.mmenu === m.id ? '<div class="cmenu">' + (mine && !m.audio && !m.photo ? '<button class="chip" data-act="medit" data-id="' + esc(m.id) + '">✏️ Modifier</button>' : '') + '<button class="chip" data-act="mdel" data-id="' + esc(m.id) + '">🗑 Supprimer</button></div>' : '') + '</div>';
   });
   h += '</div><div class="ccomp"><div class="cstk' + (S.stkAll ? ' all' : '') + '">' + (S.stkAll ? STICK : STICK.slice(0, 16)).map(s => '<button class="cst" data-act="msend" data-v="' + s + '">' + s + '</button>').join('') + '<button class="cst more" data-act="stkall">' + (S.stkAll ? '−' : '➕') + '</button></div><div class="cphr">' + PHRASES.map(p => '<button class="chip" data-act="msend" data-v="' + esc(p) + '">' + esc(p) + '</button>').join('') + '</div>'
     + (REC ? '<div class="crec"><span class="rdot"></span><b>Enregistrement… <span id="recsec">0 s</span></b><button class="btn" data-act="recstop">⏹ Envoyer</button><button class="btn ghost" data-act="reccancel">Annuler</button></div>'
-      : '<div class="xadd">' + (recOk() ? '<button class="btn micb" data-act="recstart" aria-label="Message vocal">🎤</button>' : '') + '<label class="btn camb" aria-label="Selfie">🤳<input type="file" accept="image/*" capture="user" class="camin" style="display:none"></label><label class="btn camb ghost" aria-label="Photo de la galerie">🖼️<input type="file" accept="image/*" class="camin" style="display:none"></label>' + '<input id="chatin" maxlength="300" placeholder="Écrire un message…" autocomplete="off"><button class="btn" data-act="msend">Envoyer</button></div>') + '</div></div></div>';
+      : '<div class="xadd">' + (recOk() ? '<button class="btn micb" data-act="recstart" aria-label="Message vocal">🎤</button>' : '') + '<label class="btn camb" aria-label="Selfie">🤳<input type="file" accept="image/*" capture="user" class="camin" style="display:none"></label><label class="btn camb ghost" aria-label="Photo de la galerie">🖼️<input type="file" accept="image/*" class="camin" style="display:none"></label>' + (S.medit ? '<input id="chatin" maxlength="300" value="' + esc(((S.msgs || []).find(x => x.id === S.medit) || {}).text || '') + '" autocomplete="off"><button class="btn" data-act="msave">Enregistrer</button><button class="btn ghost" data-act="mcancel">Annuler</button></div>' : '<input id="chatin" maxlength="300" placeholder="Écrire un message…" autocomplete="off"><button class="btn" data-act="msend">Envoyer</button></div>')) + '</div></div></div>';
   return h + '</div></section>' + foot();
 }
 let REC = null;
@@ -2528,6 +2531,15 @@ function act(a, v, id){
       if (v === 'ok' || (v === 'undo' && fx.st === 'ok')){ patch.done = {}; patch.done[key] = v === 'ok' ? {p: Math.max(1, +(t && t.pts) || 1), at: Date.now(), fix: 1} : {p: 0, at: Date.now()};
         const d = JSON.parse(JSON.stringify(S.days[dt] || {date: dt, done: {}})); d.done = Object.assign({}, d.done || {}, patch.done); S.days[dt] = d; }
       dayWrite(dt, patch); break; }
+    case 'mmenu': S.mmenu = S.mmenu === id ? null : id; break;
+    case 'medit': S.medit = id; S.mmenu = null; setTimeout(() => { const i = document.getElementById('chatin'); if (i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 50); break;
+    case 'mcancel': S.medit = null; break;
+    case 'msave': { if (!db || !S.medit) return; const i = document.getElementById('chatin'), tx = String(i ? i.value : '').trim().slice(0, 300), mid = S.medit; if (!tx) return;
+      S.msgs = (S.msgs || []).map(x => x.id === mid ? Object.assign({}, x, {text: tx, edited: Date.now()}) : x); write('msgs/' + mid, () => db.doc('msgs/' + mid).update({text: tx, edited: Date.now()})); S.medit = null; break; }
+    case 'mdel': { if (!db) return; const m = (S.msgs || []).find(x => x.id === id); if (!m) return;
+      if (!S.sure){ S.ask = {a: 'mdel', id: id, title: 'Supprimer ce message ?', yes: 'Oui, supprimer', text: 'Il disparaîtra pour tout le monde. ' + (m.audio ? '(message vocal)' : m.photo ? '(photo)' : '« ' + m.text.slice(0, 60) + ' »')}; break; }
+      S.msgs = (S.msgs || []).filter(x => x.id !== id); S.mmenu = null; if (S.medit === id) S.medit = null;
+      write('msgs/' + id, () => db.doc('msgs/' + id).delete()); if (m.audio) try { db.doc('audios/' + m.audio).delete(); } catch(e){} if (m.photo) try { db.doc('media/' + m.photo).delete(); } catch(e){} break; }
     case 'histo': S.view = 'histo'; window.scrollTo(0, 0); break;
     case 'showbadges': S.showBadges = !S.showBadges; break;
     case 'xopen': S.showExtra = true; break;
